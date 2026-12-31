@@ -1,71 +1,79 @@
-# Apache License 2.0 (Apache)
+# Babylon.js glTF 載入器授權
 
-Apache License
-Version 2.0, January 2004
-<http://www.apache.org/licenses/>
+**繁體中文** ｜ [English](loader-license.en.md) · [上游原文](loader-license.txt) · [著作權聲明](NOTICE.md) · [回到 README](../../README.md)
 
-TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+> 本頁為上游隨附授權文件的非官方繁體中文翻譯，僅供閱讀。授權條件以英文原文為準，譯文不變更原授權。
 
-## Definitions
+**Apache 授權條款第 2.0 版**　2004 年 1 月 · [Apache 授權網站](http://www.apache.org/licenses/)
 
-"License" shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.
+## 1. 定義
 
-"Licensor" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+「本授權條款」指本文件第 1 至 9 條所規定的使用、重製與散布條款及條件。
 
-"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+「授權人」指授予本授權的著作權人，或經著作權人授權而授予本授權的實體。
 
-"You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
+「法律實體」指行使權利的實體，以及所有控制該實體、受該實體控制，或與該實體受共同控制的其他實體所構成的整體。就此定義而言，「控制」指（i）透過契約或其他方式，直接或間接決定該實體方向或管理方式的權力，或（ii）持有該實體百分之五十（50%）以上的流通在外股份，或（iii）享有該實體的實質所有權。
 
-"Source" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
+「您」或「您的」指行使本授權條款所授予權限的個人或法律實體。
 
-"Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+「原始形式」指為進行修改而優先採用的形式，包括但不限於軟體原始碼、文件原始檔及設定檔。
 
-"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).
+「目的形式」指將原始形式以機械方式轉換或轉譯後所產生的任何形式，包括但不限於編譯後的目的碼、產生的文件，以及轉換為其他媒體類型的結果。
 
-"Derivative Works" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
+「著作」指依本授權條款提供的創作，不論其為原始形式或目的形式。著作中所含或隨附的著作權聲明應載明其授權方式（範例如下方附錄所示）。
 
-"Contribution" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
+「衍生著作」指以著作為基礎或由其衍生的任何作品，不論其為原始形式或目的形式，且其編輯修訂、註釋、增補或其他修改在整體上構成具原創性的創作。就本授權條款而言，衍生著作不包括仍可與該著作及其衍生著作分離的作品，也不包括僅連結至其介面或僅透過名稱與其介面繫結的作品。
 
-"Contributor" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
+「貢獻」指著作權人，或經著作權人授權代為提交的個人或法律實體，為將創作納入著作而有意提交給授權人的任何創作，包括該著作的原始版本，以及對該著作或其衍生著作的任何修改或增補。就此定義而言，「提交」指向授權人或其代表傳送的任何電子、口頭或書面通訊，包括但不限於透過授權人管理或由他人代為管理、用於討論及改進著作的電子郵件討論群組、原始碼版本控制系統及議題追蹤系統所進行的通訊。著作權人以醒目方式標示或另以書面指定為「非貢獻」（Not a Contribution）的通訊不在此限。
 
-## Grant of Copyright License
+「貢獻者」指授權人，以及符合下述條件的任何個人或法律實體。授權人已收到以該個人或法律實體名義提交的貢獻，並已將其納入著作。
 
-Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+## 2. 著作權授權
 
-## Grant of Patent License
+在符合本授權條款各項規定的前提下，每位貢獻者在此授予您永久、全球性、非專屬、免費、免權利金且不可撤銷的著作權授權。您得製作衍生著作，並得以原始形式或目的形式重製、公開展示、公開演出、再授權及散布著作與該等衍生著作。
 
-Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
+## 3. 專利授權
 
-## Redistribution
+在符合本授權條款各項規定的前提下，每位貢獻者在此授予您永久、全球性、非專屬、免費、免權利金且不可撤銷（本條另有規定者除外）的專利授權。您得製造、委託製造、使用、要約銷售、銷售、進口或以其他方式移轉著作。此授權僅適用於該貢獻者有權授權，且因其貢獻本身，或因其貢獻與該貢獻所針對的著作結合，而必然受到侵害的專利請求項。
 
-You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+若您對任何實體提起專利訴訟（包括訴訟中的交互請求或反訴），主張該著作或納入其中的貢獻構成直接侵害或輔助侵害專利權，則依本授權條款就該著作授予您的所有專利授權，自提起該訴訟之日起終止。
 
-1. You must give any other recipients of the Work or Derivative Works a copy of this License; and
+## 4. 再散布
 
-2. You must cause any modified files to carry prominent notices stating that You changed the files; and
+只要符合下列條件，您得以任何媒體重製及散布著作或其衍生著作的複本，不論是否經過修改，亦不論採用原始形式或目的形式。
 
-3. You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+1. 您必須向其他每一位接收著作或衍生著作的人提供一份本授權條款的複本。
+2. 您必須在所有經修改的檔案中加入醒目聲明，表明您曾修改該檔案。
+3. 您散布的任何衍生著作，其原始形式均須保留原著作原始形式中的所有著作權、專利、商標及歸屬聲明。與衍生著作任何部分均無關的聲明除外。
+4. 若著作在散布時包含名為「NOTICE」的文字檔，則您散布的任何衍生著作必須在下列至少一處，附上該 NOTICE 檔中歸屬聲明的可讀複本。與衍生著作任何部分均無關的聲明除外。
+   - 隨衍生著作一同散布的 NOTICE 文字檔。
+   - 隨衍生著作一同提供的原始形式或文件（如有提供）。
+   - 衍生著作產生的顯示畫面中，依慣例顯示此類第三方聲明的位置（如有此類畫面）。
 
-4. If the Work includes a "NOTICE" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.
+NOTICE 檔的內容僅供參考，不會修改本授權條款。您可在所散布的衍生著作中加入自己的歸屬聲明，將其與原著作的 NOTICE 文字並列，或附加於其後，但這些新增聲明不得被解讀為修改本授權條款。
 
-You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+您可以為自己的修改加入著作權聲明，也可以為您所作修改的使用、重製或散布，或為整體衍生著作，另訂附加或不同的授權條款及條件。您對原著作的使用、重製及散布，仍須符合本授權條款所列條件。
 
-## Submission of Contributions
+## 5. 提交貢獻
 
-Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
+除非您另有明確聲明，您為納入著作而有意向授權人提交的任何貢獻，均適用本授權條款，且不附加任何其他條款或條件。儘管有前述規定，本授權條款不會取代或修改您可能就該等貢獻與授權人另行簽訂的授權協議條款。
 
-## Trademarks
+## 6. 商標
 
-This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+本授權條款未授予使用授權人的商號、商標、服務標章或產品名稱的權限。但為說明著作來源及重製 NOTICE 檔內容所需的合理且慣常使用，不在此限。
 
-## Disclaimer of Warranty
+## 7. 免除擔保
 
-Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
+除非適用法律另有要求或雙方另有書面約定，授權人按「現狀」提供著作，各貢獻者亦按「現狀」提供其貢獻。無論明示或默示，均不提供任何形式的擔保或條件，包括但不限於對權利歸屬、不侵權、適銷性或特定用途適用性的任何擔保或條件。您須自行判斷使用或再散布著作是否適當，並自行承擔行使本授權條款所授予權限的一切相關風險。
 
-## Limitation of Liability
+## 8. 責任限制
 
-In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+除非適用法律另有要求（例如故意或重大過失行為）或另有書面約定，在任何情況下，無論依侵權行為（包括過失）、契約或其他法律依據，任何貢獻者均無須就本授權條款、使用著作或無法使用著作所造成的任何損害對您負責。這些損害包括任何性質的直接、間接、特殊、附帶或衍生性損害，包括但不限於商譽損失、停工、電腦故障或運作異常，以及任何其他商業損害或損失。即使該貢獻者已獲告知可能發生此類損害，亦同。
 
-## Accepting Warranty or Additional Liability
+## 9. 承擔擔保或額外責任
 
-While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+再散布著作或其衍生著作時，您可以選擇提供符合本授權條款的支援、擔保、賠償或其他責任義務及／或權利，並可就承擔該等義務及／或權利收取費用。但您只能以自己的名義承擔該等義務並自行負責，不得代表其他貢獻者。您也必須同意，若任何貢獻者因您承擔該等擔保或額外責任而負有任何責任或遭人提出請求，您將賠償該貢獻者、為其進行抗辯，並使其免受損害。
+
+---
+
+**譯註**　上游隨附的英文檔案止於第 9 條，未收錄第 1 條所提及的附錄。

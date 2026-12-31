@@ -2,11 +2,15 @@
 
 **繁體中文** ｜ [English](README.en.md)
 
-[線上試玩](https://crazylittlej.github.io/moon-tide/) · [小潔試裝室](https://crazylittlej.github.io/moon-tide/studio.html) · [部署與更新](DEPLOY.md)
+[線上試玩](https://crazylittlej.github.io/moon-tide/) · [小潔試裝室](https://crazylittlej.github.io/moon-tide/studio.html) · [小潔角色設定](KIYONE.md) · [部署與更新](DEPLOY.md)
 
 帶著背袋裡的黑貓，和小潔一起滑過月海上方的雪脊。沿途收集星光，遇到紫晶就浮躍，在空中調整落點。
 
-《月海滑行》是 D.E.A.（Dream Exploration Agency）夢境世界的獨立 3D 滑雪原型。目前有一條單人雪道，可選單板或雙板。遊戲介面使用繁體中文。美術風格、後續關卡與新角色尚未定案。
+《月海滑行》是 D.E.A.（Dream Exploration Agency）夢境世界的獨立 3D 滑雪原型。目前有一條單人雪道，可選單板或雙板。遊戲介面使用繁體中文。小潔採用日系賽璐璐風格。後續關卡與新角色尚未定案。
+
+[![小潔的髮型三視圖與兩款雪具的實際 3D 模型](art/kiyone.webp)](KIYONE.md)
+
+[直接查看髮型特寫](https://crazylittlej.github.io/moon-tide/studio.html#face) · 拖曳可繞著小潔旋轉，雙指或滾輪可調整距離。
 
 ## 玩法
 
@@ -46,6 +50,7 @@ open Moon-Tide.html
 | --- | --- |
 | [docs/index.html](docs/index.html) | 滑雪遊戲、跟拍鏡頭、輸入與計分 |
 | [docs/studio.html](docs/studio.html) | 小潔試裝室、視角與雪具切換 |
+| [docs/kiyone.js](docs/kiyone.js) | 雪道與試裝室共用的角色賽璐璐著色器 |
 | [docs/assets/](docs/assets/) | 兩款帶骨架和兩秒 Glide 循環動作的 GLB 模型 |
 | [docs/vendor/](docs/vendor/) | Babylon.js 9.40.0、glTF 載入器及其授權與聲明 |
 | [offline.py](offline.py) | 將遊戲、試裝室、引擎與模型打包成單一 HTML 檔 |
@@ -99,7 +104,7 @@ node tests/validate.cjs docs/assets/Kiyone-Skis.glb
 
 ## 提交與部署
 
-Git commit 訊息可用簡短的英文說明變更。以下是這次 README 的提交訊息。
+Git commit 訊息可用簡短的英文說明變更。例如先前加入雙語 README 時，使用了以下訊息。
 
 ```text
 docs: add an English README and a language switcher for Moon Tide

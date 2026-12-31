@@ -2,11 +2,15 @@
 
 [繁體中文](README.md) ｜ **English**
 
-[Play online](https://crazylittlej.github.io/moon-tide/) · [Kiyone’s Gear Studio](https://crazylittlej.github.io/moon-tide/studio.html) · [Deployment](#commits-and-deployment)
+[Play online](https://crazylittlej.github.io/moon-tide/) · [Kiyone’s Gear Studio](https://crazylittlej.github.io/moon-tide/studio.html) · [Character design](KIYONE.en.md) · [Deployment](DEPLOY.en.md)
 
 Ride the snowy ridge above the Sea of the Moon with Kiyone (小潔) and the black cat peeking out of her backpack. Collect stars, jump over purple crystals, and steer in midair to line up your landing.
 
-Moon Tide is a standalone 3D snow sports prototype set in the dream world of D.E.A. (Dream Exploration Agency). It has one single-player course and a choice of snowboard or skis. The game interface is in Traditional Chinese. The art direction, future courses, and additional characters are still open for discussion.
+Moon Tide is a standalone 3D snow sports prototype set in the dream world of D.E.A. (Dream Exploration Agency). It has one single-player course and a choice of snowboard or skis. The game interface is in Traditional Chinese. Kiyone uses anime-style cel shading. Future courses and additional characters are still open for discussion.
+
+[![Kiyone’s 3D model from three angles, with snowboard and skis](art/kiyone.webp)](KIYONE.en.md)
+
+[Open the hair close-up](https://crazylittlej.github.io/moon-tide/studio.html#face) · Drag to orbit Kiyone. Pinch or use the mouse wheel to zoom.
 
 ## How to play
 
@@ -46,6 +50,7 @@ open Moon-Tide.html
 | --- | --- |
 | [docs/index.html](docs/index.html) | The downhill game, chase camera, controls, and scoring |
 | [docs/studio.html](docs/studio.html) | Character viewer, camera presets, and gear selection |
+| [docs/kiyone.js](docs/kiyone.js) | Shared character shader for the course and the Gear Studio |
 | [docs/assets/](docs/assets/) | Two rigged GLB models, each with a two-second Glide loop |
 | [docs/vendor/](docs/vendor/) | Babylon.js 9.40.0, the glTF loader, licenses, and notices |
 | [offline.py](offline.py) | Packs the game, studio, engine, and models into a single HTML file |
@@ -99,7 +104,7 @@ node tests/validate.cjs docs/assets/Kiyone-Skis.glb
 
 ## Commits and deployment
 
-A short commit subject can describe the change in plain English. For example, this README update uses the following message.
+A short commit subject can describe the change in plain English. The commit that introduced the bilingual README used this message.
 
 ```text
 docs: add an English README and a language switcher for Moon Tide
@@ -107,8 +112,8 @@ docs: add an English README and a language switcher for Moon Tide
 
 See the [commit history](https://github.com/crazylittleJ/moon-tide/commits/main/) for previous changes. GitHub Pages publishes the game from `/docs` on `main`. After merging website changes into `main`, check the deployment in [Actions](https://github.com/crazylittleJ/moon-tide/actions).
 
-To restore the publishing configuration, open **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/docs**, and save. The [deployment guide](DEPLOY.md) includes rollback and troubleshooting steps in Traditional Chinese.
+To restore the publishing configuration, open **Settings → Pages**, select **Deploy from a branch**, choose **main** and **/docs**, and save. The [deployment guide](DEPLOY.en.md) includes rollback and troubleshooting steps.
 
 ## Third-party components
 
-See the licenses for [Babylon.js](docs/vendor/license.md) and the [glTF loader](docs/vendor/loader-license.md), along with the [NOTICE](docs/vendor/NOTICE.md). Each license applies only to its respective third-party component.
+See the licenses for [Babylon.js](docs/vendor/license.en.md) and the [glTF loader](docs/vendor/loader-license.en.md), along with the [NOTICE](docs/vendor/NOTICE.en.md). Each license applies only to its respective third-party component.

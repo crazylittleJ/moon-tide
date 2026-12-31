@@ -44,6 +44,7 @@ p{font-size:14px;letter-spacing:.04em;margin:12px 0 0;font-weight:600;text-shado
 </style>
 <script src="vendor/babylon.js"></script>
 <script src="vendor/babylon.glTFFileLoader.min.js"></script>
+<script src="kiyone.js"></script>
 </head>
 <body>
 <main>
@@ -52,7 +53,7 @@ p{font-size:14px;letter-spacing:.04em;margin:12px 0 0;font-weight:600;text-shado
 <header id="logo"><small>D.E.A. &nbsp; / &nbsp; 01</small><h1>月海滑行</h1><span>KIYONE &nbsp; · &nbsp; MOON TIDE</span></header>
 <a id="wardrobe" href="studio.html"><span>✦</span> 小潔試裝室</a>
 <section id="stats" hidden><div><span><b id="meters">0</b> / 600 m</span><i>✦ <b id="stars">0</b></i></div><div id="progress"><div id="bar"></div></div></section>
-<button id="pause" hidden aria-label="暫停">Ⅱ</button>
+<button id="pause" hidden aria-label="暫停"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:middle;fill:currentColor"><rect x="3" y="1" width="3.5" height="14" rx="1"/><rect x="9.5" y="1" width="3.5" height="14" rx="1"/></svg></button>
 <div id="notice"></div>
 <nav id="buttons" hidden><button data-k="ArrowLeft" aria-label="左轉">‹</button><button data-k="ArrowRight" aria-label="右轉">›</button><button data-k="Space">浮躍</button></nav>
 <div id="menu"><button id="play" disabled>載入中</button><p id="hint">左右鍵轉向　空白鍵浮躍　收集星光，避開紫晶</p></div>
@@ -151,6 +152,7 @@ async function boot(){
     world.setAttribute('aria-label','夢境中的雙板滑雪，左右移動收集星光，跳過紫色水晶')
  }
  const loaded=await B.ImportMeshAsync(source,scene,{pluginExtension:'.glb'});
+ applyKiyoneCel(scene,loaded.meshes,false);
  const hero=new B.TransformNode('Boarder',scene),glide=loaded.animationGroups.find(a=>a.name==='Glide')||loaded.animationGroups[0];
  for(const item of [...loaded.meshes,...loaded.transformNodes])if(!item.parent)item.parent=hero;
  if(glide)glide.start(true);

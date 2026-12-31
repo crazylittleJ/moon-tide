@@ -1,28 +1,34 @@
 # 部署《月海滑行》到 GitHub Pages
 
-[遊戲首頁](https://crazylittlej.github.io/moon-tide/) · [小潔試裝室](https://crazylittlej.github.io/moon-tide/studio.html) · [部署紀錄](https://github.com/crazylittleJ/moon-tide/actions)
+**繁體中文** ｜ [English](DEPLOY.en.md)
 
-網站發布來源是 `main` 分支的 `/docs` 目錄。引擎、模型與網頁都隨版本提交，部署不需要安裝 Node.js、Blender 或 Godot，也不需要另設金鑰。
+[回到 README](README.md) · [線上試玩](https://crazylittlej.github.io/moon-tide/) · [小潔試裝室](https://crazylittlej.github.io/moon-tide/studio.html) · [部署紀錄](https://github.com/crazylittleJ/moon-tide/actions)
+
+GitHub Pages 從 `main` 分支的 `/docs` 目錄發布遊戲。引擎、模型與網頁都隨版本提交，部署時無須安裝 Node.js、Blender 或 Godot，也無須另設金鑰。
 
 ## 初次設定或重新啟用
 
-1. 先確認 `main` 已包含 [docs/index.html](docs/index.html)、`docs/studio.html`、`docs/assets/`、`docs/vendor/` 和 `docs/.nojekyll`。
-2. 打開倉庫的 [Settings → Pages](https://github.com/crazylittleJ/moon-tide/settings/pages)。
-3. 在 **Build and deployment** 把 **Source** 設為 **Deploy from a branch**。
-4. 在 **Branch** 選 **main** 和 **/docs**，按 **Save**。
-5. 到 [Actions](https://github.com/crazylittleJ/moon-tide/actions) 確認對應提交的 **pages build and deployment** 執行成功，再從 Pages 設定頁按 **Visit site**。
+1. 確認 `main` 已包含 [docs/index.html](docs/index.html)、[docs/studio.html](docs/studio.html)、[docs/kiyone.js](docs/kiyone.js)、[docs/assets/](docs/assets/)、[docs/vendor/](docs/vendor/) 和 [docs/.nojekyll](docs/.nojekyll)。
+2. 開啟倉庫的 [Settings → Pages](https://github.com/crazylittleJ/moon-tide/settings/pages)。
+3. 在 **Build and deployment** 將 **Source** 設為 **Deploy from a branch**。
+4. 在 **Branch** 選擇 **main** 和 **/docs**，按 **Save**。
+5. 到 [Actions](https://github.com/crazylittleJ/moon-tide/actions) 確認該次提交的 **pages build and deployment** 已成功執行，再回到 Pages 設定頁按 **Visit site**。
 
-## 更新版本
+## 更新與驗收
 
-1. 在分支修改 `docs/` 下的遊戲或資源，依照 [README](README.md) 在本機試玩。若只改了模型生成程式，請先將驗證過的新 GLB 放入 `docs/assets/`。
-2. 檢查 Git 差異後提交，將變更合併到 `main`。GitHub Pages 會自動發布網站變更，無須再次按 Save 或上傳離線版。
-3. 在 Actions 核對部署的提交編號。用瀏覽器開啟遊戲，確認小潔出現，進試裝室切換雙板，返回雪道滑行，確認距離增加且可暫停與繼續。
-4. 若新版本有問題，用 GitHub 的 **Revert** 還原對應 PR，或對一般提交執行 `git revert <commit-sha>`。把還原提交合併回 `main` 後重新核對部署結果。
+1. 在開發分支修改 `docs/` 下的遊戲或資源，依照 [README](README.md) 在本機試玩。若修改了模型生成程式，請將驗證過的新 GLB 放入 `docs/assets/`。
+2. 用 `git diff` 檢查變更，提交後合併到 `main`。GitHub Pages 會自動發布網站變更，無須再次按 **Save** 或上傳離線版。
+3. 在 [Actions](https://github.com/crazylittleJ/moon-tide/actions) 比對部署的提交編號與預期版本。
+4. 開啟遊戲，確認小潔出現。進入「小潔試裝室」，選「雙板」，按「雙板滑行」返回雪道。按「開始滑行」後確認距離增加，再測試暫停與繼續。
+
+## 還原版本
+
+若新版有問題，可在 GitHub 用 **Revert** 還原對應的合併請求（PR）。若要還原一般提交，請將 `git revert <commit-sha>` 中的 `<commit-sha>` 換成該次提交的編號再執行。將還原提交合併至 `main` 後，重新檢查部署結果並試玩。
 
 ## 常見問題
 
-- **首頁 404**　核對 Pages 來源與 Actions 結果。網址要包含 `/moon-tide/`，不需要再加 `/docs/`。
-- **有標題但角色沒有載入**　打開瀏覽器開發者工具的 Network 分頁，檢查 `assets/Kiyone-Board.glb` 和 `assets/Kiyone-Skis.glb` 的檔名大小寫。資源連結要用相對路徑，避免以 `/` 開頭。確認瀏覽器支援 WebGL。
-- **看見舊版**　先核對部署完成的提交編號，再用無痕視窗開啟，或在 macOS 的 Chrome 按 Command+Shift+R 重新載入。
+- **首頁顯示 404**　核對 Pages 的發布來源與 Actions 結果。網址要包含 `/moon-tide/`，不需要再加 `/docs/`。
+- **有標題但角色沒有載入**　開啟瀏覽器開發者工具的 **Network** 分頁，檢查 `assets/Kiyone-Board.glb` 和 `assets/Kiyone-Skis.glb` 的檔名大小寫。資源連結要用相對路徑，避免以 `/` 開頭。確認瀏覽器支援 WebGL。
+- **仍然看見舊版**　先核對已完成部署的提交編號，再用無痕視窗開啟遊戲，或在 macOS 的 Chrome 按 Command+Shift+R 重新載入。
 
-參考 [GitHub Pages 發布來源設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+另見 [GitHub Pages 發布來源設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。

@@ -1,6 +1,6 @@
 {
-  "sha256": "449c2dc48b07733102cdb9281bbd631629c0984b87ddac556dadeb714667143e",
-  "bytes": 1289508,
+  "sha256": "a52478c565f1b8f6f66d48d0b1e7e302253b21a38ec429410af56443271014f2",
+  "bytes": 2129300,
   "validator": "2.0.0-dev.3.10",
   "issues": {
     "numErrors": 0,
@@ -13,8 +13,8 @@
   "meshes": [
     {
       "name": "Body",
-      "primitives": 16,
-      "triangles": 16648
+      "primitives": 21,
+      "triangles": 37454
     },
     {
       "name": "Companion",
@@ -29,27 +29,34 @@
     {
       "name": "Ribbon",
       "primitives": 4,
-      "triangles": 1560
+      "triangles": 3064
     }
   ],
-  "triangles": 26596,
+  "triangles": 48906,
   "materials": [
     "Skin",
-    "Snow",
-    "Onyx",
+    "Ice",
+    "Lash",
     "Iris",
     "Honey",
-    "Ice",
+    "IrisGold",
+    "EyeLight",
+    "Snow",
     "Hair",
+    "SkinShade",
+    "BlushShade",
     "Blush",
-    "Coral",
-    "Wine",
     "Ink",
     "Indigo",
+    "Espresso",
     "Silk",
+    "Glaze",
+    "Coat",
     "Cherry",
     "Brass",
-    "Coat",
+    "Wine",
+    "Coral",
+    "Onyx",
     "Steel"
   ],
   "bones": [

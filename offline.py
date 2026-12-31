@@ -23,18 +23,18 @@ page='''<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>小潔・月海滑行 ｜ D.E.A.</title><style id="theme"></style>
 '''
-for src in ['babylon.js','babylon.glTFFileLoader.min.js']:
-    js=read(vendor/src)
+for src in (vendor/'babylon.js',vendor/'babylon.glTFFileLoader.min.js',web/'kiyone.js'):
+    js=read(src)
     assert '</script' not in js.lower()
     page+='<script>\n'+js+'\n</script>\n'
-notice='\n'.join(read(vendor/f) for f in ['NOTICE.md','license.md','loader-license.md'])
+notice='\n'.join(read(vendor/f) for f in ['NOTICE.txt','license.txt','loader-license.txt'])
 page+='<script type="text/plain" id="third-party-notices">'+notice+'</script>\n'
 page+='</head><body><script>\n'
 page+='const models='+quote({n:model(n) for n in ['Board','Skis']})+';\n'
 page+='''function unpackModel(id){return Uint8Array.from(atob(models[id]),ch=>ch.charCodeAt(0))}
 window.addEventListener('hashchange',()=>location.reload());
 window.packedSnow=true;
-if(location.hash==='#studio' || location.hash==='#studio-skis'){
+if(['#studio','#studio-skis','#face'].includes(location.hash)){
   document.title='小潔 ｜ 雪境試裝室';
   mountStudio()
 }else{mountSlope()}

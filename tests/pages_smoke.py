@@ -20,6 +20,7 @@ def visit(browser, url, mobile):
     errors = []
     assets = set()
     page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
     page.on("requestfailed", lambda req: errors.append(req.url))
 
     def response(r):
@@ -39,13 +40,26 @@ def visit(browser, url, mobile):
     def ready():
         page.wait_for_function("document.querySelector('#world') && !document.querySelector('#play').disabled")
 
+    def check_model():
+        page.wait_for_function("preview.scene.isReady()")
+        materials = page.evaluate("""() => preview.result.meshes
+            .filter(m => m.skeleton && m.material)
+            .map(m => [m.material.name, m.material.isReady(m)])""")
+        assert materials and all(name.endswith('• Cel') and ok for name, ok in materials)
+        assert any(name.startswith('Hair ') for name, _ in materials)
+
     page.goto(url)
     ready()
     press('#wardrobe')
     page.wait_for_function("window.preview && preview.mode === 'board'")
+    check_model()
+    press('#face')
+    assert page.locator('#face').get_attribute('aria-pressed') == 'true'
     press('#rear')
     press('#skis')
     page.wait_for_function("preview.mode === 'skis'")
+    check_model()
+    assert page.locator('#rear').get_attribute('aria-pressed') == 'true'
     if not mobile:
         press('#board')
         page.wait_for_function("preview.mode === 'board'")

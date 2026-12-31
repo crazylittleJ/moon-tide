@@ -62,6 +62,7 @@ button,.gear button{font-size:12px;padding:0 10px;height:35px}
 </style>
 <script src="vendor/babylon.js"></script>
 <script src="vendor/babylon.glTFFileLoader.min.js"></script>
+<script src="kiyone.js"></script>
 </head><body>
 <div class="sky" aria-hidden="true">
 <svg class="moon" viewBox="0 0 120 120" fill="#fffdeb"><path d="M72 7A52 52 0 1 0 112 73A47 47 0 0 1 72 7"/><path d="M85 17Q86 37 104 39Q86 41 85 61Q83 41 66 39Q83 37 85 17M108 42Q109 51 117 52Q109 53 108 62Q107 53 99 52Q107 51 108 42"/></svg>
@@ -144,8 +145,11 @@ async function start(){
  }
  function view(b){
    spin(false);stop();active(b.id);close=b.id==='face';document.body.classList.toggle('detail',close);
-   camera.setTarget(new V(0,close?1.075:.715,close?.128:0));
-   camera.alpha=b.id==='rear'&&mode==='board'?-2.03:Number(b.dataset.a);camera.beta=close?1.44:b.id==='rear'?1.19:1.32;
+   const board=mode==='board';
+   camera.setTarget(close ? new V(board ? .033 : 0,board ? 1.079 : 1.119,.126) : new V(0,.715,0));
+   // The board stance turns the head by 10° independently of the shoulders.
+   camera.alpha=board && b.id==='rear' ? -2.03 : Number(b.dataset.a)-(board ? Math.PI/18 : 0);
+   camera.beta=close?1.46:b.id==='rear'?1.19:1.32;
    fit();
  }
  fit();
@@ -181,6 +185,7 @@ async function start(){
      const source=id==='board'?"assets/Kiyone-Board.glb":"assets/Kiyone-Skis.glb";
      cache[id]=B.ImportMeshAsync(source,scene,{pluginExtension:".glb"}).then(result=>{
        result.meshes[0].setEnabled(false);
+       applyKiyoneCel(scene,result.meshes,true);
        const glide=result.animationGroups.find(a=>a.name==="Glide");
        if(!glide)throw Error('找不到 Glide 動作');
        glide.stop();return {result,glide};
@@ -199,7 +204,8 @@ async function start(){
        mode=id;
        $('ride').href=(window.packedSnow?'':'index.html')+(id==='skis'?'#skis':'#game');
        $('ride').textContent=(id==='skis'?'← 雙板滑行':'← 單板滑行');
-       if($('rear').getAttribute('aria-pressed')==='true')view($('rear'));
+       const selected=document.querySelector('.views button[aria-pressed="true"]');
+       if(selected)view(selected);
        for (const b of ['board','skis'])$(b).setAttribute('aria-pressed',String(id===b));
      }
      $('status').textContent='';
@@ -216,6 +222,7 @@ async function start(){
  window.addEventListener('resize',()=>{engine.resize();fit()});
  engine.runRenderLoop(()=>{if(auto)camera.alpha+=.00045*Math.min(80,engine.getDeltaTime());scene.render()});
  await change(location.hash==='#studio-skis'?'skis':'board');
+ if(location.hash==='#face')view($('face'));
 }
 start().catch(e=>{console.error(e);$('status').textContent='無法啟動模型預覽，請確認瀏覽器支援 WebGL。'});
 </script></body></html>
