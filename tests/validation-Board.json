@@ -1,0 +1,81 @@
+{
+  "sha256": "449c2dc48b07733102cdb9281bbd631629c0984b87ddac556dadeb714667143e",
+  "bytes": 1289508,
+  "validator": "2.0.0-dev.3.10",
+  "issues": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "numHints": 0,
+    "messages": [],
+    "truncated": false
+  },
+  "meshes": [
+    {
+      "name": "Body",
+      "primitives": 16,
+      "triangles": 16648
+    },
+    {
+      "name": "Companion",
+      "primitives": 9,
+      "triangles": 4496
+    },
+    {
+      "name": "Equipment",
+      "primitives": 6,
+      "triangles": 3892
+    },
+    {
+      "name": "Ribbon",
+      "primitives": 4,
+      "triangles": 1560
+    }
+  ],
+  "triangles": 26596,
+  "materials": [
+    "Skin",
+    "Snow",
+    "Onyx",
+    "Iris",
+    "Honey",
+    "Ice",
+    "Hair",
+    "Blush",
+    "Coral",
+    "Wine",
+    "Ink",
+    "Indigo",
+    "Silk",
+    "Cherry",
+    "Brass",
+    "Coat",
+    "Steel"
+  ],
+  "bones": [
+    "Root",
+    "Hips",
+    "Spine",
+    "Head",
+    "Bow",
+    "Lids",
+    "Cat",
+    "Arm.L",
+    "Forearm.L",
+    "Hand.L",
+    "Arm.R",
+    "Forearm.R",
+    "Hand.R",
+    "Thigh.L",
+    "Shin.L",
+    "Foot.L",
+    "Thigh.R",
+    "Shin.R",
+    "Foot.R",
+    "Board"
+  ],
+  "clips": [
+    "Glide"
+  ],
+  "duration": 2
+}

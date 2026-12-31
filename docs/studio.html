@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小潔 Kiyone ｜ D.E.A. 雪境試裝室</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172d49;--red:#bb2444;--edge:clamp(22px,4vw,72px);font:500 15px system-ui,"PingFang TC","Noto Sans CJK TC",sans-serif;color:var(--ink)}
+body{margin:0;background:radial-gradient(ellipse at 50% 52%,#fff 0%,#ffffff4d 41%,#fff0 76%),linear-gradient(#94c8ed,#d6efff 39%,#f9fdff 63%,#cfe4f5 100%);height:100vh;height:100dvh;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none}
+#view,.sky{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none}
+#view{cursor:grab}#view:active{cursor:grabbing}
+.sky{overflow:hidden;pointer-events:none}
+#ridge{mask-image:linear-gradient(#000 82%,transparent);-webkit-mask-image:linear-gradient(#000 82%,transparent);width:100%;height:37%;position:absolute;top:33%}
+#snow{position:absolute;inset:0;height:100%;width:100%}
+.moon{position:absolute;top:16%;right:17%;width:clamp(60px,8vw,138px);aspect-ratio:1;filter:drop-shadow(0 0 22px #fff9)}
+header,footer{position:absolute;left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header{top:max(4.5vh,env(safe-area-inset-top))}
+footer{bottom:max(5vh,calc(env(safe-area-inset-bottom) + 26px));display:grid;grid-template-columns:1fr auto 1fr}
+.mark{display:flex;align-items:center;gap:15px}
+.brand{background:var(--red);width:54px;height:54px;padding:7px;border-radius:16px 16px 4px 16px;transform:rotate(-6deg)}
+h1{font-size:clamp(25px,2.7vw,38px);margin:0;line-height:1.22;letter-spacing:.05em;font-weight:800}
+h1 span{font-size:.39em;letter-spacing:.2em;font-weight:800}
+small{font-weight:650;font-size:11px;letter-spacing:.12em;display:block;margin-top:4px;color:#304e6c}
+button{display:flex;gap:7px;align-items:center;justify-content:center;appearance:none;background:none;border:0;color:inherit;cursor:pointer;font:inherit;font-size:14px;font-weight:650;padding:0 19px;white-space:nowrap;height:43px;line-height:1;border-radius:30px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #1680c0;outline-offset:3px}
+@media(hover:hover){button:hover{background:#d5e8f7}}
+button:active{transform:scale(.965)}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+.gear button[aria-pressed=true]{background:var(--red)}
+button svg{height:21px;width:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav{pointer-events:auto;border-radius:35px;display:flex;background:#ffffffdc;border:1px solid white;padding:4px;align-items:center;gap:1px;box-shadow:0 6px 27px #2e60891a;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.actions{justify-self:end}
+.tools{justify-self:start}
+.tools button,.actions button{width:45px;padding:0}
+#play svg{fill:currentColor}#play svg+svg,#play.paused svg:first-child{display:none}
+#play.paused svg+svg{display:block}
+#hint,#status{position:absolute;text-align:center;pointer-events:none;margin:0;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;letter-spacing:.05em;color:#405e7b}
+#hint{bottom:-24px;text-shadow:0 0 5px white,0 0 4px white,0 0 4px white}
+#status{top:49%;font-weight:700;background:white;border-radius:26px;padding:13px 20px;box-shadow:0 5px 30px #467da224}
+#status:empty{display:none}
+body.detail #hint{padding:2px 12px;background:#f5fbffde;border-radius:20px}
+@media(max-width:760px) and (orientation:portrait){
+:root{--edge:16px}
+header{top:max(3vh,env(safe-area-inset-top))}
+.mark{gap:9px}.brand{width:39px;height:39px;padding:4px;border-radius:10px 10px 3px 10px}h1{font-size:23px}small{font-size:9px;letter-spacing:.03em}.gear button{padding:0 10px;font-size:13px;gap:4px}.gear svg{width:17px}
+footer{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 24px);grid-template-columns:1fr 1fr;row-gap:14px}
+.views{grid-row:2;grid-column:1/3;justify-self:center}
+.views button{padding:0 clamp(14px,4vw,24px)}
+.moon{top:15%;right:12%}
+#ridge{height:24%;top:44%}
+}
+@media(max-width:370px) and (orientation:portrait){.gear svg,.brand{display:none}.views button{padding:0 12px}}
+@media(max-height:580px) and (orientation:landscape), (max-width:760px) and (orientation:landscape){
+:root{--edge:14px}header{top:12px}footer{display:flex;align-items:flex-end;bottom:max(12px,env(safe-area-inset-bottom))}
+small,#hint,.tools,.brand{display:none}h1{font-size:22px}
+button,.gear button{font-size:12px;padding:0 10px;height:35px}
+.views{flex-direction:column}.actions button{width:37px}
+}
+@media(max-height:680px) and (orientation:portrait){.tools,.actions{position:absolute;bottom:60px}.actions{right:0}.tools{left:0}footer{display:flex;justify-content:center}.gear button{height:35px}.moon{display:none}}
+#ride{position:absolute;top:calc(max(5vh,env(safe-area-inset-top)) + 78px);left:max(var(--edge),env(safe-area-inset-left));color:#17365a;text-decoration:none;background:#fffe;box-shadow:0 3px 18px #20437014;display:block;padding:10px 17px;border-radius:28px;font-weight:650;font-size:14px}
+#ride:hover{background:#172d49;color:white}
+@media(max-height:580px),(max-width:760px){#ride{top:calc(max(3vh,env(safe-area-inset-top)) + 65px);font-size:13px;padding:8px 15px}}
+</style>
+<script src="vendor/babylon.js"></script>
+<script src="vendor/babylon.glTFFileLoader.min.js"></script>
+</head><body>
+<div class="sky" aria-hidden="true">
+<svg class="moon" viewBox="0 0 120 120" fill="#fffdeb"><path d="M72 7A52 52 0 1 0 112 73A47 47 0 0 1 72 7"/><path d="M85 17Q86 37 104 39Q86 41 85 61Q83 41 66 39Q83 37 85 17M108 42Q109 51 117 52Q109 53 108 62Q107 53 99 52Q107 51 108 42"/></svg>
+<svg id="ridge" viewBox="0 0 1600 380" preserveAspectRatio="none">
+<defs><linearGradient id="fog" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0" offset=".25"/><stop stop-color="#f9fdff" offset="1"/></linearGradient>
+<path id="pine" d="M0-60L-7-35H-4L-12-20H-8L-17 0H17L8-20H12L4-35H7Z"/></defs>
+<path fill="#b4d6ef" d="M0 80L55 131 163 33 215 93 238 89 352 184 443 127 539 191 600 155 824 262 1124 118 1182 155 1263 76 1301 91 1381 14 1519 139 1600 98V380H0Z"/>
+<path fill="#eefaff" d="M0 80L55 131 163 33 129 127 186 101 75 201 104 149 0 202ZM238 89L352 184 443 127 404 183 366 198 337 247ZM1124 118L1182 155 1263 76 1223 154 1255 146 1137 204ZM1301 91L1381 14 1358 131 1402 99 1282 230 1308 129 1221 205Z"/>
+<path fill="#9fc7e6" d="M0 213L96 157 173 208 324 192 434 258 724 276 1120 285 1301 213 1389 176 1477 193 1600 103V380H0Z"/>
+<path fill="#78a6ca" d="M0 211Q214 279 413 293T1252 292Q1451 259 1600 216V380H0Z"/>
+<g id="trees" fill="#78a6ca"/>
+<path fill="url(#fog)" d="M0 0H1600V380H0Z"/>
+</svg>
+<svg id="snow"></svg></div>
+<canvas id="view" aria-label="小潔的滑雪模型，拖曳可旋轉，雙指或滾輪可縮放"></canvas>
+<header>
+<div class="mark"><svg class="brand" viewBox="0 0 48 48" aria-hidden="true">
+<path fill="none" stroke="white" stroke-linejoin="round" stroke-width="3" d="M5 23 7 6 18 14Q24 12 30 14L41 6 43 23C47 49 1 49 5 23Z"/>
+<path fill="white" d="M24 17Q25 26 33 27Q25 28 24 37Q23 28 15 27Q23 26 24 17"/></svg>
+<div><h1>小潔 <span>KIYONE</span></h1><small>D.E.A.　夢境事務所</small></div></div>
+<nav class="gear" aria-label="雪具">
+<button id="board" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="8" y="1" width="8" height="22" rx="4" transform="rotate(30 12 12)"/></svg>單板</button>
+<button id="skis" aria-pressed="false"><svg viewBox="0 0 24 24" transform="rotate(30)"><path d="M6 22V4Q8-1 10 4V22ZM14 22V4Q16-1 18 4V22Z"/></svg>雙板</button>
+</nav></header>
+<a href="index.html" id="ride">← 回到雪道</a>
+<footer>
+<nav class="tools" aria-label="縮放">
+<button id="out" title="縮小" aria-label="縮小"><svg viewBox="0 0 24 24"><path d="M5 12H19"/></svg></button>
+<button id="in" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></svg></button>
+</nav>
+<nav class="views" aria-label="鏡頭">
+<button id="front" data-a="1.57">正面</button>
+<button id="side" data-a="0">側面</button>
+<button id="rear" data-a="-1.57">背面</button>
+<button id="face" data-a="1.57">特寫</button>
+</nav>
+<nav class="actions" aria-label="動作">
+<button id="spin" aria-pressed="false" title="自動旋轉" aria-label="自動旋轉"><svg viewBox="0 0 24 24"><path d="M7 15C-2 13 0 6 12 6S27 15 14 17M17 13 13 17 17 20"/></svg></button>
+<button id="play" title="暫停" aria-label="暫停"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5H10V19H8ZM15 5H17V19H15Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4 19 12 7 20Z"/></svg></button>
+</nav>
+<p id="hint">拖曳旋轉　·　雙指或滾輪縮放</p>
+</footer>
+<p role="status" id="status">正在讀取小潔的模型…</p>
+<script>
+const $=id=>document.getElementById(id);
+let seed=211;
+const rnd=()=>((seed=Math.imul(16807,seed)>>>0)/4294967296);
+for(let i=0;i<112;i++){
+ const d=rnd()*390,x=i%2?1600-d:d,y=224+d*.2,s=(1-d/580)*(.4+rnd()*1.2);
+ $('trees').insertAdjacentHTML('beforeend','<use href="#pine" transform="translate('+x+' '+y+') scale('+s+')"/>');
+}
+for(let i=0;i<88;i++){
+ const x=rnd()*100+'%',y=rnd()*70+'%',s=rnd();
+ $('snow').insertAdjacentHTML('beforeend','<circle cx="'+x+'" cy="'+y+'" r="'+(1+s*s*2.3)+'" fill="white" opacity="'+(.3+s*.65)+'"/>');
+}
+async function start(){
+ const B=BABYLON,canvas=$('view'),V=B.Vector3;
+ const engine=new B.Engine(canvas,true,{alpha:true,preserveDrawingBuffer:false});
+ engine.setHardwareScalingLevel(1/Math.min(2,window.devicePixelRatio||1));
+ const scene=new B.Scene(engine);
+ scene.useRightHandedSystem=true;
+ scene.clearColor=new B.Color4(0,0,0,0);
+ const camera=new B.ArcRotateCamera("Orbit",.99,1.29,4.7,new V(0,.71,0),scene);
+ camera.minZ=.025;camera.fov=.6;camera.lowerRadiusLimit=1.35;camera.upperRadiusLimit=11;
+ camera.lowerBetaLimit=.18;camera.upperBetaLimit=1.61;camera.panningSensibility=0;
+ camera.wheelDeltaPercentage=.045;camera.pinchDeltaPercentage=.008;camera.attachControl(canvas,true);
+ let close=false,auto=false,paused=false,mode='',serial=0;
+ function fit(){
+   const ratio=canvas.clientWidth/canvas.clientHeight;
+   camera.radius=close?Math.max(2.24,1.73/ratio):Math.max(canvas.clientHeight<590&&ratio>1?3.87:4.86,3.04/ratio);
+ }
+ function stop(){
+   camera.inertialAlphaOffset=camera.inertialBetaOffset=camera.inertialRadiusOffset=0;
+ }
+ function active(id){
+   document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',String(b.id===id)));
+ }
+ function spin(on){
+   auto=on;$('spin').setAttribute('aria-pressed',String(auto));if(auto)active('');
+ }
+ function view(b){
+   spin(false);stop();active(b.id);close=b.id==='face';document.body.classList.toggle('detail',close);
+   camera.setTarget(new V(0,close?1.075:.715,close?.128:0));
+   camera.alpha=b.id==='rear'&&mode==='board'?-2.03:Number(b.dataset.a);camera.beta=close?1.44:b.id==='rear'?1.19:1.32;
+   fit();
+ }
+ fit();
+ document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>view(b));
+ canvas.addEventListener('pointerdown',()=>{spin(false);active('')});
+ $('spin').onclick=()=>{stop();spin(!auto)};
+ for(const id of ['in','out'])$(id).onclick=()=>{
+    stop();camera.radius=Math.max(camera.lowerRadiusLimit,Math.min(camera.upperRadiusLimit,camera.radius*(id==='in'?.82:1.22)));
+ };
+ const fill=new B.HemisphericLight("Sky",new V(0,1,0),scene);
+ fill.intensity=1.23;fill.groundColor=new B.Color3(.56,.59,.72);
+ const key=new B.DirectionalLight("Sun",new V(-.4,-.75,-.62),scene);key.intensity=2.2;
+ const back=new B.DirectionalLight("Back",new V(.3,-.4,.95),scene);back.intensity=1.78;
+ // A soft contact shadow with a pale compass ring, separate from the exported GLB.
+ const floor=B.MeshBuilder.CreateGround("Compass",{width:2.38,height:2.38},scene);
+ const map=new B.DynamicTexture("Contact",768,scene,false);map.hasAlpha=true;
+ const ctx=map.getContext();ctx.translate(384,384);
+ ctx.save();ctx.scale(.59,1);
+ const grad=ctx.createRadialGradient(0,0,2,0,0,316);
+ grad.addColorStop(0,'rgba(30,64,97,.53)');grad.addColorStop(.68,'rgba(30,64,97,.19)');grad.addColorStop(1,'rgba(30,64,97,0)');
+ ctx.fillStyle=grad;ctx.fillRect(-320,-320,640,640);ctx.restore();
+ ctx.strokeStyle='rgba(255,255,255,.93)';ctx.lineWidth=3;
+ ctx.beginPath();ctx.arc(0,0,337,0,Math.PI*2);ctx.stroke();
+ for(let k=0;k<48;k++){
+   ctx.beginPath();ctx.moveTo(349,0);ctx.lineTo(k%12?354:371,0);ctx.stroke();ctx.rotate(Math.PI/24);
+ }
+ map.update();
+ const mat=floor.material=new B.StandardMaterial("Light",scene);
+ mat.disableLighting=true;mat.emissiveTexture=map;mat.opacityTexture=map;floor.position.y=-.006;
+ const cache={};
+ async function load(id){
+   if(!cache[id]){
+     const source=id==='board'?"assets/Kiyone-Board.glb":"assets/Kiyone-Skis.glb";
+     cache[id]=B.ImportMeshAsync(source,scene,{pluginExtension:".glb"}).then(result=>{
+       result.meshes[0].setEnabled(false);
+       const glide=result.animationGroups.find(a=>a.name==="Glide");
+       if(!glide)throw Error('找不到 Glide 動作');
+       glide.stop();return {result,glide};
+     }).catch(e=>{delete cache[id];throw e});
+   }
+   return cache[id];
+ }
+ async function change(id){
+   const seq=++serial;
+   try{
+     const {result,glide}=await load(id);
+     if(seq!==serial)return;
+     if(mode!==id){
+       if(window.preview){preview.glide.stop();preview.result.meshes[0].setEnabled(false)}
+       result.meshes[0].setEnabled(true);glide.start(true);if(paused)glide.pause();
+       mode=id;
+       $('ride').href=(window.packedSnow?'':'index.html')+(id==='skis'?'#skis':'#game');
+       $('ride').textContent=(id==='skis'?'← 雙板滑行':'← 單板滑行');
+       if($('rear').getAttribute('aria-pressed')==='true')view($('rear'));
+       for (const b of ['board','skis'])$(b).setAttribute('aria-pressed',String(id===b));
+     }
+     $('status').textContent='';
+     window.preview={scene,result,glide,camera,mode};
+   }catch(e){if(seq===serial){console.error(e);$('status').textContent='模型讀取失敗，請確認檔案並重新選擇。'}}
+ }
+ for(const id of ['board','skis'])$(id).onclick=()=>change(id);
+ $('play').onclick=()=>{
+   paused=!paused;
+   if(window.preview)paused?preview.glide.pause():preview.glide.play(true);
+   const btn=$('play');btn.classList.toggle('paused',paused);
+   btn.title=paused?'播放':'暫停';btn.setAttribute('aria-label',btn.title);
+ };
+ window.addEventListener('resize',()=>{engine.resize();fit()});
+ engine.runRenderLoop(()=>{if(auto)camera.alpha+=.00045*Math.min(80,engine.getDeltaTime());scene.render()});
+ await change(location.hash==='#studio-skis'?'skis':'board');
+}
+start().catch(e=>{console.error(e);$('status').textContent='無法啟動模型預覽，請確認瀏覽器支援 WebGL。'});
+</script></body></html>

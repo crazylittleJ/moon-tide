@@ -1,0 +1,84 @@
+{
+  "sha256": "f4f18c58ca70c9e0d1c812d54f07341b9161cd85aa5653fb81478a1235e944b0",
+  "bytes": 1321960,
+  "validator": "2.0.0-dev.3.10",
+  "issues": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "numHints": 0,
+    "messages": [],
+    "truncated": false
+  },
+  "meshes": [
+    {
+      "name": "Body",
+      "primitives": 16,
+      "triangles": 16024
+    },
+    {
+      "name": "Companion",
+      "primitives": 9,
+      "triangles": 4496
+    },
+    {
+      "name": "Equipment",
+      "primitives": 6,
+      "triangles": 4600
+    },
+    {
+      "name": "Ribbon",
+      "primitives": 4,
+      "triangles": 1560
+    }
+  ],
+  "triangles": 26680,
+  "materials": [
+    "Skin",
+    "Snow",
+    "Onyx",
+    "Iris",
+    "Honey",
+    "Ice",
+    "Hair",
+    "Blush",
+    "Coral",
+    "Wine",
+    "Ink",
+    "Indigo",
+    "Silk",
+    "Cherry",
+    "Brass",
+    "Coat",
+    "Steel"
+  ],
+  "bones": [
+    "Root",
+    "Hips",
+    "Spine",
+    "Head",
+    "Bow",
+    "Lids",
+    "Cat",
+    "Arm.L",
+    "Forearm.L",
+    "Hand.L",
+    "Pole.L",
+    "Arm.R",
+    "Forearm.R",
+    "Hand.R",
+    "Pole.R",
+    "Thigh.L",
+    "Shin.L",
+    "Foot.L",
+    "Ski.L",
+    "Thigh.R",
+    "Shin.R",
+    "Foot.R",
+    "Ski.R"
+  ],
+  "clips": [
+    "Glide"
+  ],
+  "duration": 2
+}
