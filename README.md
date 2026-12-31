@@ -1,26 +1,31 @@
 # 月海滑行 · Moon Tide
 
-[線上試玩](https://crazylittlej.github.io/moon-tide/)　·　[小潔試裝室](https://crazylittlej.github.io/moon-tide/studio.html)　·　[部署與更新](DEPLOY.md)
+**繁體中文** ｜ [English](README.en.md)
+
+[線上試玩](https://crazylittlej.github.io/moon-tide/) · [小潔試裝室](https://crazylittlej.github.io/moon-tide/studio.html) · [部署與更新](DEPLOY.md)
 
 帶著背袋裡的黑貓，和小潔一起滑過月海上方的雪脊。沿途收集星光，遇到紫晶就浮躍，在空中調整落點。
 
-這是 D.E.A. 夢境世界的獨立 3D 滑雪原型。現階段開放單人、單關與兩種雪具。美術風格、後續關卡與新角色設定仍待專案負責人共同設計。
+《月海滑行》是 D.E.A.（Dream Exploration Agency）夢境世界的獨立 3D 滑雪原型。目前有一條單人雪道，可選單板或雙板。遊戲介面使用繁體中文。美術風格、後續關卡與新角色尚未定案。
 
 ## 玩法
 
 按「開始滑行」出發。全程 600 公尺，共有 66 顆星光。每顆星光加 1 分，撞上紫晶會減速並扣 1 分，最低為 0 分。
 
+出發前或抵達終點後，點右上角的「小潔試裝室」選擇雪具。點左上角的「單板滑行」或「雙板滑行」就能帶著選好的裝備回到雪道。
+
 | 操作 | 鍵盤 | 觸控 |
 | --- | --- | --- |
+| 出發或在終點重玩 | Enter | 點「開始滑行」或「再滑一次」 |
 | 轉向 | ← / → 或 A / D | 左右拖曳或按住方向鍵 |
-| 浮躍 | 空白鍵 | 點「浮躍」 |
-| 暫停及繼續 | Esc 或 P | 點暫停或繼續滑行 |
+| 滑行中浮躍 | 空白鍵 | 點「浮躍」 |
+| 暫停或繼續 | Esc 或 P | 點「Ⅱ」或「繼續滑行」 |
 
-按 R 可以重來。想換雪具時，進入「小潔試裝室」，選擇單板或雙板，再點左上角的滑行按鈕回到雪道。
+想從起點重來，按 R 即可重設距離與分數。
 
 ## 本機試玩
 
-使用支援 WebGL 的瀏覽器。從專案根目錄啟動 Python 3 靜態伺服器，開啟 [本機雪道](http://127.0.0.1:8000/) 或 [試裝室](http://127.0.0.1:8000/studio.html)。按 Ctrl+C 關閉。
+下載專案並啟動 Python 3 靜態伺服器。用支援 WebGL 的瀏覽器開啟 [本機雪道](http://127.0.0.1:8000/) 或 [試裝室](http://127.0.0.1:8000/studio.html)。在終端機按 Ctrl+C 關閉伺服器。
 
 ```sh
 git clone https://github.com/crazylittleJ/moon-tide.git
@@ -28,7 +33,7 @@ cd moon-tide
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-在 macOS 上也可以產生內嵌兩個模型和引擎的離線版。這個輸出檔不需要提交。
+以下指令都從專案根目錄執行。在 macOS 上可產生並開啟內嵌兩個模型和引擎的離線版。這個輸出檔不需要提交。
 
 ```sh
 python3 offline.py Moon-Tide.html
@@ -43,6 +48,7 @@ open Moon-Tide.html
 | [docs/studio.html](docs/studio.html) | 小潔試裝室、視角與雪具切換 |
 | [docs/assets/](docs/assets/) | 兩款帶骨架和兩秒 Glide 循環動作的 GLB 模型 |
 | [docs/vendor/](docs/vendor/) | Babylon.js 9.40.0、glTF 載入器及其授權與聲明 |
+| [offline.py](offline.py) | 將遊戲、試裝室、引擎與模型打包成單一 HTML 檔 |
 | [build_kiyone.py](build_kiyone.py) | 以 Blender 重建小潔、黑貓、雪具和動作 |
 | [godot/](godot/) | Godot 4 角色與動作檢視專案 |
 | [tests/](tests/) | 瀏覽器試玩、骨架檢查、模型驗證報告及渲染工具 |
@@ -74,6 +80,11 @@ BLENDER="/Applications/Blender.app/Contents/MacOS/Blender"
 
 ```sh
 cp docs/assets/*.glb godot/
+```
+
+若要在命令列檢查模型匯入與動作，可執行以下指令。檢查過程不會開啟預覽視窗。
+
+```sh
 godot --headless --path godot --import
 godot --headless --path godot --quit-after 15
 ```
@@ -85,5 +96,17 @@ npm install --no-save --package-lock=false gltf-validator@2.0.0-dev.3.10
 node tests/validate.cjs docs/assets/Kiyone-Board.glb
 node tests/validate.cjs docs/assets/Kiyone-Skis.glb
 ```
+
+## 提交與部署
+
+Git commit 訊息可用簡短的英文說明變更。以下是這次 README 的提交訊息。
+
+```text
+docs: add an English README and a language switcher for Moon Tide
+```
+
+在 [提交紀錄](https://github.com/crazylittleJ/moon-tide/commits/main/) 查看各版本。GitHub Pages 會從 `main` 的 `/docs` 發布遊戲。更新網站檔案並合併到 `main` 後，到 [Actions](https://github.com/crazylittleJ/moon-tide/actions) 核對部署結果。設定與還原步驟見 [部署說明](DEPLOY.md)。
+
+## 第三方元件
 
 第三方元件的授權見 [Babylon.js](docs/vendor/license.md)、[glTF 載入器](docs/vendor/loader-license.md) 與 [NOTICE](docs/vendor/NOTICE.md)。這些授權僅適用於對應的第三方元件。
