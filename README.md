@@ -10,9 +10,9 @@
 
 ## 小潔的 3D 造型
 
-**A 款「清雅」**　雙頰微微收窄，從顴骨到下巴保留柔和的弧度。琥珀色杏眼修長，淡珊瑚色的嘴唇微微上揚。開啟[臉部特寫](https://crazylittlej.github.io/moon-tide/studio.html#face)，等小潔眨眼，再拖曳轉到側面，看鼻尖與唇峰的立體輪廓。用雙指或滑鼠滾輪可調整距離。
+**A 款「清雅」與原版琥珀眼**　小潔保留清雅版的眉形、圓潤的鼻尖和淡珊瑚色的唇色，雙頰微微收窄。眼睛恢復原版的琥珀色虹膜、眼形、眼距、睫毛與眨眼動作。眼周以漸層銜接清雅版的膚色。開啟[臉部特寫](https://crazylittlej.github.io/moon-tide/studio.html#face)，等小潔眨眼，再拖曳轉到側面，看鼻尖與唇峰的立體輪廓。用雙指或滑鼠滾輪可調整距離。
 
-![小潔的清雅造型與臉部細節](art/kiyone.webp)
+![小潔的清雅臉型與原版琥珀色眼睛](art/kiyone.webp)
 
 小潔維持約五頭身，保留輕薄瀏海、半束短髮與後腦的紅蝴蝶結。切到[上身視角](https://crazylittlej.github.io/moon-tide/studio.html#jacket)，沿著米白色交領看向紅色腰封，再轉到背面看背帶與黑貓。切換單板與雙板可比較展臂和握杖時的袖形。
 
@@ -50,7 +50,7 @@ python3 offline.py
 open Moon-Tide.html
 ```
 
-預設檔名是 `Moon-Tide.html`，Git 會忽略這個檔案。如要另存新檔，可執行 `python3 offline.py Moon-Tide-Kiyone.html`。
+預設檔名是 `Moon-Tide.html`，Git 會忽略這個檔案。如要另存新檔，可執行 `python3 offline.py Moon-Tide-Amber.html`。
 
 ## 專案結構
 
@@ -63,9 +63,10 @@ open Moon-Tide.html
 | [docs/assets/](docs/assets/) | 兩款帶骨架和兩秒 Glide 動作的 GLB 模型，以及橫向和直向的 WebP 遠景 |
 | [docs/vendor/](docs/vendor/) | Babylon.js 9.40.0、glTF 載入器及其授權與聲明 |
 | [offline.py](offline.py) | 將遊戲、試裝室、引擎、背景與模型打包成單一 HTML 檔 |
-| [model/face.json](model/face.json) | 3D 臉型、五官位置與貼圖色彩的共用參數 |
-| [model/paint_face.cjs](model/paint_face.cjs) | 以 Node.js 繪製眉眼、腮紅、鼻尖與唇色 |
-| [model/Kiyone-Skin.jpg](model/Kiyone-Skin.jpg) | 兩款模型共用的臉部貼圖，已隨專案提供 |
+| [model/face.json](model/face.json) | 雙頰、下顎、眉形、鼻唇與腮紅參數 |
+| [model/paint_face.cjs](model/paint_face.cjs) | 以 Node.js 繪製眉毛、腮紅、鼻尖與唇色，再融入原版眼周 |
+| [model/Original-portrait.jpg](model/Original-portrait.jpg) | 取自 `4ba0a7c` 的原始臉部貼圖，重繪時只取眼周 |
+| [model/Kiyone-Skin.jpg](model/Kiyone-Skin.jpg) | 兩款模型共用的合成貼圖，已隨專案提供 |
 | [build_kiyone.py](build_kiyone.py) | 以 Blender 重建小潔、黑貓、雪具和動作 |
 | [godot/](godot/) | Godot 4 角色與動作檢視專案 |
 | [tests/](tests/) | 瀏覽器試玩、骨架檢查、模型驗證報告及渲染工具 |
@@ -91,14 +92,14 @@ python3 -m venv .venv
 
 ### 臉部貼圖與模型重建
 
-專案已包含臉部 JPEG，直接重建模型時可跳過重繪步驟。若修改了[五官或配色參數](model/face.json)，可用 Node.js 執行下列指令，覆寫 `model/Kiyone-Skin.jpg`。如有手繪修改，請先備份。
+專案已包含合成好的臉部 JPEG。若只調整臉頰寬度，可跳過貼圖步驟，直接重建模型。若更改[眉形、腮紅或鼻唇參數](model/face.json)，請保留 [Original-portrait.jpg](model/Original-portrait.jpg)，再執行下列指令。程式會從原圖擷取眼周並覆寫 `model/Kiyone-Skin.jpg`，無須重新生成人像。若有手繪修改，請先備份。
 
 ```sh
 npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100
 node model/paint_face.cjs
 ```
 
-若更動眼睛的位置或大小，請同步調整 [WebGL 眼皮參數](docs/kiyone.js)，並依照[角色設定](KIYONE.md)檢查眨眼時眼皮與睫毛是否對齊。
+眼形和眼距沿用原版的固定 UV 尺度。若修改眼周對位，請一併核對立體睫毛與 [WebGL 著色器](docs/kiyone.js)中的眼皮位置。檢查方式見[角色設定](KIYONE.md)。
 
 用 Blender 4.3.2 執行下列指令，會讀取參數和貼圖，在 `rebuild/` 重建兩款可編輯的 Blender 檔及 GLB。請將手動修改的版本另存。以下以 macOS 為例。
 
@@ -136,7 +137,7 @@ node tests/validate.cjs docs/assets/Kiyone-Skis.glb
 本次更新使用以下 Git 提交訊息。
 
 ```text
-feat: refine Kiyone’s almond eyes and slim her cheeks
+feat: restore Kiyone’s original amber eyes on the slimmer face
 ```
 
 在 [提交紀錄](https://github.com/crazylittleJ/moon-tide/commits/main/) 查看各版本。GitHub Pages 會從 `main` 的 `/docs` 發布遊戲。更新網站檔案並合併到 `main` 後，到 [Actions](https://github.com/crazylittleJ/moon-tide/actions) 核對部署結果。設定與還原步驟見 [部署說明](DEPLOY.md)。

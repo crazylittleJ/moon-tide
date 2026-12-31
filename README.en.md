@@ -10,9 +10,9 @@ Moon Tide is a standalone 3D snow sports prototype set in the dream world of D.E
 
 ## Kiyone in 3D
 
-**Design A · Quiet Elegance (清雅)**　Kiyone’s slightly slimmer cheeks taper gently from her cheekbones to her chin. Her almond-shaped eyes are amber, and her soft coral lips curve up slightly. Open the [close-up view](https://crazylittlej.github.io/moon-tide/studio.html#face) and watch her blink. Drag to see the tip of her nose and the curve of her upper lip in profile. Pinch or use the mouse wheel to zoom.
+**Design A · Quiet Elegance (清雅) with the original amber eyes**　Kiyone keeps the slightly slimmer cheeks, brows, rounded nose tip, and soft coral smile of Design A. Her original amber irises, eye shape, spacing, lashes, and blink return. The edges of the eye area blend softly into the new skin tone. Open the [close-up view](https://crazylittlej.github.io/moon-tide/studio.html#face) and watch her blink. Drag to see the tip of her nose and the curve of her upper lip in profile. Pinch or use the mouse wheel to zoom.
 
-![A close look at Kiyone’s Quiet Elegance design](art/kiyone.webp)
+![Kiyone’s slimmer face and original amber eyes](art/kiyone.webp)
 
 Kiyone keeps her proportions of roughly five heads tall, her wispy bangs, and her short hair tied half up with a red bow. Open the [upper-body view](https://crazylittlej.github.io/moon-tide/studio.html#jacket) to trace the ivory lapels down to the red sash, then orbit to see the straps and her cat. Switch between snowboard and skis to see how the sleeves move as she spreads her arms or grips the poles.
 
@@ -50,7 +50,7 @@ python3 offline.py
 open Moon-Tide.html
 ```
 
-Git ignores the default output, `Moon-Tide.html`. To save a separate copy, run `python3 offline.py Moon-Tide-Kiyone.html`.
+Git ignores the default output, `Moon-Tide.html`. To save a separate copy, run `python3 offline.py Moon-Tide-Amber.html`.
 
 ## Project structure
 
@@ -63,9 +63,10 @@ Git ignores the default output, `Moon-Tide.html`. To save a separate copy, run `
 | [docs/assets/](docs/assets/) | Two rigged GLBs with two-second Glide loops and wide and tall WebP backgrounds |
 | [docs/vendor/](docs/vendor/) | Babylon.js 9.40.0, the glTF loader, licenses, and notices |
 | [offline.py](offline.py) | Packs the game, studio, engine, backgrounds, and models into a single HTML file |
-| [model/face.json](model/face.json) | Shared parameters for facial geometry, feature placement, and texture colors |
-| [model/paint_face.cjs](model/paint_face.cjs) | Node.js script that paints the brows, eyes, blush, nose tip, and lips |
-| [model/Kiyone-Skin.jpg](model/Kiyone-Skin.jpg) | Finished face texture shared by both models |
+| [model/face.json](model/face.json) | Parameters for the cheeks, jaw, brows, nose, lips, and blush |
+| [model/paint_face.cjs](model/paint_face.cjs) | Node.js script that paints the brows, blush, nose, and lips, then blends in the original eye area |
+| [model/Original-portrait.jpg](model/Original-portrait.jpg) | Original face texture from `4ba0a7c`, used only for the eye area |
+| [model/Kiyone-Skin.jpg](model/Kiyone-Skin.jpg) | Finished composite face texture shared by both models |
 | [build_kiyone.py](build_kiyone.py) | Rebuilds Kiyone, her cat, gear, and animations in Blender |
 | [godot/](godot/) | Godot 4 project for previewing the models and animations |
 | [tests/](tests/) | Browser tests, rig checks, model validation reports, and rendering tools |
@@ -91,14 +92,14 @@ To compare two versions, point the replay test at the previous version’s `docs
 
 ### Face texture and model builds
 
-The repository includes the finished JPEG, so you can skip repainting when rebuilding the models as shipped. If you edit the [facial features or palette](model/face.json), use the following Node.js commands to redraw `model/Kiyone-Skin.jpg`. Back up any hand-painted changes first.
+The finished face texture is included. If you change only cheek width, skip this step and rebuild the models. If you edit the [brows, blush, nose, or lips](model/face.json), keep [Original-portrait.jpg](model/Original-portrait.jpg) in place and run these commands. The script takes the eye area from that image and overwrites `model/Kiyone-Skin.jpg`. There is no need to generate another portrait. Back up any hand-painted edits first.
 
 ```sh
 npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100
 node model/paint_face.cjs
 ```
 
-If you change the eye positions or dimensions, update the [WebGL eyelid parameters](docs/kiyone.js) and check blink alignment as described in the [character notes](KIYONE.en.md).
+Eye shape and spacing use the original fixed UV scale. If you change how the eye area maps to the face, check the alignment of the 3D lashes and the eyelids in the [WebGL shader](docs/kiyone.js). See the [character notes](KIYONE.en.md) for the blink check.
 
 These Blender 4.3.2 commands read the parameters and texture to regenerate both editable Blender files and their GLBs in `rebuild/`. Keep manual edits in a separate file. The example uses the macOS Blender path.
 
@@ -136,7 +137,7 @@ node tests/validate.cjs docs/assets/Kiyone-Skis.glb
 The face update uses the following commit message.
 
 ```text
-feat: refine Kiyone’s almond eyes and slim her cheeks
+feat: restore Kiyone’s original amber eyes on the slimmer face
 ```
 
 See the [commit history](https://github.com/crazylittleJ/moon-tide/commits/main/) for previous changes. GitHub Pages publishes the game from `/docs` on `main`. After merging website changes into `main`, check the deployment in [Actions](https://github.com/crazylittleJ/moon-tide/actions).

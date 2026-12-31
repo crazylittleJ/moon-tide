@@ -18,7 +18,7 @@ COLORS = dict(Ink="171524", Hair="282333", Silk="49415a", Coat="202139",
               Onyx="10101a", Steel="a1baca", Ice="fffdfa")
 
 # The portrait map ships beside the build script.
-COLORS.update({'Hair': '241E21', 'HairShade': '1A171B', 'HairSable': '30272A', 'Ribbon': 'B90E2B', 'RibbonEdge': 'E52B3C', 'RibbonWine': '7D0A23', 'Wool': '242537', 'WoolShade': '181a2a', 'Hakama': '353750', 'PlumSilk': '740f28', 'Vermilion': 'bb192f', 'Pollen': 'd69a53', 'Pearl': 'ffe2c4', 'Graphite': '171420', 'PackRed': 'be1739', 'PackInk': '631127', 'OnyxLight': '282535', 'OnyxDark': '090913', 'IrisAmber': 'e17b2e', 'EarFelt': '9b5c64', 'Whisker': '998796', 'Twill': '262538', 'Skin': 'ffcead', 'Ear': 'd78d7c', 'Complexion': 'ffffff', 'PearlLight': 'ffe9cd', 'Lash': '2e1729'})
+COLORS.update({'Hair': '241E21', 'HairShade': '1A171B', 'HairSable': '30272A', 'Ribbon': 'B90E2B', 'RibbonEdge': 'E52B3C', 'RibbonWine': '7D0A23', 'Wool': '242537', 'WoolShade': '181a2a', 'Hakama': '353750', 'PlumSilk': '740f28', 'Vermilion': 'bb192f', 'Pollen': 'd69a53', 'Pearl': 'ffe2c4', 'Graphite': '171420', 'PackRed': 'be1739', 'PackInk': '631127', 'OnyxLight': '282535', 'OnyxDark': '090913', 'IrisAmber': 'e17b2e', 'EarFelt': '9b5c64', 'Whisker': '998796', 'Twill': '262538', 'Skin': 'ffcead', 'Ear': 'd78d7c', 'Complexion': 'ffffff', 'PearlLight': 'ffe9cd', 'Lash': '351f21'})
 
 portrait_file=Path(__file__).resolve().parent/'model'/'Kiyone-Skin.jpg'
 parser = argparse.ArgumentParser()
@@ -232,12 +232,14 @@ sections=[
 # The surface, eyelids and painted albedo share this local coordinate system.
 # Origin at the centre of the skull, +Z up. Measurements are in millimetres.
 look=json.loads((portrait_file.parent/'face.json').read_text())
-lid_height=-(look['cy']+look['ry']*.26)*.001
-joint('Lids',H,(0,-.084,lid_height),(0,-.084,lid_height+.021))
+joint('Lids',H,(0,-.084,-.0065),(0,-.084,.019))
+
 def section(z):
     i=next((i for i in range(len(sections)-1) if sections[i+1][0]>=z),len(sections)-2)
     w,front,mid,rear=arc_value(sections,(i+(z-sections[i][0])/(sections[i+1][0]-sections[i][0]))/(len(sections)-1))[1:]
-    w+=look['cheek']*math.exp(-((z+54)/29)**2)+look['jaw']*math.exp(-((z+87)/20)**2)
+    # Keep the original orbital cross-sections and lash roots.
+    blend=smooth(-13.,-27.,z)
+    w+=blend*look['cheek']*math.exp(-((z+54)/29)**2)+blend*look['jaw']*math.exp(-((z+87)/20)**2)
     # Interpolate from full cheeks to the smaller chin without a sharp jaw angle.
     if z < -39:
         arc=76.3*math.sqrt(max(0.004,1-((z+7)/104.3)**2))
@@ -255,11 +257,7 @@ def sculpt(x,z,w,front,center):
     depth+=coat*(4.2*g(35,27,30,19)+2.65*g(26,40,31,28)+
                  3.3*g(48,54,17,20)+2.4*g(42,-13,25,16)+
                  2.7*g(13,-16,21,15)+2.15*g(51,0,22,24))
-    cx,cy,rx,ry=[look[k] for k in ('cx','cy','rx','ry')]
-    depth+=coat*(-3.55*g(cx,cy,rx*1.37,ry*1.31)+
-                 7.1*g(cx,cy,rx*.94,ry*1.06)+
-                 1.7*g(cx+3,cy-ry-2,rx,5.1)+1.25*g(cx+4,cy+ry,rx,4.9)+
-                 2.9*g(50,cy,13,ry))
+    # The original eye sockets, corneas and tear troughs are blended below.
     # A single curved ridge and round tip. The alar groove fades in cel light.
     n=look['nose']
     depth+=look['bridge']*(4.65*g(0,n-30,10,21)+8.25*g(0,n-11,9.2,17)+
@@ -272,7 +270,17 @@ def sculpt(x,z,w,front,center):
              +2.18*g(0,l+4,sw*.74,4.1)-1.1*math.exp(-((curve/1.45)**2+(x/sw)**2))
              -1.43*g(sw,l-3,4.1,4.5)-1.56*g(0,l+12,15,6.7))
     depth+=1.1*g(0,96,19,9)
-    return center-depth
+    base=center-depth
+    influence=smooth(6.,17.,x)*smooth(68.,59.,x)*smooth(28.,14.,y)*smooth(-28.,-13.,y)
+    if influence<=0:return base
+    # Original eye area in the same local millimetres, with positive Y down.
+    orbit=(center-front)*math.sqrt(1-t*t)
+    orbit+=(3.4*g(39,23,22,16)+4.2*g(25,34,19,24)+2.6*g(47,57,16,24)
+            +3.5*g(39,-17,19,10)+2.9*g(12,-16,13,9)-1.7*g(61,-12,13,17))
+    orbit+=(-5.2*g(33,-1,23,14)+8.8*g(34,.3,15.4,11.2)+1.5*g(32,11,19,3.5)
+            +1.6*g(35,-11,18,3)-.82*g(33,-13,17,2.2)+2.9*g(51,1,12,9))
+    orbit+=4.3*g(0,8,10,23)+8.3*g(0,28,9.7,18)+8.5*g(0,40,9.7,9.4)
+    return base+influence*(center-orbit-base)
 
 def portrait(x,z,w):
     # The texture extends well past the bridge of the ear. Hold the skin
@@ -280,14 +288,10 @@ def portrait(x,z,w):
     return (.5+x/200,1-(89-max(-87,min(87,z)))/200)
 
 def blink_weight(x,z):
+    # Keep the lashes together while blending the lid into the brow.
     xp=abs(x)
-    cx,cy,rx,ry=[look[k] for k in ('cx','cy','rx','ry')]
-    distance=abs(z+cy)
-    # Keep the brow fixed and reserve a few millimetres of motion for the
-    # crease. The closed lash retains a printable width in unlit GLB views.
-    limit=ry+5.4 if z+cy>0 else ry+11
-    return (.953*smooth(cx-rx-9,cx-rx-1,xp)*smooth(cx+rx+11,cx+rx+4.7,xp)*
-            smooth(limit,ry+1.1,distance))
+    peak=7.9+5.5*math.exp(-((xp-35.)/16.)**2)
+    return smooth(8.,16.,xp)*smooth(66.,59.,xp)*smooth(-22,-12,z)*smooth(peak+5.6,peak,z)
 
 def contour(z):
     if z>=-28:return z
@@ -424,50 +428,38 @@ def auricle(side):
 for ear_side in (-1,1):
     auricle(ear_side)
 
-# Tapered upper lash, modelled to the same two cubic arcs as the liner.
-def lash_line(sign):
-    rx,ry,rise=[look[k] for k in ('rx','ry','rise')]
-    guides=[(-rx,.29*ry+rise),(-.8*rx,-1.08*ry+rise),(-.08*rx,-1.25*ry),
-            (.45*rx,-ry-.44*rise),(.85*rx,-.8*ry-.76*rise),
-            (rx,-.42*ry-rise),(rx,-rise)]
-    def edge(t):
-        index=0 if t<.64 else 3
-        f=t/.64 if index==0 else (t-.64)/.36
-        weights=((1-f)**3,3*(1-f)**2*f,3*(1-f)*f*f,f**3)
-        def component(i):return sum(a*b[i] for a,b in zip(weights,guides[index:]))
-        return look['cx']+component(0),-look['cy']-component(1)
-    def curve(x,z,depth):
+# Upper lash line. Each root follows the same Lids weight as the surrounding
+# surface. The forward curl stays visible in profile, even during a blink.
+for sign in [-1,1]:
+    points=[(17.7,-7.8),(20,-2.1),(23.5,4.9),(28,8.6),(32,10.3),
+            (36,10.1),(41.9,9),(46,7.3),(50,4.95),(54,2.67),(58,2.45),(61,4.5)]
+    def lash_root(t):
+        x,z=arc_value(points,t)
         w,front,mid,rear=section(z)
-        return V((sign*x,sculpt(x,z,w,front,mid)-depth,z))*.001
+        return V((sign*x,sculpt(x,z,w,front,mid),z))*.001,blink_weight(x,z)
     def grow(rings,weights):
         begin=len(batches[part][0])
         loft(H,'Lash',rings)
         for i,weight in enumerate(weights):
-            if weight<.00001:continue
             for j in range(len(rings[i])):
-                blends[part,begin+i*len(rings[0])+j]=('Lids',weight)
-    rows=[];weights=[]
-    for i in range(53):
-        t=.016+.966*i/52
-        x,z=edge(t)
-        v=math.sin(pi*t)**.65
-        r=.053+.64*v*look['lash']/3.
-        p=curve(x,z+r*.38,.12)
-        rows.append([p+V((0,(.3+r*1.6)*cos(j*pi/4)*.001,r*sin(j*pi/4)*.001))
-                     for j in range(8)])
-        weights.append(blink_weight(x,z))
-    grow(rows,weights)
-    # Only three short flicks break the silhouette in profile.
-    for t,size in [(.688,2.05),(.782,3.6),(.891,2.53)]:
-        x,z=edge(t)
+                blends[(part,begin+i*len(rings[0])+j)]=('Lids',weight)
+    strand=[];influences=[]
+    for t in range(33):
+        p,f=lash_root(t/32)
+        radius=.00027+.00067*sin(pi*t/32)
+        strand.append([p+V((0,radius*1.32*cos(i*pi/4)-.00016,radius*sin(i*pi/4))) for i in range(8)])
+        influences.append(f*(1.-.022*sin(pi*t/32)**2))
+    grow(strand,influences)
+    for i in range(26):
+        t=.15+.82*i/26
+        p,f=lash_root(t)
+        length=(.0019+.0031*t)*(.9+.18*sin(i*14.3))
         rows=[]
-        for u in [0,.32,.64,.86,1.]:
-            point=curve(x,z+.5,.53)+.001*V((sign*size*u*.88,-size*1.08*u,size*.57*u*u))
-            r=(.044+.51*(1-u))*.001
-            rows.append([point+V((r*cos(j*pi/3),0,r*sin(j*pi/3))) for j in range(6)])
-        grow(rows,[blink_weight(x,z)]*len(rows))
-
-for sign in [-1,1]:lash_line(sign)
+        for u in (0,.44,.76,1):
+            radius=.000146*(1-.76*u)
+            center=p+V((sign*length*u*(.88*t-.19+.15*sin(7*i)),-length*u,length*u*(u*.64-.08)))
+            rows.append([center+V((radius*cos(k*2*pi/5),0,radius*sin(k*2*pi/5))) for k in range(5)])
+        grow(rows,[f*(1.-.022*sin(pi*t)**2)]*len(rows))
 
 # Hair guide coordinates use degrees around and down the skull, offsets in mm.
 # Independent strips keep their transverse UV even when they turn into the tie.

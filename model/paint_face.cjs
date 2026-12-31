@@ -1,7 +1,7 @@
 // Kiyone's face albedo. All coordinates are millimetres on the head rest mesh.
-// The Bézier eyelid is also the guide for the 3D lash on the rig.
+// The eye region and the matching lash mesh use the original portrait coordinates.
 // Run with Node and @napi-rs/canvas. The texture itself is bundled with the game.
-const {createCanvas} = require('@napi-rs/canvas');
+const {createCanvas,loadImage} = require('@napi-rs/canvas');
 const fs=require('node:fs'), path=require('node:path');
 const f=require('./face.json');
 const N=2000, tex=createCanvas(N,N), g=tex.getContext('2d');
@@ -23,34 +23,19 @@ function haze(x,y,w,h,col,opacity,angle=0){
   const v=stops(g.createRadialGradient(0,0,.04,0,0,1),[[0,col],[.5,col+'92'],[1,col+'00']]);
   g.globalAlpha=opacity;g.fillStyle=v;g.fillRect(-1,-1,2,2);g.restore();
 }
-function glint(x,y,w,h,c){
-  shape(c,[x,y-h],[x+.1*w,y-.12*h,x+.18*w,y-.09*h,x+w,y],
-          [x+.18*w,y+.09*h,x+.1*w,y+.12*h,x,y+h],
-          [x-.1*w,y+.12*h,x-.18*w,y+.09*h,x-w,y],
-          [x-.18*w,y-.09*h,x-.1*w,y-.12*h,x,y-h]);
-}
 g.fillStyle=grad(-62,108,[0,'#f1b399'],[.41,'#ffe0c7'],[.74,'#ffe2cb'],[1,'#ffd7bf']);
 g.fillRect(-101,-90,202,202);
 haze(0,45,70,66,'#fff0d9',.62);
-const {cx,cy,rx,ry,iris,rise,brow,lip,smile,nose,soft,blush,lash}=f;
+const {browX,browY,browLift,lip,smile,nose,soft,blush}=f;
 // More modelling of the nose and lips at the natural end of the range.
 const nuance=Math.max(0,Math.min(1,(soft-.39)/.48));
-function eye(side){
+function cheekAndBrow(side){
  g.save();g.scale(side,1);
- haze(49,cy+23.2,30,17,'#fc7b89',blush,-.13);
- haze(53,cy+20,18.5,7.9,'#ff8d93',blush*.48,-.12);
- haze(57,cy-4,19,20,'#df806c',.22);
- haze(34,cy-ry,27,10,'#c37667',.24);
- haze(35,cy+ry+1.1,20,6.7,'#ed907e',.29);
- // Restrained strokes on the cheeks and catchlight in the lower lid.
- if(nuance<.8)for(let i=-2;i<=2;i++){
-  const x=47+3.53*i,y=cy+22-i*.28;
-  oval('#cc71812e',x,y,.37,1.69-.23*Math.abs(i),.51);
- }
- oval('#fff7e5d0',39,cy+ry+3.4,1.39,.6,-.14);
- // A tapered warm brow, raised slightly at the tail.
- g.save();g.translate(cx,cy-brow);
- const lift=rise*.78;
+ haze(49,26.7,30,17,'#fc7b89',blush,-.13);
+ haze(53,23.5,18.5,7.9,'#ff8d93',blush*.48,-.12);
+ haze(57,-.5,19,20,'#df806c',.22);
+ g.translate(browX,browY);
+ const lift=browLift;
  g.scale(1.,.925+nuance*.18);
  g.globalAlpha=.97-.06*nuance;
  shape('#634344',[-17.5,-1.6],[-11.9,-4.26,2,-6.7-lift,12,-3.57-lift],
@@ -58,79 +43,8 @@ function eye(side){
       [-15.89,.09,-17.32,-.11,-17.5,-1.6]);
  shape('#8f5e58',[-16.6,-1.67],[-9,-4.48,5,-6.14-lift,12,-3.44-lift],[2,-5.14-lift,-8.2,-3.63,-16.6,-1.67]);
  g.restore();
- g.translate(cx,cy);
- // Open *slightly* lower at the inner corner.
- function curve(){
-   g.beginPath();g.moveTo(-rx,.29*ry+rise);
-   g.bezierCurveTo(-.8*rx,-1.08*ry+rise,-.08*rx,-1.25*ry,.45*rx,-ry-.44*rise);
-   g.bezierCurveTo(.85*rx,-.8*ry-.76*rise,rx,-.42*ry-rise,rx,-rise);
-   g.bezierCurveTo(.94*rx,.77*ry-rise,.63*rx,1.07*ry-.53*rise,.04*rx,1.055*ry);
-   g.bezierCurveTo(-.48*rx,1.06*ry+.47*rise,-.81*rx,.78*ry+rise,-rx,.29*ry+rise);g.closePath();
- }
- g.save();
- curve();g.clip();
- const sclera=grad(-ry,ry,[0,'#ada0aa'],[.23,'#e2d8e1'],[.255,'#fff6f2'],[.86,'#fffefa'],[1,'#fff2e8']);
- g.fillStyle=sclera;g.fillRect(-rx-2,-ry-9,2*rx+4,2*ry+18);
- haze(rx,2,2.4*iris,ry*2,'#fb897f',.14);
- g.save();
- // The optical centres converge slightly. Highlights stay on the key-light side.
- g.translate(-1.85,-.092*ry);g.scale(iris,ry*1.027);
- oval('#291522',0,0,1.062,1.078);
- const glass=grad(-1,1,[0,'#170f20'],[.33,'#593849'],[.54,'#8b4851'],[.8,f.eyeTint],[1,f.flare]);
- oval(glass,0,0,.938,.957);g.clip();
- haze(.15,.79,.92,.42,'#ffb556',.76);
- // Faceted honey-coloured iris. The pale crescent follows its lower edge.
- for(let i=-9;i<=9;i++){
-  let a=i*.144+.057;
-  g.save();g.rotate(a);
-  const tip=.589+.148*Math.cos(i*4.6);
-  shape(i%2===0?'#ffe18d5a':'#f08b4e8a',[-.049,.96],[-.031,tip],[.039,.93]);
-  g.restore();
- }
- shape('#ffe2a084',[-.68,.549],[-.23,.895,.23,.875,.717,.398],[.538,.837,-.27,1.16,-.68,.549]);
- oval('#281725',-.008,-.132,.453,.568);
- oval('#190e1b',-.008,-.195,.311,.426);
- haze(.098,.488,.286,.18,'#ffae4b',.69);
- g.scale(side,1);
- shape('#aea1c77c',[-1,-.32],[-.439,-.83,.47,-.71,1,-.38],[1,-.24],[.52,-.42,-.48,-.48,-1,-.08]);
- haze(-.472,-.41,.41,.36,'#fffdf0',.42);
- oval('#fffdfa',-.435,-.405,.208,.178,-.43);
- oval('#ffffff',-.18,-.18,.072,.064);
- oval('#fff1c4',.56,.465,.084,.081);
- oval('#ffefbb',.253,.714,.117,.042,-.4);
- glint(-.51,.415,.092,.123,'#ffe39d');
- g.restore();
- // Shadow cast by the overhanging lid.
- shape('#4a1e3620',[-rx,-ry*1.55],[rx,-ry*1.55],[rx,-rise+.27*ry],
-     [.15*rx,-.84*ry,-.64*rx,-.73*ry,-rx,.62*ry+rise]);
- g.restore();
- const ink=nuance>.7?'#41202a':'#291523', m=lash;
- const y=-ry-rise*.44;
- shape(ink,[-rx,.31*ry+rise],[-.8*rx,-1.08*ry+rise,-.08*rx,-1.25*ry,.45*rx,y],
-    [.85*rx,-.8*ry-.76*rise,rx,-.42*ry-rise,rx,-rise],
-    [rx-.15,.47*ry-rise,rx-1.36,.61*ry-rise],
-    [rx+1.96,.27*ry-rise,rx+2.53,-.46*ry-rise],
-    [rx+4.34-1.42*nuance,-.54*ry-rise,rx+5.25-2.4*nuance,-.86*ry-rise],
-    [rx+3.42,-.683*ry-rise,rx+1.24,-.66*ry-rise,rx-.52,-.83*ry-rise],
-    [.5*rx,-ry-m*1.25-.5*rise,.16*rx,-ry-m*1.49,-.04*rx,-ry-m*1.18],
-    [-.88*rx,-ry-m*.34+rise,-rx,-.08*ry+rise,-rx,.31*ry+rise]);
- if(nuance>.75) {
-   for(let i=0;i<6;i++){
-     let t=i/5, x=rx*(.245+.692*t),h=-ry*(1.17-.52*t*t)-rise*.7;
-     shape('#32141dbf',[x-1.6,h+.23],[x+.63,h-.58,x+1.35+3*t,h-3.2-1.25*t],
-           [x+1.4+2.67*t,h+.21,x+.22,h+1.52]);
-   }
-   haze(5,-ry-1.42,rx*1.3,ry*.45,'#81483a',.16);
- }else shape(ink,[rx-7,-ry-.41*rise],[rx-2,-ry-1-rise,rx+1.34,-ry-3.19-rise],[rx, -ry+1-rise,rx-4,-ry+1.1-rise]);
- shape(ink,[rx-2,-ry*.3-rise],[rx+2,-ry*.22-rise,rx+4,-ry*.44-rise],[rx+2.2,.16*ry-rise,rx-1,.2*ry-rise]);
- shape('#713641',[-rx,.28*ry+rise],[-.88*rx,.57*ry+rise,-.54*rx,ry+.54*rise,-rx*.32,ry+.28*rise],[-rx*.62,ry+.94*rise,-rx,.62*ry+rise,-rx,.28*ry+rise]);
- shape('#572230',[.16*rx,ry+.38],[.89*rx,ry-.86*rise,rx,.45*ry-rise,rx,-rise],
-       [1.086*rx,.79*ry-rise,.65*rx,1.12*ry-.46*rise,.16*rx,ry+.38]);
- shape('#ac615b54',[-rx+1,-ry-1+rise],[-rx+.9,-ry-3+rise,-.35*rx,-ry-9,rx*.32,-ry-6.18],
-     [-.42*rx,-ry-7.2,-.77*rx,-ry-2+rise,-rx+1,-ry-1+rise]);
- g.restore();
 }
-eye(-1);eye(1);
+cheekAndBrow(-1);cheekAndBrow(1);
 if(nuance>.01){
  g.save();
  for (const side of [-1,1]){
@@ -170,4 +84,46 @@ shape('#e385755c',[-w,-2.85],[-.6*w,.21,-.4*w,-2.36,-.2*w,-1.65],[-.03*w,-.96,.0
 shape('#75313e',[-w,-3.62],[-.65*w,-.81,-.3*w,-1.01,0,-.71],[.4*w,-.92,.65*w,-.79,w,-3.82],[.92*w,-2.19,.43*w,.87,0,.85],[-.48*w,.94,-.928*w,-1.82,-w,-3.62]);
 oval('#fff5deed',-1.62,3.76,w*.15,.62,.024);
 if (nuance>.7) oval('#ffe8d3dd',2.49,3.36,.69,.41,.073);
-fs.writeFileSync(path.join(__dirname,'Kiyone-Skin.jpg'),tex.toBuffer('image/jpeg',98));
+// Project the original eyes into the new head's UV space. The upper and
+// lower halves have slightly different scales in the source portrait.
+function ramp(a,b,x){
+  const u=Math.max(0,Math.min(1,(x-a)/(b-a)));
+  return u*u*(3-2*u);
+}
+async function finish(){
+  const image=await loadImage(path.join(__dirname,'Original-portrait.jpg'));
+  if(image.width!==1254||image.height!==1254)throw Error('Original portrait must be 1254 x 1254');
+  const eyes=createCanvas(N,N).getContext('2d');
+  const step=N/200;
+  eyes.scale(step,step);eyes.translate(100,89);
+  eyes.imageSmoothingQuality='high';
+  eyes.drawImage(image,0,0,1254,585,-627/5.34,-585/5.29,1254/5.34,585/5.29);
+  eyes.drawImage(image,0,585,1254,669,-627/5.34,0,1254/5.34,669/5.04);
+  const base=g.getImageData(0,0,N,N), layer=eyes.getImageData(0,0,N,N);
+  for(let j=0;j<N;j++){
+    const y=(j+.5)/step-89;
+    if(y < -18 || y > 24)continue;
+    for(let i=0;i<N;i++){
+      const x=Math.abs((i+.5)/step-100);
+      const t=(x-35)/22;
+      const fade=ramp(7.5,16.2,x)*ramp(68,59,x)*ramp(-17.8,-12.6,y)*ramp(23,12.6,y);
+      if(!fade)continue;
+      const orbit=Math.hypot(t,(y+2.5*t)/12.3);
+      const at=4*(j*N+i);
+      // The cornea, liner and fine lashes remain full strength. Soften
+      // only the skin highlights outside the original lid margins.
+      const top=-10.6+.022*(x-34)**2+.056*Math.max(0,28-x)**2;
+      const bottom=10-.019*(x-31)**2+.044*Math.max(0,23-x)**2;
+      const distance=Math.max(top-y,y-bottom,16.5-x,x-55);
+      const skin=ramp(92,181,layer.data[at])*ramp(-.1,7.5,distance);
+      const weight=fade*ramp(1.62,.98,orbit)*(1-.57*skin);
+      for(let c=0;c<3;c++){
+        base.data[at+c]+=weight*(layer.data[at+c]-base.data[at+c]);
+      }
+    }
+  }
+  g.resetTransform();
+  g.putImageData(base,0,0);
+  fs.writeFileSync(path.join(__dirname,'Kiyone-Skin.jpg'),tex.toBuffer('image/jpeg',98));
+}
+finish().catch(e=>{console.error(e);process.exitCode=1});

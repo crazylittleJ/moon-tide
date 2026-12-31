@@ -1,6 +1,6 @@
 {
-  "sha256": "ece0b7f9c0d35bea73e3e631e1fa44c3534e98e202cd8d43f2940d247223e5f0",
-  "bytes": 6986756,
+  "sha256": "71d4d4cee08b0f777a9b98a77b07911f177dd8caba707a8c6150519b561ef026",
+  "bytes": 7073620,
   "validator": "2.0.0-dev.3.10",
   "issues": {
     "numErrors": 0,
@@ -135,7 +135,7 @@
     {
       "name": "Body",
       "primitives": 20,
-      "triangles": 124102
+      "triangles": 124998
     },
     {
       "name": "Companion",
@@ -153,7 +153,7 @@
       "triangles": 6372
     }
   ],
-  "triangles": 153920,
+  "triangles": 154816,
   "materials": [
     "Complexion",
     "Skin",

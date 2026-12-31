@@ -78,54 +78,55 @@
       vec3 warm=vec3(1.,.67,.43),cool=vec3(.54,.67,.95);
       vec3 col=paint;
       #ifdef PORTRAIT
-        // The albedo is registered to the local head in millimetres. Tint the
-        // skin separately from the enamel eyes to preserve the line art.
+        // One UV set, measured in head millimetres, with the original
+        // almond-shaped eyes surrounded by the painted Grace complexion.
         vec2 mm=mapCoord*200.-vec2(100.,89.);
-        vec2 eye=vec2(abs(mm.x)-34.2,mm.y-3.5);
-        float orbit=length(eye/vec2(18.1,10.2));
-        float mask=1.-smoothstep(.94,1.42,orbit);
-        float fringe=smoothstep(-23.,-5.,-mm.y);
+        vec3 ink=texture2D(pigment,mapCoord).rgb;
         float diff=.5+.5*shade;
         float cel=.30+.45*smoothstep(-.27,.02,shade)+.25*smoothstep(.46,.86,shade);
-        float lambert=mix(cel,diff,0.87);
+        float lambert=mix(cel,diff,.87);
         vec3 tone=mix(vec3(.825,.673,.752),vec3(1.082,1.064,1.047),lambert);
-        vec3 ink=texture2D(pigment,mapCoord).rgb;
-        vec2 coord=eye/vec2(18.1,10.2);
-        // Use the deformed eyelid position, so a blink keeps its thickness
-        // at the same frame in the game and in the model viewer.
-        float k=smoothstep(.42,.91,blink);
-        float line=0.;
-        if(blink>.01){
-          float x=coord.x;
-          float y=mix(eye.y,10.2*.26,fold);
-          float dy=y-(10.2*.26+.38-4.1*x*x);
-          float cover=(1.-smoothstep(1.12,1.46,abs(x)))
-                     *smoothstep(-21.4+.6,-21.4+6.2,y)
-                     *(1.-smoothstep(10.2*.68,10.2+4.5,y));
-          // Slide the lid over the iris. The pupil stays round while the
-          // rest of the eye follows its bone weights.
-          vec2 shifted=mapCoord+vec2(0.,(y-eye.y)*.005);
-          float opening=length((coord+vec2(.03,.0))*vec2(1.16,1.03));
-          float glass=1.-smoothstep(.72,1.01,opening);
-          vec3 iris=texture2D(pigment,shifted).rgb;
-          ink=mix(ink,iris,glass*smoothstep(.02,.24,blink));
-          float edge=smoothstep(.927,1.018,abs(coord.y));
-          float rolling=mix(smoothstep(.74,.927,blink),smoothstep(.06,.43,blink),edge);
-          vec3 cap=vec3(1.,.819,.719)-vec3(.013,.068,.043)*exp(-.011*dy*dy);
-          cap-=vec3(.018,.104,.072)*smoothstep(4.,19.,-dy);
-          float upper=1.-smoothstep(-.67,.37,coord.y);
-          float stripe=1.-smoothstep(.76,.97,abs(x));
-          float start=1.-smoothstep(.085,.19,abs(coord.y+1.04-.5*x*x));
-          line=stripe*upper*start*smoothstep(.08,.49,blink)*(1.-k);
-          line+=smoothstep(.58,.933,blink)*(1.-smoothstep(.6,1.65,abs(dy)))*(1.-smoothstep(.77,1.15,abs(x)));
-          ink=mix(ink,cap,cover*rolling);
+        float fringe=smoothstep(-23.,-5.,-mm.y);
+        vec3 skinColor=ink*tone*(1.-fringe*.086);
+        skinColor+=.02444*pow(shine,25.)+.035*snow*cool;
+        skinColor+=crest*sun*warm*.157;
+        skinColor+=.012*vec3(1.,.54,.29)*smoothstep(.66,.88,ink.r);
+        float x=abs(mm.x);
+        float t=(x-35.)/22.;
+        float eye=1.-smoothstep(.84,1.34,length(vec2(t,(mm.y+2.5*t)/12.3)));
+        eye*=smoothstep(7.5,16.2,x)*smoothstep(-17.8,-12.6,mm.y);
+        // Restore the portrait's original corneal highlight and lid shadow.
+        vec2 iris=vec2((x-34.)/11.,mm.y/10.7);
+        float pupil=1.-smoothstep(.72,1.,dot(iris,iris));
+        float cornea=1.-smoothstep(.03,.27,length(iris+vec2(.105,.446)-v.xy*.22));
+        float fill=.77*diff+.23*smoothstep(-.25,.22,shade);
+        vec3 bounced=vec3(.79,.735,.775)+vec3(.305,.373,.404)*fill;
+        float underBangs=1.-smoothstep(-24.5,-1.8,mm.y);
+        vec3 painted=ink*bounced*(1.-.088*underBangs);
+        painted=pow(painted,vec3(.88,.84,.83))*vec3(1.051,1.045,1.054);
+        painted+=vec3(.042,.030,.024)*smoothstep(.18,.54,painted.r);
+        painted+=.024*pow(shine,22.)+.045*snow*cool;
+        painted+=crest*sun*warm*.20+pupil*(.24*cornea+.08*pow(shine,62.));
+        painted+=vec3(.025,.021,.017)*smoothstep(.10,.6,painted.r);
+        vec2 falloff=vec2((x-34.)/18.,(mm.y+10.)/5.);
+        painted*=1.-.045*exp(-dot(falloff,falloff));
+        painted+=vec3(.0,.016,.018)*smoothstep(.5,.81,painted.r);
+        col=mix(skinColor,painted,eye);
+        // Keep the lash visible when the Lids bone closes both eyes.
+        if(blink>.08){
+          float y=mix(mm.y,6.52,fold);
+          float shape=smoothstep(10.,18.,x)*(1.-smoothstep(52.,64.,x));
+          float dx=(x-36.)/20.7;
+          float dy=y-7.+3.7*dx*dx;
+          float rolling=mix(smoothstep(.76,.958,blink),smoothstep(.19,.64,blink),smoothstep(10.5,13.9,abs(mm.y)));
+          float strength=shape*(1.-smoothstep(8.,16.,abs(y)))*rolling;
+          vec3 cap=vec3(1.,.775,.662)*bounced;
+          cap*=.875+.117*exp(-.023*dy*dy);
+          cap+=vec3(.014,.022,.023)*smoothstep(-9.,1.,dy);
+          float line=(1.-smoothstep(.52,1.26,abs(dy)))*smoothstep(.66,.95,blink);
+          col=mix(col,cap,strength);
+          col=mix(col,vec3(.138,.071,.09),line*shape);
         }
-        col=ink*mix(tone,vec3(1.015),mask*.85*(1.-k));
-        col*=1.-fringe*.086;
-        col+=(.014+.012*0.87)*pow(shine,25.)+.035*snow*cool;
-        col+=crest*sun*warm*.157;
-        col+=.012*vec3(1.,.54,.29)*smoothstep(.66,.88,ink.r);
-        col=mix(col,vec3(.16,.071,.103),line);
       #else
         // Three painted values for the cat, carrier, snow gear and clothing.
         float mid=smoothstep(-.235,-.145,shade);
