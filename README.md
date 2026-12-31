@@ -6,11 +6,13 @@
 
 帶著背袋裡的黑貓，和小潔一起滑過月海上方的雪脊。沿途收集星光，遇到紫晶就浮躍，在空中調整落點。
 
-《月海滑行》是 D.E.A.（Dream Exploration Agency）夢境世界的獨立 3D 滑雪原型。目前有一條單人雪道，可選單板或雙板。遊戲介面使用繁體中文。小潔採用日系賽璐璐風格。後續關卡與新角色尚未定案。
+《月海滑行》是 D.E.A.（Dream Exploration Agency）夢境世界的獨立 3D 滑雪原型。目前有一條單人雪道，可選單板或雙板。遊戲介面使用繁體中文。小潔與雪景都採用日系賽璐璐風格。後續關卡與新角色尚未定案。
 
-[![小潔的髮型三視圖與兩款雪具的實際 3D 模型](art/kiyone.webp)](KIYONE.md)
+[![遊戲實機畫面，月環下的雪道、雲海與漂浮島](art/alpenglow.webp)](https://crazylittlej.github.io/moon-tide/)
 
-[直接查看髮型特寫](https://crazylittlej.github.io/moon-tide/studio.html#face) · 拖曳可繞著小潔旋轉，雙指或滾輪可調整距離。
+月環、遠山與雲海有橫向和直向兩幅背景，瀏覽器依畫面比例選用。三座漂浮島、覆雪松樹、路燈和紫晶都是即時繪製的 3D 物件。過彎時，漂浮島與遠景以不同的速度移動，板尾會揚起細雪和梅花瓣。
+
+[查看小潔的臉部特寫](https://crazylittlej.github.io/moon-tide/studio.html#face) · 拖曳可繞著小潔旋轉，雙指或滾輪可調整距離。
 
 ## 玩法
 
@@ -37,7 +39,7 @@ cd moon-tide
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-以下指令都從專案根目錄執行。在 macOS 上可產生並開啟內嵌兩個模型和引擎的離線版。這個輸出檔不需要提交。
+以下指令都從專案根目錄執行。在 macOS 上可產生並開啟內嵌兩個模型、兩幅背景和引擎的離線版。這個輸出檔不需要提交。
 
 ```sh
 python3 offline.py Moon-Tide.html
@@ -51,9 +53,10 @@ open Moon-Tide.html
 | [docs/index.html](docs/index.html) | 滑雪遊戲、跟拍鏡頭、輸入與計分 |
 | [docs/studio.html](docs/studio.html) | 小潔試裝室、視角與雪具切換 |
 | [docs/kiyone.js](docs/kiyone.js) | 雪道與試裝室共用的角色賽璐璐著色器 |
-| [docs/assets/](docs/assets/) | 兩款帶骨架和兩秒 Glide 循環動作的 GLB 模型 |
+| [docs/alpine.js](docs/alpine.js) | 雪面著色器、漂浮島建模和遠景視差 |
+| [docs/assets/](docs/assets/) | 兩款帶骨架和兩秒 Glide 動作的 GLB 模型，以及橫向和直向的 WebP 遠景 |
 | [docs/vendor/](docs/vendor/) | Babylon.js 9.40.0、glTF 載入器及其授權與聲明 |
-| [offline.py](offline.py) | 將遊戲、試裝室、引擎與模型打包成單一 HTML 檔 |
+| [offline.py](offline.py) | 將遊戲、試裝室、引擎、背景與模型打包成單一 HTML 檔 |
 | [build_kiyone.py](build_kiyone.py) | 以 Blender 重建小潔、黑貓、雪具和動作 |
 | [godot/](godot/) | Godot 4 角色與動作檢視專案 |
 | [tests/](tests/) | 瀏覽器試玩、骨架檢查、模型驗證報告及渲染工具 |
@@ -62,7 +65,7 @@ open Moon-Tide.html
 
 ### 網頁測試
 
-以下指令在本機模擬 Pages 的 `/moon-tide/` 路徑，以 Chromium 測試桌機鍵盤、手機觸控、雪具切換與暫停續玩。
+以下指令在本機模擬 Pages 的 `/moon-tide/` 路徑，以 Chromium 測試桌機鍵盤、手機觸控、畫面旋轉後的遠景切換、雪面與漂浮島載入、雪具切換及暫停續玩。
 
 ```sh
 python3 -m venv .venv

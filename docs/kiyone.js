@@ -34,7 +34,7 @@
     precision highp float;
     varying vec3 vNormal, vEye, vContour;
     uniform vec3 paint;
-    uniform float soft, metal, trim, dusk, silk;
+    uniform float soft, metal, trim, dusk, silk, skin;
 
     void main(void) {
       // Camera-relative lights keep the eyes readable through a full orbit.
@@ -54,6 +54,19 @@
       cel += vec3(.031,.021,.017)*light;
       // Warm skin and small facial details get a gentler shade transition.
       cel = mix(cel,paint+vec3(.023,.033,.037),soft);
+      // Broader transitions across the curved cheeks. A warm penumbra
+      // separates the nose and jaw from the cool uplight off the snow.
+      if(skin>.5){
+        float key=dot(n,normalize(vec3(-.52,.58,.56)));
+        float lightSide=smoothstep(-.28,.012,key);
+        float glint=smoothstep(.64,.88,key);
+        vec3 warm=paint*vec3(.955,.833,.881)+vec3(.007,.021,.038);
+        vec3 cream=paint+vec3(.013,.025,.026);
+        cel=mix(warm,cream,lightSide) + vec3(.041,.045,.049)*key;
+        cel+=vec3(.017,.035,.049)*glint;
+        cel-=vec3(.018,.058,.042)*(1.-smoothstep(.08,.74,facing));
+        cel+=vec3(.014,.042,.074)*smoothstep(.42,.92,-n.y);
+      }
       // Hard specular flashes on gold thread and hardware.
       vec3 h = normalize(vec3(-.32,.58,.31)+v);
       cel += metal * vec3(.22,.25,.30) * smoothstep(.87,.91,dot(h,n));
@@ -85,7 +98,7 @@
         const toon = new B.ShaderMaterial(src.name + ' • Cel', scene,
           {vertexSource, fragmentSource}, {
             attributes: ['position','normal'],
-            uniforms: ['world','view','projection','paint','soft','metal','trim','dusk','silk','hair','head']
+            uniforms: ['world','view','projection','paint','soft','metal','trim','dusk','silk','skin','hair','head']
           });
         const skin = /Skin|Blush/.test(src.name);
         const detail = /Eye|Iris|Honey|Ice|Lash|Brow/.test(src.name);
@@ -94,6 +107,7 @@
         toon.setVector3('head', head);
         toon.setFloat('hair', hair ? 1 : 0);
         toon.setColor3('paint', src.albedoColor.toGammaSpace(true));
+        toon.setFloat('skin', skin ? 1 : 0);
         toon.setFloat('soft', detail ? .78 : skin ? .64 : black ? .14 : 0);
         toon.setFloat('metal', !detail && /Brass|Steel|Gold/.test(src.name) ? 1 : 0);
         toon.setFloat('silk', /Cherry|Wine|Ribbon/.test(src.name) ? 1 : 0);

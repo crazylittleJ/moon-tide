@@ -40,6 +40,23 @@ def visit(browser, url, mobile):
     def ready():
         page.wait_for_function("document.querySelector('#world') && !document.querySelector('#play').disabled")
 
+    def check_sky(tall):
+        expected = 'alpenglow-tall.webp' if tall else 'alpenglow.webp'
+        page.wait_for_function("""file => {
+            const sky = document.querySelector('#sky img')
+            return sky.complete && sky.naturalWidth > 0 && sky.currentSrc.endsWith('/' + file)
+        }""", arg=expected)
+        assert page.evaluate("""() => {
+            const sky = document.querySelector('#sky img').getBoundingClientRect()
+            const scene = BABYLON.Engine.LastCreatedScene
+            const isles = scene.meshes.filter(m => m.name.startsWith('Cloud island '))
+            const slope = scene.getMeshByName('Wind swept ridge')
+            return sky.left <= 0 && sky.right >= innerWidth - 1 && sky.top <= 0 &&
+                sky.bottom > innerHeight * .52 && isles.length === 3 &&
+                isles.every(m => m.isReady() && m.getTotalVertices() > 0) &&
+                slope.material.isReady(slope)
+        }""")
+
     def check_model():
         page.wait_for_function("preview.scene.isReady()")
         materials = page.evaluate("""() => preview.result.meshes
@@ -50,6 +67,12 @@ def visit(browser, url, mobile):
 
     page.goto(url)
     ready()
+    check_sky(mobile)
+    if mobile:
+        page.set_viewport_size({'width':844,'height':390})
+        check_sky(False)
+        page.set_viewport_size({'width':390,'height':844})
+        check_sky(True)
     press('#wardrobe')
     page.wait_for_function("window.preview && preview.mode === 'board'")
     check_model()
@@ -66,6 +89,7 @@ def visit(browser, url, mobile):
     press('#ride')
     ready()
     assert ('雙板' if mobile else '單板') in page.locator('#world').get_attribute('aria-label')
+    check_sky(mobile)
     press('#play')
     if mobile:
         press('[data-k="Space"]')

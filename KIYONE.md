@@ -6,6 +6,12 @@
 
 ![正面、側面、背面及兩款雪具的 3D 模型](art/kiyone.webp)
 
+## 臉部與表情
+
+在試裝室點「特寫」，再慢慢轉到側面，可以看到額頭往鼻樑收窄，鼻尖、嘴唇和下巴各有一段弧度。眼窩略往內收，眼睛順著臉的曲面隆起。微笑時兩頰飽滿，眨眼時上睫毛會落在閉合的眼線上。
+
+[模型生成程式](build_kiyone.py) 的 `relief()` 控制臉部曲面的深度，`cheek()` 讓眉眼、腮紅和唇線貼著同一個曲面。網頁著色器為下顎與鼻翼加上暖色陰影，並在朝下的部位補上雪地的冷色反光。
+
 ## 髮型與輪廓
 
 小潔留著及頸的黑色短髮。兩側上半部順著耳上往後梳，在後腦略偏她左側的位置束起。下半部自然垂至頸後，末端微微內彎。紅色蝴蝶結綁在束髮處。
@@ -32,8 +38,8 @@
 
 | 模型 | 三角形 | 骨骼 | 驗證報告 |
 | --- | ---: | ---: | --- |
-| [單板](docs/assets/Kiyone-Board.glb) | 48,906 | 20 | [Board](tests/validation-Board.json) |
-| [雙板](docs/assets/Kiyone-Skis.glb) | 48,990 | 23 | [Skis](tests/validation-Skis.json) |
+| [單板](docs/assets/Kiyone-Board.glb) | 53,480 | 20 | [Board](tests/validation-Board.json) |
+| [雙板](docs/assets/Kiyone-Skis.glb) | 53,564 | 23 | [Skis](tests/validation-Skis.json) |
 
 兩款共用兩秒的 `Glide` 循環設計，包含重心轉移、眨眼、黑貓轉頭和緞帶擺動。模型以公尺為單位。Blender 使用 +Z 向上、−Y 朝前，匯出 GLB 後為 +Y 向上、+Z 朝前。
 

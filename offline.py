@@ -15,6 +15,9 @@ def unpack(name):
     code='\n'.join(re.findall('<script>(.*?)</script>',body,re.S))
     markup=re.sub('<script>.*?</script>','',body,flags=re.S)
     markup=markup.replace('href="studio.html"','href="#studio"').replace('href="index.html"','href="#game"')
+    for art in ('alpenglow.webp','alpenglow-tall.webp'):
+        data=base64.b64encode((web/'assets'/art).read_bytes()).decode()
+        markup=markup.replace('assets/'+art,'data:image/webp;base64,'+data)
     code=code.replace('"assets/Kiyone-Board.glb"','unpackModel("Board")').replace('"assets/Kiyone-Skis.glb"','unpackModel("Skis")')
     assert '.glb"' not in code.replace('pluginExtension:".glb"','')
     return "document.getElementById('theme').textContent="+quote(styles)+";\ndocument.body.innerHTML="+quote(markup)+";\n"+code
@@ -23,7 +26,7 @@ page='''<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>小潔・月海滑行 ｜ D.E.A.</title><style id="theme"></style>
 '''
-for src in (vendor/'babylon.js',vendor/'babylon.glTFFileLoader.min.js',web/'kiyone.js'):
+for src in (vendor/'babylon.js',vendor/'babylon.glTFFileLoader.min.js',web/'kiyone.js',web/'alpine.js'):
     js=read(src)
     assert '</script' not in js.lower()
     page+='<script>\n'+js+'\n</script>\n'

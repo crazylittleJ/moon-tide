@@ -8,7 +8,7 @@ GitHub Pages 從 `main` 分支的 `/docs` 目錄發布遊戲。引擎、模型�
 
 ## 初次設定或重新啟用
 
-1. 確認 `main` 已包含 [docs/index.html](docs/index.html)、[docs/studio.html](docs/studio.html)、[docs/kiyone.js](docs/kiyone.js)、[docs/assets/](docs/assets/)、[docs/vendor/](docs/vendor/) 和 [docs/.nojekyll](docs/.nojekyll)。
+1. 確認 `main` 已包含 [docs/index.html](docs/index.html)、[docs/studio.html](docs/studio.html)、[docs/kiyone.js](docs/kiyone.js)、[docs/alpine.js](docs/alpine.js)、[docs/assets/](docs/assets/)、[docs/vendor/](docs/vendor/) 和 [docs/.nojekyll](docs/.nojekyll)。
 2. 開啟倉庫的 [Settings → Pages](https://github.com/crazylittleJ/moon-tide/settings/pages)。
 3. 在 **Build and deployment** 將 **Source** 設為 **Deploy from a branch**。
 4. 在 **Branch** 選擇 **main** 和 **/docs**，按 **Save**。
@@ -19,7 +19,7 @@ GitHub Pages 從 `main` 分支的 `/docs` 目錄發布遊戲。引擎、模型�
 1. 在開發分支修改 `docs/` 下的遊戲或資源，依照 [README](README.md) 在本機試玩。若修改了模型生成程式，請將驗證過的新 GLB 放入 `docs/assets/`。
 2. 用 `git diff` 檢查變更，提交後合併到 `main`。GitHub Pages 會自動發布網站變更，無須再次按 **Save** 或上傳離線版。
 3. 在 [Actions](https://github.com/crazylittleJ/moon-tide/actions) 比對部署的提交編號與預期版本。
-4. 開啟遊戲，確認小潔出現。進入「小潔試裝室」，選「雙板」，按「雙板滑行」返回雪道。按「開始滑行」後確認距離增加，再測試暫停與繼續。
+4. 開啟遊戲，確認小潔、雪道與三座漂浮島都出現。旋轉手機或調整視窗比例，確認橫向與直向都能看見月環與遠山。進入「小潔試裝室」，選「雙板」，按「雙板滑行」返回雪道。按「開始滑行」後確認距離增加，再測試暫停與繼續。
 
 ## 還原版本
 

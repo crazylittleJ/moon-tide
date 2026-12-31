@@ -6,11 +6,13 @@
 
 Ride the snowy ridge above the Sea of the Moon with Kiyone (小潔) and the black cat peeking out of her backpack. Collect stars, jump over purple crystals, and steer in midair to line up your landing.
 
-Moon Tide is a standalone 3D snow sports prototype set in the dream world of D.E.A. (Dream Exploration Agency). It has one single-player course and a choice of snowboard or skis. The game interface is in Traditional Chinese. Kiyone uses anime-style cel shading. Future courses and additional characters are still open for discussion.
+Moon Tide is a standalone 3D snow sports prototype set in the dream world of D.E.A. (Dream Exploration Agency). It has one single-player course and a choice of snowboard or skis. The game interface is in Traditional Chinese. Kiyone and the landscape share an anime cel-shaded style. Future courses and additional characters are still open for discussion.
 
-[![Kiyone’s 3D model from three angles, with snowboard and skis](art/kiyone.webp)](KIYONE.en.md)
+[![In-game view of the snowy ridge, cloud sea and floating islands under a ringed moon](art/alpenglow.webp)](https://crazylittlej.github.io/moon-tide/)
 
-[Open the hair close-up](https://crazylittlej.github.io/moon-tide/studio.html#face) · Drag to orbit Kiyone. Pinch or use the mouse wheel to zoom.
+The browser chooses a wide or tall painting of the ringed moon, peaks, and cloud sea to fit the screen. The three floating islands, snow-covered firs, lanterns, and crystals are real-time 3D objects. On a turn, the islands drift against the distant peaks as powder and plum petals lift from the trail.
+
+[See Kiyone’s face up close](https://crazylittlej.github.io/moon-tide/studio.html#face) · Drag to orbit Kiyone. Pinch or use the mouse wheel to zoom.
 
 ## How to play
 
@@ -37,7 +39,7 @@ cd moon-tide
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Run the remaining commands from the repository root. On macOS, these commands build and open a single offline HTML file with the engine and both models embedded. The generated file is ignored by Git.
+Run the remaining commands from the repository root. On macOS, these commands build and open a single offline HTML file with the engine, both backgrounds, and both models embedded. The generated file is ignored by Git.
 
 ```sh
 python3 offline.py Moon-Tide.html
@@ -51,9 +53,10 @@ open Moon-Tide.html
 | [docs/index.html](docs/index.html) | The downhill game, chase camera, controls, and scoring |
 | [docs/studio.html](docs/studio.html) | Character viewer, camera presets, and gear selection |
 | [docs/kiyone.js](docs/kiyone.js) | Shared character shader for the course and the Gear Studio |
-| [docs/assets/](docs/assets/) | Two rigged GLB models, each with a two-second Glide loop |
+| [docs/alpine.js](docs/alpine.js) | Snow shader, floating island geometry, and background parallax |
+| [docs/assets/](docs/assets/) | Two rigged GLBs with two-second Glide loops and wide and tall WebP backgrounds |
 | [docs/vendor/](docs/vendor/) | Babylon.js 9.40.0, the glTF loader, licenses, and notices |
-| [offline.py](offline.py) | Packs the game, studio, engine, and models into a single HTML file |
+| [offline.py](offline.py) | Packs the game, studio, engine, backgrounds, and models into a single HTML file |
 | [build_kiyone.py](build_kiyone.py) | Rebuilds Kiyone, her cat, gear, and animations in Blender |
 | [godot/](godot/) | Godot 4 project for previewing the models and animations |
 | [tests/](tests/) | Browser tests, rig checks, model validation reports, and rendering tools |
@@ -62,7 +65,7 @@ open Moon-Tide.html
 
 ### Browser tests
 
-The test serves the project locally under the same `/moon-tide/` path as GitHub Pages. It checks keyboard input, simulated mobile touch, gear changes, pause, and resume in Chromium.
+The test serves the project locally under the same `/moon-tide/` path as GitHub Pages. It checks keyboard input, simulated mobile touch, background selection after rotation, snow and island rendering setup, gear changes, pause, and resume in Chromium.
 
 ```sh
 python3 -m venv .venv

@@ -6,6 +6,12 @@
 
 ![Front, profile, and rear views of the 3D model with both gear options](art/kiyone.webp)
 
+## Face and expression
+
+Select **特寫** in the Gear Studio and rotate slowly to the side. The forehead narrows into the bridge of the nose. The nose tip, lips, and chin each have a distinct curve. The eyes follow the shape of the face above slightly recessed sockets. The cheeks round out the smile, and the upper lashes settle along the closed eyelids during a blink.
+
+In the [model generator](build_kiyone.py), `relief()` shapes the facial surface and `cheek()` keeps the brows, eyes, blush, and smile aligned with it. The web shader adds warm shadows under the jaw and around the nose, with cool reflected snow light on downward-facing surfaces.
+
 ## Hair and silhouette
 
 Kiyone wears her neck-length black bob half up. The upper sections sweep back over her ears and meet just left of center at the back of her head. A red bow holds them together. The lower layers fall freely and curl in slightly at the nape.
@@ -32,8 +38,8 @@ The slope and the Gear Studio share a [Babylon.js shader](docs/kiyone.js) that c
 
 | Model | Triangles | Bones | Validation report |
 | --- | ---: | ---: | --- |
-| [Snowboard](docs/assets/Kiyone-Board.glb) | 48,906 | 20 | [Board](tests/validation-Board.json) |
-| [Skis](docs/assets/Kiyone-Skis.glb) | 48,990 | 23 | [Skis](tests/validation-Skis.json) |
+| [Snowboard](docs/assets/Kiyone-Board.glb) | 53,480 | 20 | [Board](tests/validation-Board.json) |
+| [Skis](docs/assets/Kiyone-Skis.glb) | 53,564 | 23 | [Skis](tests/validation-Skis.json) |
 
 Each two-second `Glide` loop includes a weight shift, a blink, a turn of the cat’s head, and movement of the bow. The models use meters. Blender uses +Z up and −Y forward. The exported GLBs use +Y up and +Z forward.
 

@@ -162,19 +162,53 @@ for s,f in sides:
     joint("Hand"+f,"Forearm"+f,hand,V(hand)+V((s*.045,-.07,-.005)))
     if profile["poles"]: joint("Pole"+f,"Hand"+f,hand,(s*.565,.436,.059))
 
-# Skin and applique on the curved cheek surface. Front is -Y.
+def arc_value(nodes,f):
+    # Interpolating spline through the control points.
+    p=min(1.,max(0.,f))*(len(nodes)-1)
+    i=min(len(nodes)-2,int(p))
+    r=p-i
+    a,b,c,d=(nodes[min(len(nodes)-1,max(0,j))] for j in [i-1,i,i+1,i+2])
+    return [b0+.5*r*((c0-a0)+r*((2*a0-5*b0+4*c0-d0)+r*(3*(b0-c0)+d0-a0)))
+            for a0,b0,c0,d0 in zip(a,b,c,d)]
+
+# A continuous face from the neck to the forehead. Densify the sections
+# around the mouth and nose, and keep the back of the head economical.
 H='Head'
-face_rows=[(.823,0,-.15,.065,.10),(.841,0,-.161,.128,.151),
-    (.877,0,-.163,.213,.206),(.925,0,-.163,.274,.242),(.98,0,-.158,.303,.263),
-    (1.05,0,-.156,.322,.277),(1.14,0,-.15,.327,.281),(1.225,0,-.15,.318,.272),
-    (1.31,0,-.15,.279,.239),(1.38,0,-.15,.201,.19),(1.416,0,-.15,.105,.09)]
-oval(H,'Skin',face_rows,48)
+skull=[(.823,-.15,.065,.10),(.841,-.161,.128,.151),(.877,-.163,.213,.206),
+       (.925,-.163,.274,.242),(.98,-.158,.303,.263),(1.05,-.156,.322,.277),
+       (1.14,-.15,.327,.281),(1.225,-.15,.318,.272),(1.31,-.15,.279,.239),
+       (1.38,-.15,.201,.19),(1.416,-.15,.105,.09)]
+steps=[2,3,7,11,7,5,3,2,1,1]
+face_rows=[arc_value(skull,(i+j/count)/len(steps)) for i,count in enumerate(steps)
+           for j in range(count)]+[skull[-1]]
+
+def relief(x,z):
+    # Signed depths in metres. Paired forms are mirrored about the centre.
+    def swell(x0,z0,w,h):
+        return math.exp(-(((abs(x)-x0)/w)**2+((z-z0)/h)**2))
+    jaw=.029*swell(0,.876,.136,.056)+.016*swell(0,.926,.090,.048)
+    cheekbone=.029*swell(.175,.961,.091,.056)
+    socket=.007*swell(.121,1.136,.092,.035)-.012*swell(.129,1.051,.076,.057)
+    bridge=.017*swell(0,1.004,.046,.065)
+    tip=.024*swell(0,.976,.027,.021)+.005*swell(.021,.969,.015,.012)
+    lips=.004*swell(0,.927,.027,.009)+.006*swell(0,.912,.028,.009)
+    smile=-.002*swell(.034,.931,.012,.011)
+    return jaw+cheekbone+socket+bridge+tip+lips+smile
+
+half=[0,1.2,2.4,3.6,5,6.5,8,10,12,15,18,21,24,27,30,33,36,39,43,47,52,58,
+      65,72,80,90,102,116,132,148,164,180]
+angles=[rad(a) for a in half+[-a for a in half[-2:0:-1]]]
+loft(H,'Skin',[[(x,y-d*cos(a)-relief(x,z)*max(0,cos(a))**2,z)
+                for a in angles for x in [w*sin(a)]] for z,y,w,d in face_rows])
+
 def cheek(x,z):
+    # Share the surface with the facial linework and the highlights.
     a,b=next((a,b) for a,b in zip(face_rows,face_rows[1:]) if a[0] <= z <= b[0])
     t=(z-a[0])/(b[0]-a[0])
-    y,w,d=(a[i]*(1-t)+b[i]*t for i in (2,3,4))
-    return y-d*math.sqrt(max(.01,1-(x/w)**2))
-# Since lid shapes follow a curved face, warp each ring onto the surface.
+    y,w,d=(a[i]*(1-t)+b[i]*t for i in (1,2,3))
+    front=math.sqrt(max(0,1-(x/w)**2))
+    return y-d*front-relief(x,z)*front**2
+
 def patch(b,m,cx,cz,w,h,depth,thickness=.003,n=20):
     def ring(k,extra):
         return [(x,cheek(x,z)-depth-extra,z) for i in range(n)
@@ -220,11 +254,18 @@ for s,_ in sides:
     stroke(E,'Lash',[(.167,1.102,.007),(.184,1.095,.01),(.20,1.097,.0054),(.215,1.106,.0005)],.0255)
     stroke(E,'Lash',[(.183,1.083,.005),(.197,1.083,.0039),(.207,1.088,.0005)],.024)
     stroke(E,'Iris',[(.176,1.0,.0003),(.186,1.006,.002),(.193,1.014,.0014),(.197,1.022,.0004)],.008)
-    # Keep the eyelash line tangent to the face, even at profile.
+    # Give every iris layer the same lens and taper the lashes into the
+    # eye sockets. The whole lens still closes on the Lids bone.
     for j in range(first_eye,len(batches[part][0])):
         px,py,pz=batches[part][0][j]
         front=cheek(px,pz)
-        batches[part][0][j]=(px,front+(py-front)*.55-.0018,pz)
+        radius=((abs(px)-.130)/.084)**2+((pz-1.046)/.087)**2
+        lens=.018*max(0,1-radius)**1.5
+        gap=.49-.32*min(1,radius**3)
+        batches[part][0][j]=(px,front+(py-front)*gap-.002-lens,pz)
+    # This line is covered by the lens until the blink.
+    stroke(H,'Lash',[(.071,1.045,.0004),(.081,1.04,.0022),(.106,1.037,.0038),
+           (.129,1.036,.0046),(.152,1.037,.0047),(.175,1.04,.0038),(.190,1.05,.0007)],.0014)
     stroke(H,'Hair',[(.075,1.144,.0007),(.101,1.153,.0041),(.127,1.157,.0054),(.154,1.155,.004),
                          (.186,1.146,.0004)],.004)
     # Light peach cheek tint and three fine blush strokes.
@@ -237,9 +278,12 @@ for s,_ in sides:
     gem(H,'SkinShade',(s*.352,-.188,1.024),(.010,.032,.043),18,8)
     gem(H,'BlushShade',(s*.360,-.187,1.028),(.0035,.022,.030),14,8)
     gem(H,'Skin',(s*.362,-.204,1.014),(.004,.014,.022),12,6)
-brush(H,'Iris',[(-.033,.928,.0004),(-.021,.923,.0029),(-.009,.921,.0033),
-                (.003,.920,.0032),(.018,.922,.003),(.033,.929,.0005)],.005)
-patch(H,'SkinShade',0,.964,.0055,.003,.002,.001,12)
+brush(H,'Iris',[(-.033,.928,.0004),(-.026,.9247,.002),(-.021,.923,.0025),
+                (-.012,.921,.0029),(0,.920,.003),(.012,.921,.0029),(.021,.923,.0026),
+                (.026,.925,.0019),(.033,.929,.0004)],.0012)
+# Reflected snow on the nose.
+patch(H,'Snow',-.004,.982,.005,.003,.0006,.0003,12)
+patch(H,'SkinShade',0,.962,.008,.0025,.0009,.0004,14)
 
 # Half-up bob. Coordinates run around a fitted scalp: a=0 at the forehead,
 # t=0 at the part, 90 at the temples. The free ends tuck in at the nape.
@@ -253,15 +297,6 @@ def scalp(a,t,d=0):
     return V(((w+d*sin(q))*sin(u)+.008*cos(q)**2,
               -.135+.036*cos(q)**2+.019*l*l-(r+d*sin(q))*cos(u),
               1.138+(.345+d*(1-.55*cos(q)**6))*cos(q)-l*.322))
-
-def arc_value(nodes,f):
-    # Interpolating spline through the lock's control points.
-    p=min(1.,max(0.,f))*(len(nodes)-1)
-    i=min(len(nodes)-2,int(p))
-    r=p-i
-    a,b,c,d=(nodes[min(len(nodes)-1,max(0,j))] for j in [i-1,i,i+1,i+2])
-    return [b0+.5*r*((c0-a0)+r*((2*a0-5*b0+4*c0-d0)+r*(3*(b0-c0)+d0-a0)))
-            for a0,b0,c0,d0 in zip(a,b,c,d)]
 
 def hair_lock(rows,mat='Hair',sideways=False,n=4,steps=10,shine=None):
     # Each section is a gently rounded closed lens. Varying lifts, curved
@@ -807,6 +842,7 @@ if profile['cat']:
     bones['Cat']=(parent,V(a)+V((0,.037,0)),V(e)+V((0,.037,0)))
 
 # Snowboard and split-foot bindings. Body, shoulders and sight line twist independently.
+head_yaw=10 if BOARD else 0
 if BOARD:
     part="Equipment"
     joint("Board","Root",(0,0,.018),(0,-.57,.018))
@@ -858,7 +894,7 @@ if BOARD:
     for k in ('Spine','Arm.L','Arm.R','Forearm.L','Forearm.R','Hand.L','Hand.R','Cat'):
         if k in bones:place(k,anchor,waist,38)
     for k in ('Head','Bow','Lids'):
-        if k in bones:place(k,(0,-.104,.83),bones['Spine'][2],10)
+        if k in bones:place(k,(0,-.104,.83),bones['Spine'][2],head_yaw)
     # The cat follows the approaching line of sight of the chase camera.
     if 'Cat' in bones:
         a=bones['Cat'][1]
@@ -951,7 +987,10 @@ for frame in range(49):
         key_rot('Pole'+f,(1,0,0),-3*s*lean,frame)
 # The local Y axis of this bone is vertical. A rapid blink on the return.
 pb=rig.pose.bones['Lids']
-for frame,openness in [(0,1),(31,1),(32,.62),(33,.067),(34,.065),(35,.62),(36,1),(48,1)]:
+# Retract the lens into the socket for two frames, revealing closed lashes.
+backward=Quaternion((0,0,1),rad(head_yaw)) @ V((0,.033,-.014))
+for frame,openness in [(0,1),(31,1),(32,.62),(33,.025),(34,.025),(35,.62),(36,1),(48,1)]:
+    key_translation('Lids',backward if openness<.1 else V((0,0,0)),frame)
     pb.scale=(1,openness,1)
     pb.keyframe_insert(data_path="scale",frame=frame,group='Lids')
 for fc in getattr(rig.animation_data.action, "fcurves", ()):
