@@ -2,21 +2,23 @@
 
 **繁體中文** ｜ [English](README.en.md)
 
-[開始遊戲](https://crazylittlej.github.io/moon-tide/) · [試穿新雪衣](https://crazylittlej.github.io/moon-tide/studio.html#jacket) · [小潔角色設定](KIYONE.md) · [部署與更新](DEPLOY.md)
+[開始遊戲](https://crazylittlej.github.io/moon-tide/) · [小潔的臉部特寫](https://crazylittlej.github.io/moon-tide/studio.html#face) · [角色設定](KIYONE.md) · [部署與更新](DEPLOY.md)
 
-帶著背袋裡的黑貓，和小潔一起滑過月海上方的雪脊。沿途收集星光，遇到紫晶就浮躍，在空中調整落點。
+和小潔一起滑過月海上方的雪脊，背包裡的黑貓會回頭看你。沿途收集星光，遇到紫晶就浮躍，在空中調整落點。
 
-《月海滑行》是 D.E.A.（Dream Exploration Agency）夢境世界的獨立 3D 滑雪原型。目前有一條單人雪道，可選單板或雙板。遊戲介面使用繁體中文。小潔約五頭身，介於寫實與 Q 版之間。眼睛與臉頰偏圓，鼻樑、嘴唇及側臉保有立體輪廓。雪景、黑貓、背包與雪具採用日系賽璐璐風格。
+《月海滑行》是 D.E.A.（Dream Exploration Agency）夢境世界的獨立 3D 滑雪原型。目前有一條單人雪道，可選單板或雙板。遊戲介面使用繁體中文。
 
-**看新雪衣**　從[試裝室的上身視角](https://crazylittlej.github.io/moon-tide/studio.html#jacket)看米白色交領如何從後頸繞到紅色腰封。拖曳旋轉可看肩線和背帶，切換單板與雙板能比較展臂、握杖時的袖子。按「正面」、「側面」或「背面」看全身，按「特寫」看臉部。
+## 小潔的 3D 造型
 
-![小潔的臉部特寫、雙板和單板](art/kiyone.webp)
+**A 款「清雅」**　雙頰微微收窄，從顴骨到下巴保留柔和的弧度。琥珀色杏眼修長，淡珊瑚色的嘴唇微微上揚。開啟[臉部特寫](https://crazylittlej.github.io/moon-tide/studio.html#face)，等小潔眨眼，再拖曳轉到側面，看鼻尖與唇峰的立體輪廓。用雙指或滑鼠滾輪可調整距離。
 
-![新造型滑過原有雪道、雲海與漂浮島](art/alpenglow.webp)
+![小潔的清雅造型與臉部細節](art/kiyone.webp)
 
-月環、遠山與雲海有橫向和直向兩幅背景，瀏覽器依畫面比例選用。三座漂浮島、覆雪松樹、路燈和紫晶都是即時繪製的 3D 物件。過彎時，漂浮島與遠景以不同的速度移動，板尾會揚起細雪和梅花瓣。
+小潔維持約五頭身，保留輕薄瀏海、半束短髮與後腦的紅蝴蝶結。切到[上身視角](https://crazylittlej.github.io/moon-tide/studio.html#jacket)，沿著米白色交領看向紅色腰封，再轉到背面看背帶與黑貓。切換單板與雙板可比較展臂和握杖時的袖形。
 
-[查看小潔的臉部特寫](https://crazylittlej.github.io/moon-tide/studio.html#face) · 拖曳可繞著小潔旋轉，雙指或滾輪可調整距離。
+![日系賽璐璐雪道、雲海與漂浮島](art/alpenglow.webp)
+
+雪道保留日系賽璐璐風格。月環、遠山與雲海有橫向和直向兩幅背景，瀏覽器依畫面比例選用。三座漂浮島、覆雪松樹、路燈和紫晶都是即時繪製的 3D 物件。過彎時，漂浮島與遠景以不同的速度移動，板尾會揚起細雪和梅花瓣。
 
 ## 玩法
 
@@ -41,12 +43,14 @@
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-以下指令都從專案根目錄執行。在 macOS 上可產生並開啟內嵌兩個模型、兩幅背景和引擎的離線版。這個輸出檔不需要提交。
+以下指令都從專案根目錄執行。在 macOS 上可產生並開啟內嵌兩個模型、兩幅背景和引擎的離線版。預設會開啟小潔的臉部特寫，按左上角的滑行按鈕即可進入雪道。
 
 ```sh
-python3 offline.py Moon-Tide-Jacket.html
-open Moon-Tide-Jacket.html
+python3 offline.py
+open Moon-Tide.html
 ```
+
+預設檔名是 `Moon-Tide.html`，Git 會忽略這個檔案。如要另存新檔，可執行 `python3 offline.py Moon-Tide-Kiyone.html`。
 
 ## 專案結構
 
@@ -54,12 +58,14 @@ open Moon-Tide-Jacket.html
 | --- | --- |
 | [docs/index.html](docs/index.html) | 滑雪遊戲、跟拍鏡頭、輸入與計分 |
 | [docs/studio.html](docs/studio.html) | 小潔試裝室、視角與雪具切換 |
-| [docs/kiyone.js](docs/kiyone.js) | 雪道與試裝室共用的膚色、髮絲、緞帶及布料著色器 |
+| [docs/kiyone.js](docs/kiyone.js) | 雪道與試裝室共用的眼皮、膚色、髮絲、緞帶及布料著色器 |
 | [docs/alpine.js](docs/alpine.js) | 雪面著色器、漂浮島建模和遠景視差 |
 | [docs/assets/](docs/assets/) | 兩款帶骨架和兩秒 Glide 動作的 GLB 模型，以及橫向和直向的 WebP 遠景 |
 | [docs/vendor/](docs/vendor/) | Babylon.js 9.40.0、glTF 載入器及其授權與聲明 |
 | [offline.py](offline.py) | 將遊戲、試裝室、引擎、背景與模型打包成單一 HTML 檔 |
-| [model/Kiyone-Skin.jpg](model/Kiyone-Skin.jpg) | 以生成式 AI 製作的原創虛構人物臉部貼圖，重建時需要保留 |
+| [model/face.json](model/face.json) | 3D 臉型、五官位置與貼圖色彩的共用參數 |
+| [model/paint_face.cjs](model/paint_face.cjs) | 以 Node.js 繪製眉眼、腮紅、鼻尖與唇色 |
+| [model/Kiyone-Skin.jpg](model/Kiyone-Skin.jpg) | 兩款模型共用的臉部貼圖，已隨專案提供 |
 | [build_kiyone.py](build_kiyone.py) | 以 Blender 重建小潔、黑貓、雪具和動作 |
 | [godot/](godot/) | Godot 4 角色與動作檢視專案 |
 | [tests/](tests/) | 瀏覽器試玩、骨架檢查、模型驗證報告及渲染工具 |
@@ -83,15 +89,26 @@ python3 -m venv .venv
 .venv/bin/python tests/compare_course.py ../moon-tide/docs
 ```
 
-### 模型與動作
+### 臉部貼圖與模型重建
 
-Git 儲存庫保留生成程式與臉部貼圖，可在本機重建可編輯的 Blender 檔。網頁從 `docs/assets/` 載入 GLB。若使用 Blender 4.3.2 執行以下指令，會在 `rebuild/` 重新產生兩款角色與 GLB，請另外儲存手動修改的檔案。以下以 macOS 為例。
+專案已包含臉部 JPEG，直接重建模型時可跳過重繪步驟。若修改了[五官或配色參數](model/face.json)，可用 Node.js 執行下列指令，覆寫 `model/Kiyone-Skin.jpg`。如有手繪修改，請先備份。
+
+```sh
+npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100
+node model/paint_face.cjs
+```
+
+若更動眼睛的位置或大小，請同步調整 [WebGL 眼皮參數](docs/kiyone.js)，並依照[角色設定](KIYONE.md)檢查眨眼時眼皮與睫毛是否對齊。
+
+用 Blender 4.3.2 執行下列指令，會讀取參數和貼圖，在 `rebuild/` 重建兩款可編輯的 Blender 檔及 GLB。請將手動修改的版本另存。以下以 macOS 為例。
 
 ```sh
 BLENDER="/Applications/Blender.app/Contents/MacOS/Blender"
 "$BLENDER" -b --factory-startup --python-exit-code 1 -P build_kiyone.py -- --out rebuild
 "$BLENDER" -b --factory-startup --python-exit-code 1 -P build_kiyone.py -- --out rebuild --skis
 ```
+
+[角色設定](KIYONE.md)列出骨架與動作的檢查方式。驗證後，將兩個 GLB 從 `rebuild/` 複製到 `docs/assets/`，網頁才會載入新模型。若要更新離線版，請再執行一次 `python3 offline.py`。
 
 用 Godot 4.8 預覽時，先把網站的兩個模型複製到 `godot/`，再匯入 `godot/project.godot` 並按 F5。左右鍵旋轉、B 看背面、Tab 切換雪具、空白鍵暫停。每次更新模型後都要重新複製。
 
@@ -119,7 +136,7 @@ node tests/validate.cjs docs/assets/Kiyone-Skis.glb
 本次更新使用以下 Git 提交訊息。
 
 ```text
-feat: tailor Kiyone’s 3D snow jacket and add an upper-body view
+feat: refine Kiyone’s almond eyes and slim her cheeks
 ```
 
 在 [提交紀錄](https://github.com/crazylittleJ/moon-tide/commits/main/) 查看各版本。GitHub Pages 會從 `main` 的 `/docs` 發布遊戲。更新網站檔案並合併到 `main` 後，到 [Actions](https://github.com/crazylittleJ/moon-tide/actions) 核對部署結果。設定與還原步驟見 [部署說明](DEPLOY.md)。

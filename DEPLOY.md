@@ -16,10 +16,12 @@ GitHub Pages 從 `main` 分支的 `/docs` 目錄發布遊戲。引擎、模型�
 
 ## 更新與驗收
 
-1. 在開發分支修改 `docs/` 下的遊戲或資源，依照 [README](README.md) 在本機試玩。若修改了模型生成程式，請將驗證過的新 GLB 放入 `docs/assets/`。
+1. 在開發分支修改 `docs/` 下的遊戲或資源，依照 [README](README.md) 在本機試玩。若修改了模型或臉部參數，請依照[角色設定](KIYONE.md)重建並驗證兩款 GLB，再放入 `docs/assets/`。
 2. 用 `git diff` 檢查變更，提交後合併到 `main`。GitHub Pages 會自動發布網站變更，無須再次按 **Save** 或上傳離線版。
 3. 在 [Actions](https://github.com/crazylittleJ/moon-tide/actions) 比對部署的提交編號與預期版本。
-4. 開啟遊戲，確認小潔、雪道與三座漂浮島都出現。旋轉手機或調整視窗比例，確認橫向與直向都能看見月環與遠山。從[上身視角](https://crazylittlej.github.io/moon-tide/studio.html#jacket)確認月環刺繡與交領可見，旋轉檢查肩線，再選「雙板」，按「雙板滑行」返回雪道。按「開始滑行」後確認距離增加，再測試暫停與繼續。
+4. 開啟遊戲，確認小潔、雪道與三座漂浮島都出現。旋轉手機或調整視窗比例，確認橫向與直向都能看見月環與遠山。
+5. 打開[臉部特寫](https://crazylittlej.github.io/moon-tide/studio.html#face)，旋轉查看雙頰與鼻尖，確認眨眼時睫毛和眼皮同步。切到[上身視角](https://crazylittlej.github.io/moon-tide/studio.html#jacket)檢查月環刺繡、交領及肩線。
+6. 選「雙板」，按「雙板滑行」返回雪道。按「開始滑行」後確認距離增加，再測試暫停與繼續。
 
 ## 還原版本
 

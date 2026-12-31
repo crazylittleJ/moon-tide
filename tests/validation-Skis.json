@@ -1,6 +1,6 @@
 {
-  "sha256": "389b42cacd64dccd60953413f844fb6a105caad97d75d9e8f7d1d49575e822fe",
-  "bytes": 7029716,
+  "sha256": "459ca9ff312f2ac270018ca577eeab19ddcc961bd38b30f9f458e5039d27d73a",
+  "bytes": 7046936,
   "validator": "2.0.0-dev.3.10",
   "issues": {
     "numErrors": 0,
@@ -124,7 +124,7 @@
       },
       {
         "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 1254x1254.",
+        "message": "Image has non-power-of-two dimensions: 2000x2000.",
         "severity": 2,
         "pointer": "/images/0"
       }
@@ -135,7 +135,7 @@
     {
       "name": "Body",
       "primitives": 20,
-      "triangles": 125158
+      "triangles": 124262
     },
     {
       "name": "Companion",
@@ -153,7 +153,7 @@
       "triangles": 6372
     }
   ],
-  "triangles": 155892,
+  "triangles": 154996,
   "materials": [
     "Complexion",
     "Skin",

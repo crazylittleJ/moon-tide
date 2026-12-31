@@ -2,21 +2,23 @@
 
 [繁體中文](README.md) ｜ **English**
 
-[Play](https://crazylittlej.github.io/moon-tide/) · [Inspect the jacket](https://crazylittlej.github.io/moon-tide/studio.html#jacket) · [Character design](KIYONE.en.md) · [Deployment](DEPLOY.en.md)
+[Play](https://crazylittlej.github.io/moon-tide/) · [See Kiyone up close](https://crazylittlej.github.io/moon-tide/studio.html#face) · [Character design](KIYONE.en.md) · [Deployment](DEPLOY.en.md)
 
 Ride the snowy ridge above the Sea of the Moon with Kiyone (小潔) and the black cat peeking out of her backpack. Collect stars, jump over purple crystals, and steer in midair to line up your landing.
 
-Moon Tide is a standalone 3D snow sports prototype set in the dream world of D.E.A. (Dream Exploration Agency). It has one single-player course and a choice of snowboard or skis. The game interface is in Traditional Chinese. Kiyone’s new 3D design sits between realism and chibi, at roughly five heads tall. Rounded eyes and cheeks complement a sculpted nose, lips and profile. The landscape, cat, backpack and snow gear use Japanese cel shading.
+Moon Tide is a standalone 3D snow sports prototype set in the dream world of D.E.A. (Dream Exploration Agency). It has one single-player course and a choice of snowboard or skis. The game interface is in Traditional Chinese.
 
-**Inspect the jacket**　Open the [upper-body view](https://crazylittlej.github.io/moon-tide/studio.html#jacket) to follow the ivory lapel from the nape to the red sash. Drag to see the shoulder seams and the straps of the cat carrier. Switch between the snowboard (單板) and skis (雙板) to see how the sleeves move. Use 正面, 側面 or 背面 for full-body views and 特寫 for the face.
+## Kiyone in 3D
 
-![Kiyone’s face, ski outfit and snowboard stance](art/kiyone.webp)
+**Design A · Quiet Elegance (清雅)**　Kiyone’s slightly slimmer cheeks taper gently from her cheekbones to her chin. Her almond-shaped eyes are amber, and her soft coral lips curve up slightly. Open the [close-up view](https://crazylittlej.github.io/moon-tide/studio.html#face) and watch her blink. Drag to see the tip of her nose and the curve of her upper lip in profile. Pinch or use the mouse wheel to zoom.
 
-![Redesigned Kiyone on the original course under the ringed moon](art/alpenglow.webp)
+![A close look at Kiyone’s Quiet Elegance design](art/kiyone.webp)
 
-The browser chooses a wide or tall painting of the ringed moon, peaks, and cloud sea to fit the screen. The three floating islands, snow-covered firs, lanterns, and crystals are real-time 3D objects. On a turn, the islands drift against the distant peaks as powder and plum petals lift from the trail.
+Kiyone keeps her proportions of roughly five heads tall, her wispy bangs, and her short hair tied half up with a red bow. Open the [upper-body view](https://crazylittlej.github.io/moon-tide/studio.html#jacket) to trace the ivory lapels down to the red sash, then orbit to see the straps and her cat. Switch between snowboard and skis to see how the sleeves move as she spreads her arms or grips the poles.
 
-[See Kiyone’s face up close](https://crazylittlej.github.io/moon-tide/studio.html#face) · Drag to orbit Kiyone. Pinch or use the mouse wheel to zoom.
+![The cel-shaded course above a sea of clouds with floating islands](art/alpenglow.webp)
+
+The course keeps its Japanese cel-shaded look. The browser chooses a wide or tall painting of the ringed moon, peaks, and cloud sea to fit the screen. The three floating islands, snow-covered firs, lanterns, and crystals are real-time 3D objects. On a turn, the islands drift against the distant peaks as powder and plum petals lift from the trail.
 
 ## How to play
 
@@ -41,12 +43,14 @@ Unzip the project. In a terminal, start a Python 3 server from the directory con
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Run the remaining commands from the repository root. On macOS, these commands build and open a single offline HTML file with the engine, both backgrounds, and both models embedded. The generated file is ignored by Git.
+Run the remaining commands from the repository root. On macOS, these commands build and open a single offline HTML file with the engine, both backgrounds, and both models embedded. It opens on Kiyone’s face. Use the ride button at the upper left to head to the slope.
 
 ```sh
-python3 offline.py Moon-Tide-Jacket.html
-open Moon-Tide-Jacket.html
+python3 offline.py
+open Moon-Tide.html
 ```
+
+Git ignores the default output, `Moon-Tide.html`. To save a separate copy, run `python3 offline.py Moon-Tide-Kiyone.html`.
 
 ## Project structure
 
@@ -54,12 +58,14 @@ open Moon-Tide-Jacket.html
 | --- | --- |
 | [docs/index.html](docs/index.html) | The downhill game, chase camera, controls, and scoring |
 | [docs/studio.html](docs/studio.html) | Character viewer, camera presets, and gear selection |
-| [docs/kiyone.js](docs/kiyone.js) | Shared skin, hair, satin and fabric shader for the course and the Gear Studio |
+| [docs/kiyone.js](docs/kiyone.js) | Shared eyelid, skin, hair, satin, and fabric shader for the course and the Gear Studio |
 | [docs/alpine.js](docs/alpine.js) | Snow shader, floating island geometry, and background parallax |
 | [docs/assets/](docs/assets/) | Two rigged GLBs with two-second Glide loops and wide and tall WebP backgrounds |
 | [docs/vendor/](docs/vendor/) | Babylon.js 9.40.0, the glTF loader, licenses, and notices |
 | [offline.py](offline.py) | Packs the game, studio, engine, backgrounds, and models into a single HTML file |
-| [model/Kiyone-Skin.jpg](model/Kiyone-Skin.jpg) | AI-generated portrait texture of a fictional character, required for rebuilds |
+| [model/face.json](model/face.json) | Shared parameters for facial geometry, feature placement, and texture colors |
+| [model/paint_face.cjs](model/paint_face.cjs) | Node.js script that paints the brows, eyes, blush, nose tip, and lips |
+| [model/Kiyone-Skin.jpg](model/Kiyone-Skin.jpg) | Finished face texture shared by both models |
 | [build_kiyone.py](build_kiyone.py) | Rebuilds Kiyone, her cat, gear, and animations in Blender |
 | [godot/](godot/) | Godot 4 project for previewing the models and animations |
 | [tests/](tests/) | Browser tests, rig checks, model validation reports, and rendering tools |
@@ -83,15 +89,26 @@ To compare two versions, point the replay test at the previous version’s `docs
 .venv/bin/python tests/compare_course.py ../moon-tide/docs
 ```
 
-### Models and animation
+### Face texture and model builds
 
-The repository includes the generator and face map for rebuilding the editable Blender files locally. The browser loads GLBs from `docs/assets/`. The following Blender 4.3.2 commands overwrite generated models under `rebuild/`, so keep manual edits in a separate file. The example uses the macOS Blender path.
+The repository includes the finished JPEG, so you can skip repainting when rebuilding the models as shipped. If you edit the [facial features or palette](model/face.json), use the following Node.js commands to redraw `model/Kiyone-Skin.jpg`. Back up any hand-painted changes first.
+
+```sh
+npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100
+node model/paint_face.cjs
+```
+
+If you change the eye positions or dimensions, update the [WebGL eyelid parameters](docs/kiyone.js) and check blink alignment as described in the [character notes](KIYONE.en.md).
+
+These Blender 4.3.2 commands read the parameters and texture to regenerate both editable Blender files and their GLBs in `rebuild/`. Keep manual edits in a separate file. The example uses the macOS Blender path.
 
 ```sh
 BLENDER="/Applications/Blender.app/Contents/MacOS/Blender"
 "$BLENDER" -b --factory-startup --python-exit-code 1 -P build_kiyone.py -- --out rebuild
 "$BLENDER" -b --factory-startup --python-exit-code 1 -P build_kiyone.py -- --out rebuild --skis
 ```
+
+See the [character notes](KIYONE.en.md) for rig and animation checks. Once the GLBs pass validation, copy both from `rebuild/` to `docs/assets/` so the game can load them. Run `python3 offline.py` again to refresh the offline build.
 
 For an interactive preview in Godot 4.8, copy the models into `godot/`, import `godot/project.godot`, and press F5. Use the arrow keys to rotate, B for the rear view, Tab to change gear, and Space to pause. Copy the GLBs again whenever the models change.
 
@@ -116,10 +133,10 @@ node tests/validate.cjs docs/assets/Kiyone-Skis.glb
 
 ## Commits and deployment
 
-The jacket and Gear Studio update uses the following commit message.
+The face update uses the following commit message.
 
 ```text
-feat: tailor Kiyone’s 3D snow jacket and add an upper-body view
+feat: refine Kiyone’s almond eyes and slim her cheeks
 ```
 
 See the [commit history](https://github.com/crazylittleJ/moon-tide/commits/main/) for previous changes. GitHub Pages publishes the game from `/docs` on `main`. After merging website changes into `main`, check the deployment in [Actions](https://github.com/crazylittleJ/moon-tide/actions).

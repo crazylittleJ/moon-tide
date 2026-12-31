@@ -16,10 +16,12 @@ GitHub Pages publishes the game from `/docs` on the `main` branch. The engine, m
 
 ## Update and verify a release
 
-1. On a development branch, edit the game or its assets under `docs/` and [test locally](README.en.md). If you changed the model generator, copy the validated GLB files into `docs/assets/`.
+1. On a development branch, edit the game or its assets under `docs/` and [test locally](README.en.md). If you changed the model or facial parameters, [rebuild and check both GLBs](KIYONE.en.md), then copy them into `docs/assets/`.
 2. Review the changes with `git diff`, commit them, and merge into `main`. GitHub Pages automatically publishes the website changes. You can skip the **Save** step and keep the offline build local.
 3. In [Actions](https://github.com/crazylittleJ/moon-tide/actions), check that the deployed commit matches the intended revision.
-4. Check that Kiyone, the slope, and the three floating islands appear. Rotate the phone or resize the window to check the ringed moon and peaks in both orientations. Open the [upper-body view](https://crazylittlej.github.io/moon-tide/studio.html#jacket) and check the embroidered moon and lapels. Orbit the shoulders, select **雙板** (skis), and choose **雙板滑行** to return to the slope. Tap **開始滑行** to start. Check that the distance increases, then pause and resume.
+4. Check that Kiyone, the slope, and the three floating islands appear. Rotate the phone or resize the window to check the ringed moon and peaks in both orientations.
+5. Open the [close-up view](https://crazylittlej.github.io/moon-tide/studio.html#face). Rotate to inspect the cheeks and nose tip, then check that the lashes follow the lids through a blink. In the [upper-body view](https://crazylittlej.github.io/moon-tide/studio.html#jacket), check the embroidered moon, lapels, and shoulder seams.
+6. Select **雙板** (skis), and choose **雙板滑行** to return to the slope. Tap **開始滑行** to start. Check that the distance increases, then pause and resume.
 
 ## Roll back a release
 
