@@ -1,121 +1,206 @@
-// Kiyone's three-tone palette. All weights and poses stay on the original GLB meshes.
+// Kiyone • stylized proportions. One material pass per skinned surface.
+// All lighting is evaluated on the posed normals, including the eye sockets.
 (() => {
   'use strict';
-  const vertexSource = `
+  const vertexSource=`
     precision highp float;
-    attribute vec3 position;
-    attribute vec3 normal;
-    uniform mat4 world, view, projection;
-    uniform float hair;
-    uniform vec3 head;
-    varying vec3 vNormal, vEye, vContour;
+    attribute vec3 position,normal;
+    uniform mat4 world,view,projection;
+    varying vec3 vNormal,vEye;
+    varying float elevation;
+    #ifdef PORTRAIT
+    varying float fold;
+    #endif
+    #ifdef WOOL
+    varying vec3 weave;
+    #endif
+    #ifdef UV_MAP
+    attribute vec2 uv;
+    varying vec2 mapCoord;
+    #endif
     #include<bonesDeclaration>
-    void main(void) {
-      mat4 finalWorld = world;
+    void main(){
+      mat4 finalWorld=world;
       #include<bonesVertex>
-      mat4 eye = view * finalWorld;
-      vec4 p = eye * vec4(position, 1.0);
-      mat3 basis = mat3(eye);
-      // The blink bone scales the eyelids. Correct its normal as well.
-      vec3 scaled = normal / max(vec3(.00001),vec3(dot(basis[0],basis[0]),
-                         dot(basis[1],basis[1]),dot(basis[2],basis[2])));
-      vec3 N = normalize(basis * scaled);
-      // A second, smooth contour across the whole bob. It catches sunset
-      // around the head without turning every overlapping lock into gold.
-      vec3 roll = position - head;
-      roll.y = max(roll.y,roll.y*.19);
-      vContour = mix(N,basis*roll,hair);
-      vNormal = mix(N,basis*roll*2.7,hair*.31);
-      vEye = -p.xyz;
-      gl_Position = projection * p;
-    }
-  `;
-  const fragmentSource = `
+      mat4 eye=view*finalWorld;
+      vec4 p=eye*vec4(position,1.);
+      mat3 basis=mat3(eye);
+      vec3 scaled=normal/max(vec3(.0001),vec3(dot(basis[0],basis[0]),dot(basis[1],basis[1]),dot(basis[2],basis[2])));
+      vNormal=normalize(basis*scaled);
+      vEye=-p.xyz;
+      elevation=position.y;
+      #ifdef PORTRAIT
+      fold=clamp(1.-length(basis[1])/max(.001,length(basis[0])),0.,1.);
+      #endif
+      #ifdef WOOL
+      weave=position*vec3(310.,370.,290.);
+      #endif
+      #ifdef UV_MAP
+      mapCoord=uv;
+      #endif
+      gl_Position=projection*p;
+    }`;
+  const fragmentSource=`
     precision highp float;
-    varying vec3 vNormal, vEye, vContour;
+    varying vec3 vNormal,vEye;
+    varying float elevation;
+    #ifdef PORTRAIT
+    varying float fold;
+    #endif
+    #ifdef WOOL
+    varying vec3 weave;
+    #endif
     uniform vec3 paint;
-    uniform float soft, metal, trim, dusk, silk, skin;
-
-    void main(void) {
-      // Camera-relative lights keep the eyes readable through a full orbit.
-      vec3 n = normalize(vNormal);
-      vec3 v = normalize(vEye);
-      vec3 contour = normalize(vContour);
-      float facing = abs(dot(contour,v));
-      float light = dot(n, normalize(vec3(-.43,.71,.51)));
-      float diffuse = smoothstep(-.18,-.045,light);
-      float highlight = smoothstep(.60,.73,light);
-      vec3 shadow = paint * vec3(.73,.66,.81) + vec3(.022,.015,.047);
-      vec3 mid = paint * vec3(1.0,.99,1.0) + vec3(.024,.021,.048);
-      vec3 sun = paint * vec3(1.07,1.055,1.) + vec3(.067,.054,.072);
-      vec3 cel = mix(mix(shadow,mid,diffuse),sun,highlight);
-      // Cool reflected snow on the lower planes of clothing.
-      cel += vec3(.027,.023,.047)*smoothstep(.37,.86,-n.y);
-      cel += vec3(.031,.021,.017)*light;
-      // Warm skin and small facial details get a gentler shade transition.
-      cel = mix(cel,paint+vec3(.023,.033,.037),soft);
-      // Broader transitions across the curved cheeks. A warm penumbra
-      // separates the nose and jaw from the cool uplight off the snow.
-      if(skin>.5){
-        float key=dot(n,normalize(vec3(-.52,.58,.56)));
-        float lightSide=smoothstep(-.28,.012,key);
-        float glint=smoothstep(.64,.88,key);
-        vec3 warm=paint*vec3(.955,.833,.881)+vec3(.007,.021,.038);
-        vec3 cream=paint+vec3(.013,.025,.026);
-        cel=mix(warm,cream,lightSide) + vec3(.041,.045,.049)*key;
-        cel+=vec3(.017,.035,.049)*glint;
-        cel-=vec3(.018,.058,.042)*(1.-smoothstep(.08,.74,facing));
-        cel+=vec3(.014,.042,.074)*smoothstep(.42,.92,-n.y);
-      }
-      // Hard specular flashes on gold thread and hardware.
-      vec3 h = normalize(vec3(-.32,.58,.31)+v);
-      cel += metal * vec3(.22,.25,.30) * smoothstep(.87,.91,dot(h,n));
-      cel += silk * vec3(.085,.069,.062) * smoothstep(.91,.96,dot(h,n));
-
-      // A thin illuminated contour fades into ink at the silhouette.
-      // This stays in the same pass as the colour, including on mobile.
-      float sunset = smoothstep(-.12,.83,dot(contour,vec3(.69,.72,0.)));
-      float sky = smoothstep(.25,.97,dot(contour,vec3(-.88,.48,0.)));
-      float edge = 1.0-smoothstep(.215,.32,facing);
-      float bounce = 1.0-smoothstep(.15,.54,facing);
-      float ink = 1.0-smoothstep(.045,.13,facing);
-      cel += trim*bounce*vec3(.17,.16,.22)*sky;
-      cel += trim*bounce*vec3(.20,.094,.060)*sunset;
-      cel = mix(cel,vec3(1.,.76,.51),edge*sunset*trim*dusk);
-      cel = mix(cel,vec3(.10,.055,.133)+paint*.14,ink*trim);
-      gl_FragColor = vec4(cel,1.);
+    uniform float metal,silk,skin,dusk,gloss;
+    #ifdef UV_MAP
+    varying vec2 mapCoord;
+    #endif
+    #ifdef PORTRAIT
+    uniform sampler2D pigment;
+    uniform float blink;
+    #endif
+    #ifdef HAIR
+    float thread(float x){
+      float i=floor(x); float a=smoothstep(0.,1.,fract(x));
+      return mix(fract(sin(i*6.18)*4532.46),fract(sin((i+1.)*6.18)*4532.46),a)-.5;
     }
-  `;
-  window.applyKiyoneCel = (scene, meshes, studio) => {
-    const B = window.BABYLON, byMaterial = new Map();
-    // The two stances have different head centres in bind space.
-    const bob = meshes.find(m => m.material?.name === 'Hair');
-    const head = bob ? bob.getBoundingInfo().boundingBox.center.clone() : B.Vector3.Zero();
-    for (const mesh of meshes) {
-      const src = mesh.material;
-      if (!src || !src.albedoColor || src.albedoTexture || !mesh.skeleton) continue;
-      if (!byMaterial.has(src)) {
-        const toon = new B.ShaderMaterial(src.name + ' • Cel', scene,
-          {vertexSource, fragmentSource}, {
-            attributes: ['position','normal'],
-            uniforms: ['world','view','projection','paint','soft','metal','trim','dusk','silk','skin','hair','head']
+    #endif
+    void main(){
+      vec3 n=normalize(vNormal), v=normalize(vEye);
+      vec3 key=normalize(vec3(-.54,.67,.65));
+      vec3 h=normalize(v+key);
+      float shade=dot(n,key);
+      float facing=clamp(dot(n,v),0.,1.);
+      float sun=max(0.,dot(n,normalize(vec3(.88,.47,-.32))));
+      float snow=max(0.,dot(n,normalize(vec3(-.46,-.85,.18))));
+      float crest=pow(1.-facing,2.);
+      float shine=max(0.,dot(n,h));
+      vec3 warm=vec3(1.,.67,.43),cool=vec3(.54,.67,.95);
+      vec3 col=paint;
+      #ifdef PORTRAIT
+        col=texture2D(pigment,mapCoord).rgb;
+        // The bridge, lips and orbital ridge are modeled into the head.
+        // A broad key preserves the fine detail in the skin pigment.
+        float indirect=.5+.5*shade;
+        float fill=.77*indirect+.23*smoothstep(-.25,.22,shade);
+        vec2 mm=vec2((mapCoord.x*1254.-627.)/5.34,(mapCoord.y*1254.-585.)/5.12);
+        vec2 iris=vec2((abs(mm.x)-34.0)/11.0,mm.y/10.7);
+        float pupil=1.-smoothstep(.72,1.,dot(iris,iris));
+        float cornea=1.-smoothstep(.03,.27,length(iris+vec2(.105,.446)-v.xy*.22));
+        vec3 bounced=vec3(.79,.735,.775)+vec3(.305,.373,.404)*fill;
+        float underBangs=1.-smoothstep(.363,.459,mapCoord.y);
+        col*=bounced*(1.-.088*underBangs);
+        col=pow(col,vec3(.88,.84,.83))*vec3(1.051,1.045,1.054);
+        // Subtle warm subsurface bounce, with a cool rim from the snow.
+        col+=vec3(.042,.030,.024)*smoothstep(.18,.54,col.r);
+        col+=.024*pow(shine,22.)+.045*snow*cool;
+        col+=crest*sun*warm*.20+pupil*(.24*cornea+.08*pow(shine,62.));
+        col+=vec3(.025,.021,.017)*smoothstep(.10,.6,col.r);
+        vec2 falloff=vec2((abs(mm.x)-34.)/18.,(mm.y+10.)/5.);
+        float lashShade=exp(-dot(falloff,falloff));
+        col*=1.-.045*lashShade;
+        col+=vec3(.0,.016,.018)*smoothstep(.5,.81,col.r);
+        // On a blink the upper lid rolls over the cornea. Shade it in
+        // deformed coordinates so the lashes keep a curved silhouette.
+        if(blink>.08){
+          float x=abs(mm.x);
+          float t=(x-36.)/20.7;
+          float y=mix(mm.y,6.52,fold);
+          float shape=smoothstep(13.,21.,x)*(1.-smoothstep(50.,60.,x));
+          float arc=7.-3.7*t*t;
+          float dy=y-arc;
+          float rolling=mix(smoothstep(.76,.958,blink),smoothstep(.22,.77,blink),smoothstep(11.3,15.,abs(mm.y)));
+          float strength=shape*(1.-smoothstep(8.,14.,abs(y)))*rolling;
+          vec3 cap=vec3(.982,.717,.617)*bounced;
+          cap*=.85+.117*exp(-.023*dy*dy);
+          cap+=vec3(.014,.022,.023)*smoothstep(-9.,1.,dy);
+          float line=(1.-smoothstep(.36,1.05,abs(dy)))*smoothstep(.66,.95,blink);
+          col=mix(col,cap,strength);
+          col=mix(col,vec3(.138,.071,.09),line*shape);
+        }
+      #else
+        // Three painted values for the cat, carrier, snow gear and clothing.
+        float mid=smoothstep(-.235,-.145,shade);
+        float high=smoothstep(.425,.515,shade);
+        float ramp=.13+.49*mid+.34*high;
+        float wrap=mix(ramp,clamp(.5+.56*shade,0.,1.),.12);
+        col*=mix(vec3(.45,.435,.585),vec3(1.085,1.065,1.04),wrap);
+        col+=snow*cool*.067+vec3(.015,.012,.022);
+        col+=warm*sun*sun*.066;
+        #ifdef WOOL
+        // Bias twill fades away at distance to avoid shimmer on the slope.
+        float tele=1.-smoothstep(.67,1.55,length(vEye));
+        float fiber=sin(6.28*(weave.x+.61*weave.z+.56*weave.y));
+        float crossFiber=sin(6.28*(weave.y+.23*weave.z-.45*weave.x));
+        col+=tele*.009*(fiber+.4*crossFiber);
+        col+=vec3(.046,.041,.055)*pow(shine,8.);
+        col+=crest*vec3(.025,.028,.045)*(.5+wrap);
+        #endif
+        col+=metal*(vec3(.39,.33,.27)*.82*smoothstep(.926,.966,shine)+.15*crest);
+        col+=silk*(vec3(.141,.085,.097)*(.45*pow(shine,19.)+.55*smoothstep(.906,.95,shine))+.035*crest);
+        col+=gloss*vec3(.19,.21,.23)*pow(shine,65.);
+        float underJaw=smoothstep(1.258,1.291,elevation)*(1.-smoothstep(1.322,1.376,elevation));
+        vec3 tone=paint*(vec3(.89,.83,.84)+vec3(.15,.20,.20)*shade);
+        tone+=.025*pow(shine,15.)+.027*cool*snow;
+        tone*=.968-.27*underJaw;
+        col=mix(col,tone,skin);
+        #ifdef HAIR
+          // U spans a lock. Mute the fine filaments at riding distance.
+          float u=mapCoord.x+.012*sin(mapCoord.y*7.);
+          float strand=.055*thread(u*21.)+.028*thread(u*67.);
+          float band=dot(n,normalize(vec3(-.24,.67,.73)));
+          float highlight=pow(max(0.,band),15.);
+          float streak=band+.016*sin(14.*u+sin(mapCoord.y*31.))-.012*abs(u-.5);
+          float lacquer=smoothstep(.907,.922,streak)*(1.-smoothstep(.955,.994,streak));
+          col=paint*(.54+.47*wrap)+vec3(.013,.011,.025);
+          col+=vec3(.118,.106,.112)*highlight*(.7+mapCoord.x*.35);
+          col+=vec3(.95,.82,.74)*strand*(.43+highlight)*(1.-smoothstep(.68,1.9,length(vEye)));
+          col+=.053*pow(shine,25.)+vec3(.043,.036,.042)*lacquer;
+          col+=vec3(.049,.036,.057)*smoothstep(.52,.8,crest);
+        #endif
+        float brush=.6*crest+.4*smoothstep(.425,.53,crest);
+        col+=brush*(warm*sun*(.39+.24*dusk)+cool*.090)*(1.-.76*skin);
+        col*=1.-.29*(1.-skin)*(1.-smoothstep(.07,.168,facing));
+        #ifdef LASH
+          col=paint*(.69+.35*wrap);
+        #endif
+        col+=dusk*sun*sun*warm*.092;
+      #endif
+      gl_FragColor=vec4(col,1.);
+    }`;
+  window.applyKiyoneCel=(scene,meshes,studio)=>{
+    const B=BABYLON, byMaterial=new Map();
+    for(const mesh of meshes){
+      const src=mesh.material;
+      if(!src?.albedoColor || !mesh.skeleton) continue;
+      if(!byMaterial.has(src)){
+        const label=src.name,hair=/^Hair/.test(label),face=label==='Complexion';
+        const named=hair||face;
+        const mat=new B.ShaderMaterial(label+' • Moonlight',scene,{vertexSource,fragmentSource},{
+          attributes:named?['position','normal','uv']:['position','normal'],
+          uniforms:['world','view','projection','paint','metal','silk','dusk','skin','gloss','blink'],
+          defines:named?['#define UV_MAP',face?'#define PORTRAIT':'#define HAIR']:label==='Lash'?['#define LASH']:
+            /Wool|Twill|Hakama|PackInk/.test(label)?['#define WOOL']:[],
+          samplers:face?['pigment']:[]
+        });
+        if(face){
+          if(!src.albedoTexture) throw Error('Missing Kiyone pigment map');
+          mat.setTexture('pigment',src.albedoTexture);
+          const lids=mesh.skeleton.bones.find(b=>b.name==='Lids');
+          scene.onBeforeRenderObservable.add(()=>{
+            const squash=lids?.getTransformNode()?.scaling.y ?? 1;
+            mat.setFloat('blink',1-Math.min(squash,1));
           });
-        const skin = /Skin|Blush/.test(src.name);
-        const detail = /Eye|Iris|Honey|Ice|Lash|Brow/.test(src.name);
-        const black = /Onyx/.test(src.name);
-        const hair = bob && /Hair|Indigo|Espresso|Glaze/.test(src.name);
-        toon.setVector3('head', head);
-        toon.setFloat('hair', hair ? 1 : 0);
-        toon.setColor3('paint', src.albedoColor.toGammaSpace(true));
-        toon.setFloat('skin', skin ? 1 : 0);
-        toon.setFloat('soft', detail ? .78 : skin ? .64 : black ? .14 : 0);
-        toon.setFloat('metal', !detail && /Brass|Steel|Gold/.test(src.name) ? 1 : 0);
-        toon.setFloat('silk', /Cherry|Wine|Ribbon/.test(src.name) ? 1 : 0);
-        toon.setFloat('trim', detail ? .10 : skin ? .52 : black ? .41 : hair ? .76 : 1);
-        toon.setFloat('dusk', studio ? .70 : .95);
-        byMaterial.set(src, toon);
+        }
+        mat.setColor3('paint',src.albedoColor.toGammaSpace(true));
+        mat.setFloat('metal',/Brass|Pollen|Steel|PearlLight/.test(label)?1:0);
+        mat.setFloat('silk',/PlumSilk|Vermilion|Ribbon|Wine|Cherry/.test(label)?1:0);
+        mat.setFloat('gloss',/Iris|Ice|Pack|OnyxDark/.test(label)?1:0);
+        mat.setFloat('skin',/Skin|Ear$/.test(label)?1:0);
+        mat.setFloat('dusk',studio?0:1);
+        byMaterial.set(src,mat);
       }
-      mesh.material = byMaterial.get(src);
+      mesh.material=byMaterial.get(src);
     }
   };
 })();

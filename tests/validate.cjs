@@ -16,7 +16,15 @@ const crypto=require('node:crypto'),assert=require('node:assert/strict');
   const duration=Math.max(...times.map(a=>a.max[0]));
   assert.equal(duration,2);
   assert.equal(Math.min(...times.map(a=>a.min[0])),0);
-  assert.ok(!doc.images && !doc.buffers.some(b=>b.uri));
+  assert.ok(!doc.buffers.some(b=>b.uri));
+  assert.equal(doc.images.length,1);
+  const portrait=doc.materials.findIndex(m=>m.name==='Complexion');
+  const texture=doc.materials[portrait].pbrMetallicRoughness.baseColorTexture;
+  const image=doc.images[doc.textures[texture.index].source];
+  assert.ok(image.uri===undefined && Number.isInteger(image.bufferView));
+  assert.equal(image.mimeType,'image/jpeg');
+  const face=doc.meshes.flatMap(m=>m.primitives).find(p=>p.material===portrait);
+  assert.ok(Number.isInteger(face.attributes.TEXCOORD_0));
   console.log(JSON.stringify({
     sha256:crypto.createHash("sha256").update(buf).digest("hex"),bytes:buf.length,
     validator:validator.version(),issues:report.issues,meshes,

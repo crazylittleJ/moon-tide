@@ -4,49 +4,72 @@
 <title>小潔 Kiyone ｜ D.E.A. 雪境試裝室</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#172d49;--red:#bb2444;--edge:clamp(22px,4vw,72px);font:500 15px system-ui,"PingFang TC","Noto Sans CJK TC",sans-serif;color:var(--ink)}
-body{margin:0;background:radial-gradient(ellipse at 50% 52%,#fff 0%,#ffffff4d 41%,#fff0 76%),linear-gradient(#94c8ed,#d6efff 39%,#f9fdff 63%,#cfe4f5 100%);height:100vh;height:100dvh;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none}
+:root{--ink:#352f58;--red:#b7224b;--edge:clamp(22px,4vw,72px);font:500 15px system-ui,"PingFang TC","Noto Sans CJK TC",sans-serif;color:var(--ink)}
+body{margin:0;background:#292557;height:100vh;height:100dvh;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none}
 #view,.sky{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none}
 #view{cursor:grab}#view:active{cursor:grabbing}
-.sky{overflow:hidden;pointer-events:none}
-#ridge{mask-image:linear-gradient(#000 82%,transparent);-webkit-mask-image:linear-gradient(#000 82%,transparent);width:100%;height:37%;position:absolute;top:33%}
-#snow{position:absolute;inset:0;height:100%;width:100%}
-.moon{position:absolute;top:16%;right:17%;width:clamp(60px,8vw,138px);aspect-ratio:1;filter:drop-shadow(0 0 22px #fff9)}
+.sky{overflow:hidden;pointer-events:none;background:radial-gradient(ellipse 19% 18% at 76% 21%,#e6838caa,transparent),linear-gradient(#141951,#202668 14%,#c392b6 39%,#ffd9ce 50%,#e2d7fa 66%)}
+/* Anchor the ringed moon at the upper right across both formats of the painted sky. */
+#canopy{position:absolute;display:block;left:76%;top:28%;width:max(118%,194vh);transform:translate(-65.7%,-15%)}
+#canopy img{display:block;width:100%;-webkit-mask-image:linear-gradient(transparent,#000 2.7%);mask-image:linear-gradient(transparent,#000 2.7%)}
+.sky::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 38% 46% at 50% 46%,#ffebecaa,#fff4ee47 54%,transparent)}
+#ridge{position:absolute;bottom:0;width:100%;height:68%}
+#trees use{color:#443c74}
+#trees use:nth-child(3n){color:#6e609d}
+#trees use:nth-child(5n+1){color:#8870a1}
+#snow{position:absolute;inset:0;height:100%;width:100%;opacity:.74;filter:drop-shadow(0 0 3px #ffe9ce)}
+#snow circle:nth-child(2n){r:1px}
+#snow circle:nth-child(3n){r:.7px}
+body.detail .sky{filter:blur(1.8px);transform:scale(1.02)}
+@media(max-aspect-ratio:5/4){
+#ridge{width:116%;left:-8%}
+#pine{transform:scaleX(1.55)}
+}
+@media(max-aspect-ratio:4/5){
+.sky{background:linear-gradient(#0a1249,#0c1550 6%,#ffe2d1 60%)}
+#canopy{top:27%;width:max(119%,72vh);transform:translate(-66%,-34.5%)}
+#ridge{height:66%}
+#pine{transform:scaleX(2.36)}
+}
+@media(max-aspect-ratio:11/20){
+#canopy{top:22%;left:78%;width:69vh}
+#pine{transform:scaleX(3)}
+}
+@media(max-height:490px) and (orientation:landscape){#canopy{top:32%}}
+@media(min-aspect-ratio:2/1){#canopy{left:72%;width:111%;top:33%}}
 header,footer{position:absolute;left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 header{top:max(4.5vh,env(safe-area-inset-top))}
 footer{bottom:max(5vh,calc(env(safe-area-inset-bottom) + 26px));display:grid;grid-template-columns:1fr auto 1fr}
-.mark{display:flex;align-items:center;gap:15px}
+.mark{color:#fff9ee;text-shadow:0 2px 8px #231b53;display:flex;align-items:center;gap:15px}
 .brand{background:var(--red);width:54px;height:54px;padding:7px;border-radius:16px 16px 4px 16px;transform:rotate(-6deg)}
 h1{font-size:clamp(25px,2.7vw,38px);margin:0;line-height:1.22;letter-spacing:.05em;font-weight:800}
 h1 span{font-size:.39em;letter-spacing:.2em;font-weight:800}
-small{font-weight:650;font-size:11px;letter-spacing:.12em;display:block;margin-top:4px;color:#304e6c}
+small{font-weight:650;font-size:11px;letter-spacing:.12em;display:block;margin-top:4px;color:#ffecdc}
 button{display:flex;gap:7px;align-items:center;justify-content:center;appearance:none;background:none;border:0;color:inherit;cursor:pointer;font:inherit;font-size:14px;font-weight:650;padding:0 19px;white-space:nowrap;height:43px;line-height:1;border-radius:30px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:3px solid #1680c0;outline-offset:3px}
-@media(hover:hover){button:hover{background:#d5e8f7}}
+button:focus-visible{outline:3px solid #b7224b;outline-offset:3px}
+@media(hover:hover){button:hover{background:#ece4f7}}
 button:active{transform:scale(.965)}
 button[aria-pressed=true]{color:white;background:var(--ink)}
 .gear button[aria-pressed=true]{background:var(--red)}
 button svg{height:21px;width:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav{pointer-events:auto;border-radius:35px;display:flex;background:#ffffffdc;border:1px solid white;padding:4px;align-items:center;gap:1px;box-shadow:0 6px 27px #2e60891a;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav{pointer-events:auto;border-radius:35px;display:flex;background:#fffaf8ed;border:1px solid white;padding:4px;align-items:center;gap:1px;box-shadow:0 6px 27px #34295c36;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .actions{justify-self:end}
 .tools{justify-self:start}
 .tools button,.actions button{width:45px;padding:0}
 #play svg{fill:currentColor}#play svg+svg,#play.paused svg:first-child{display:none}
 #play.paused svg+svg{display:block}
-#hint,#status{position:absolute;text-align:center;pointer-events:none;margin:0;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;letter-spacing:.05em;color:#405e7b}
+#hint,#status{position:absolute;text-align:center;pointer-events:none;margin:0;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;letter-spacing:.05em;color:#413965}
 #hint{bottom:-24px;text-shadow:0 0 5px white,0 0 4px white,0 0 4px white}
 #status{top:49%;font-weight:700;background:white;border-radius:26px;padding:13px 20px;box-shadow:0 5px 30px #467da224}
 #status:empty{display:none}
-body.detail #hint{padding:2px 12px;background:#f5fbffde;border-radius:20px}
+body.detail #hint{padding:2px 12px;background:#fffaf8de;border-radius:20px}
 @media(max-width:760px) and (orientation:portrait){
 :root{--edge:16px}
 header{top:max(3vh,env(safe-area-inset-top))}
 .mark{gap:9px}.brand{width:39px;height:39px;padding:4px;border-radius:10px 10px 3px 10px}h1{font-size:23px}small{font-size:9px;letter-spacing:.03em}.gear button{padding:0 10px;font-size:13px;gap:4px}.gear svg{width:17px}
 footer{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 24px);grid-template-columns:1fr 1fr;row-gap:14px}
 .views{grid-row:2;grid-column:1/3;justify-self:center}
-.views button{padding:0 clamp(14px,4vw,24px)}
-.moon{top:15%;right:12%}
-#ridge{height:24%;top:44%}
+.views button{padding:0 clamp(11px,3.8vw,24px)}
 }
 @media(max-width:370px) and (orientation:portrait){.gear svg,.brand{display:none}.views button{padding:0 12px}}
 @media(max-height:580px) and (orientation:landscape), (max-width:760px) and (orientation:landscape){
@@ -55,26 +78,72 @@ small,#hint,.tools,.brand{display:none}h1{font-size:22px}
 button,.gear button{font-size:12px;padding:0 10px;height:35px}
 .views{flex-direction:column}.actions button{width:37px}
 }
-@media(max-height:680px) and (orientation:portrait){.tools,.actions{position:absolute;bottom:60px}.actions{right:0}.tools{left:0}footer{display:flex;justify-content:center}.gear button{height:35px}.moon{display:none}}
-#ride{position:absolute;top:calc(max(5vh,env(safe-area-inset-top)) + 78px);left:max(var(--edge),env(safe-area-inset-left));color:#17365a;text-decoration:none;background:#fffe;box-shadow:0 3px 18px #20437014;display:block;padding:10px 17px;border-radius:28px;font-weight:650;font-size:14px}
-#ride:hover{background:#172d49;color:white}
+@media(max-height:680px) and (orientation:portrait){.tools,.actions{position:absolute;bottom:60px}.actions{right:0}.tools{left:0}footer{display:flex;justify-content:center}.gear button{height:35px}}
+#ride{position:absolute;top:calc(max(5vh,env(safe-area-inset-top)) + 78px);left:max(var(--edge),env(safe-area-inset-left));color:var(--ink);text-decoration:none;background:#fffe;box-shadow:0 3px 18px #34295c36;display:block;padding:10px 17px;border-radius:28px;font-weight:650;font-size:14px}
+#ride:hover{background:var(--ink);color:white}
 @media(max-height:580px),(max-width:760px){#ride{top:calc(max(3vh,env(safe-area-inset-top)) + 65px);font-size:13px;padding:8px 15px}}
+@media(max-height:350px) and (orientation:landscape){#ride{top:55px}}
 </style>
 <script src="vendor/babylon.js"></script>
 <script src="vendor/babylon.glTFFileLoader.min.js"></script>
 <script src="kiyone.js"></script>
 </head><body>
 <div class="sky" aria-hidden="true">
-<svg class="moon" viewBox="0 0 120 120" fill="#fffdeb"><path d="M72 7A52 52 0 1 0 112 73A47 47 0 0 1 72 7"/><path d="M85 17Q86 37 104 39Q86 41 85 61Q83 41 66 39Q83 37 85 17M108 42Q109 51 117 52Q109 53 108 62Q107 53 99 52Q107 51 108 42"/></svg>
-<svg id="ridge" viewBox="0 0 1600 380" preserveAspectRatio="none">
-<defs><linearGradient id="fog" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0" offset=".25"/><stop stop-color="#f9fdff" offset="1"/></linearGradient>
-<path id="pine" d="M0-60L-7-35H-4L-12-20H-8L-17 0H17L8-20H12L4-35H7Z"/></defs>
-<path fill="#b4d6ef" d="M0 80L55 131 163 33 215 93 238 89 352 184 443 127 539 191 600 155 824 262 1124 118 1182 155 1263 76 1301 91 1381 14 1519 139 1600 98V380H0Z"/>
-<path fill="#eefaff" d="M0 80L55 131 163 33 129 127 186 101 75 201 104 149 0 202ZM238 89L352 184 443 127 404 183 366 198 337 247ZM1124 118L1182 155 1263 76 1223 154 1255 146 1137 204ZM1301 91L1381 14 1358 131 1402 99 1282 230 1308 129 1221 205Z"/>
-<path fill="#9fc7e6" d="M0 213L96 157 173 208 324 192 434 258 724 276 1120 285 1301 213 1389 176 1477 193 1600 103V380H0Z"/>
-<path fill="#78a6ca" d="M0 211Q214 279 413 293T1252 292Q1451 259 1600 216V380H0Z"/>
-<g id="trees" fill="#78a6ca"/>
-<path fill="url(#fog)" d="M0 0H1600V380H0Z"/>
+<picture id="canopy">
+  <source media="(max-aspect-ratio:4/5)" srcset="assets/alpenglow-tall.webp">
+  <img src="assets/alpenglow.webp" alt="" fetchpriority="high">
+</picture>
+<svg id="ridge" viewBox="0 0 1600 640" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="frost" x2=".2" y2="1">
+    <stop stop-color="#ffe0d0"/><stop offset=".42" stop-color="#e0c5dc"/><stop offset="1" stop-color="#9e92ce"/>
+  </linearGradient>
+  <linearGradient id="powder" x2=".03" y2="1">
+    <stop stop-color="#fff1e0"/><stop offset=".22" stop-color="#f5dce7"/><stop offset="1" stop-color="#b5afe2"/>
+  </linearGradient>
+  <linearGradient id="mist" x2="0" y2="1">
+    <stop stop-color="#dfc8ed" stop-opacity="0"/><stop offset=".72" stop-color="#e6c6e7" stop-opacity=".28"/><stop offset="1" stop-color="#ffe8da"/>
+  </linearGradient>
+  <radialGradient id="halo" cx=".5" cy=".94" r=".8">
+    <stop stop-color="#7969b3" stop-opacity=".34"/><stop offset="1" stop-color="#9580bf" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="light" x2=".97" y2="0">
+    <stop stop-color="#6d6cb7" stop-opacity=".54"/><stop offset=".35" stop-color="#988bcc" stop-opacity=".16"/>
+    <stop offset=".76" stop-color="#fffeda" stop-opacity=".33"/><stop offset="1" stop-color="#f1acca" stop-opacity=".14"/>
+  </linearGradient>
+  <g id="pine">
+    <path fill="currentColor" d="M-2 2V-8L-10-6-9-9-24-5-19-10-26-11Q-15-19-11-26L-20-22-18-26-23-25Q-12-32-10-40L-17-37Q-11-46-6-55L-11-52 0-79 10-53 5-54Q8-45 16-40L11-40Q14-31 22-26L15-26 19-22 10-25Q18-15 27-12L19-12 25-6 15-8 16-5 2-9V2Z"/>
+    <path fill="url(#frost)" d="M0-82Q4-66 11-58L6-59 2-56-3-60-11-55ZM-2-59Q3-54 8-56L12-47 18-43Q11-42 6-45L3-42-4-45-7-42-16-43Q-10-46-2-59M-6-43Q5-38 11-40L15-34 23-29 18-28 12-30Q8-27 3-31L-1-28-6-31-11-29-14-31-22-29Q-12-35-6-43M-7-28L-3-26 1-30 8-26 15-27 18-21 27-15 18-15 14-13 5-17 1-15-6-19-14-15-19-17-28-14Q-16-21-7-28"/>
+    <path fill="#fff1d8" d="M0-82Q4-66 11-58L5-61ZM0-55L8-56 12-47 18-43Q8-45 0-55M3-39L11-40 15-34 23-29Q9-32 3-39M8-26L15-27 18-21 27-15 17-18Z"/>
+    <path fill="#7568a7" opacity=".52" d="M-7-43L0-56-2-46 4-44-5-45ZM-19-30L-6-43-8-34-3-33-12-30-14-31ZM-27-14L-13-22-8-27-10-21-7-19-15-15-17-17Z"/>
+  </g>
+  <path id="glint" fill="#fffdf4" d="M0-9Q.7-.7 6 0Q.7.7 0 9Q-.7.7-6 0Q-.7-.7 0-9"/>
+</defs>
+<path fill="url(#frost)" d="M0 212Q320 280 501 286L743 317Q1020 345 1300 269L1600 213V640H0Z"/>
+<g id="trees"/>
+<g color="#4c416f">
+  <use href="#pine" transform="translate(41 237) scale(1.94)"/>
+  <use href="#pine" transform="translate(138 255) scale(1.57)"/>
+  <use href="#pine" transform="translate(189 264) scale(.88)"/>
+  <use href="#pine" transform="translate(1434 260) scale(1.43)"/>
+  <use href="#pine" transform="translate(1505 248) scale(1.05)"/>
+  <use href="#pine" transform="translate(1578 235) scale(1.95)"/>
+</g>
+<path fill="url(#mist)" d="M0 127Q341 220 765 263Q1190 240 1600 125V298L800 368 0 298Z"/>
+<path fill="#b3a2d5" d="M0 219C301 285 502 312 800 309Q1163 320 1600 218V640H0Z"/>
+<path fill="url(#powder)" d="M0 221Q231 268 555 298C877 324 1197 282 1357 269L1600 241V640H0Z"/>
+<path fill="#a193d1" opacity=".53" d="M0 232Q85 251 206 262L150 263 375 288 290 288 506 308Q338 294 285 298L103 274 173 292 0 271ZM1600 257L1458 278 1514 277 1209 313Q1322 307 1371 306L1600 278Z"/>
+<path fill="#fff5e8" opacity=".77" d="M0 250Q215 300 478 317Q190 305 0 275ZM1600 270C1358 312 1277 306 1022 341Q1273 323 1340 324Q1465 320 1600 296Z"/>
+<path fill="#9484c8" opacity=".25" d="M0 281Q205 329 525 331Q407 337 335 334L426 347 198 329Q254 349 449 365L0 327ZM1600 302L1439 328 1491 326 1274 359Q1533 333 1600 338Z"/>
+<path fill="url(#light)" d="M0 218Q755 393 1600 216V640H0Z"/>
+<path fill="#fff0e8" opacity=".52" d="M0 341Q196 359 290 388L90 358 186 382 0 355ZM1600 343L1272 396 1407 381 1600 365ZM1600 411L1111 505 1417 457 1351 479 1600 427ZM181 452L384 495 257 478ZM0 527L219 574 108 560 0 550Z"/>
+<path fill="url(#halo)" d="M0 250H1600V640H0Z"/>
+<g opacity=".9">
+  <use href="#glint" x="272" y="348"/><use href="#glint" x="463" y="419"/>
+  <use href="#glint" x="1305" y="374"/><use href="#glint" x="1136" y="535"/>
+  <use href="#glint" x="1438" y="484"/><use href="#glint" x="184" y="489"/>
+</g>
+<path fill="none" stroke="#fffcec" stroke-width="3" stroke-linecap="round" opacity=".8" d="M116 344h2m101 55h.3m93-21h2m5-4h1m18 109h1m81-103h1m30 47h.4m-171 96h1m-109-86h2m9 4h1m115 148h1m109-59h.2M1401 322h.4m-39 26h.2m-73 24h2m7 9h.1m-50 19h.5m132 11h.3m73 98h.3m-13 2h2m-35 8h.1m-161-66h1m25 17h1m-171 43h1m-17 12h.4m10 5h1m-675 27h1m22-91h2"/>
 </svg>
 <svg id="snow"></svg></div>
 <canvas id="view" aria-label="小潔的滑雪模型，拖曳可旋轉，雙指或滾輪可縮放"></canvas>
@@ -97,7 +166,8 @@ button,.gear button{font-size:12px;padding:0 10px;height:35px}
 <button id="front" data-a="1.57">正面</button>
 <button id="side" data-a="0">側面</button>
 <button id="rear" data-a="-1.57">背面</button>
-<button id="face" data-a="1.10">特寫</button>
+<button id="jacket" data-a="1.57">上身</button>
+<button id="face" data-a="1.22">特寫</button>
 </nav>
 <nav class="actions" aria-label="動作">
 <button id="spin" aria-pressed="false" title="自動旋轉" aria-label="自動旋轉"><svg viewBox="0 0 24 24"><path d="M7 15C-2 13 0 6 12 6S27 15 14 17M17 13 13 17 17 20"/></svg></button>
@@ -125,14 +195,26 @@ async function start(){
  const scene=new B.Scene(engine);
  scene.useRightHandedSystem=true;
  scene.clearColor=new B.Color4(0,0,0,0);
- const camera=new B.ArcRotateCamera("Orbit",.99,1.29,4.7,new V(0,.71,0),scene);
- camera.minZ=.025;camera.fov=.6;camera.lowerRadiusLimit=1.35;camera.upperRadiusLimit=11;
+ const camera=new B.ArcRotateCamera("Orbit",.99,1.29,4.7,new V(0,.782,0),scene);
+ camera.minZ=.025;camera.fov=.6;camera.lowerRadiusLimit=.46;camera.upperRadiusLimit=11;
  camera.lowerBetaLimit=.18;camera.upperBetaLimit=1.61;camera.panningSensibility=0;
  camera.wheelDeltaPercentage=.045;camera.pinchDeltaPercentage=.008;camera.attachControl(canvas,true);
- let close=false,auto=false,paused=false,mode='',serial=0;
+ let detail='',auto=false,paused=false,mode='',serial=0;
+ function target(){
+   const board=mode==='board';
+   if(detail==='face')return new V(board ? .129 : .014,1.388,board ? .13 : .161);
+   if(detail==='jacket')return new V(board ? .082 : 0,1.22,board ? .057 : .076);
+   return new V(0,.782,0);
+ }
  function fit(){
    const ratio=canvas.clientWidth/canvas.clientHeight;
-   camera.radius=close?Math.max(2.24,1.89/ratio):Math.max(canvas.clientHeight<590&&ratio>1?3.87:4.86,3.04/ratio);
+   if(detail==='face')camera.radius=Math.max(1.035,.793/ratio);
+   else if(detail==='jacket'){
+     // Leave room for the two rows of controls on short portrait screens.
+     const compact=ratio<=1 && canvas.clientHeight<=680;
+     camera.radius=Math.max(compact?2.28:1.65,1.19/ratio);
+   }
+   else camera.radius=Math.max(canvas.clientHeight<590&&ratio>1?3.73:4.6,(canvas.clientHeight<660?3.38:3.01)/ratio);
  }
  function stop(){
    camera.inertialAlphaOffset=camera.inertialBetaOffset=camera.inertialRadiusOffset=0;
@@ -144,12 +226,15 @@ async function start(){
    auto=on;$('spin').setAttribute('aria-pressed',String(auto));if(auto)active('');
  }
  function view(b){
-   spin(false);stop();active(b.id);close=b.id==='face';document.body.classList.toggle('detail',close);
+   spin(false);stop();active(b.id);
+   detail=b.id==='face'||b.id==='jacket'?b.id:'';
+   document.body.classList.toggle('detail',!!detail);
    const board=mode==='board';
-   camera.setTarget(close ? new V(board ? .095 : .05,board ? 1.079 : 1.119,.073) : new V(0,.715,0));
-   // The board stance turns the head by 10° independently of the shoulders.
-   camera.alpha=board && b.id==='rear' ? -2.03 : Number(b.dataset.a)-(board ? Math.PI/18 : 0);
-   camera.beta=close?1.46:b.id==='rear'?1.19:1.32;
+   camera.setTarget(target());
+   // On the board the shoulders turn 30° and the head only 10°.
+   const yaw=detail==='jacket'?Math.PI/6:Math.PI/18;
+   camera.alpha=board && b.id==='rear' ? -2.03 : Number(b.dataset.a)-(board?yaw:0);
+   camera.beta=detail?1.46:b.id==='rear'?1.19:1.32;
    fit();
  }
  fit();
@@ -206,6 +291,7 @@ async function start(){
        $('ride').textContent=(id==='skis'?'← 雙板滑行':'← 單板滑行');
        const selected=document.querySelector('.views button[aria-pressed="true"]');
        if(selected)view(selected);
+       else if(detail)camera.target.copyFrom(target());
        for (const b of ['board','skis'])$(b).setAttribute('aria-pressed',String(id===b));
      }
      $('status').textContent='';
@@ -222,7 +308,12 @@ async function start(){
  window.addEventListener('resize',()=>{engine.resize();fit()});
  engine.runRenderLoop(()=>{if(auto)camera.alpha+=.00045*Math.min(80,engine.getDeltaTime());scene.render()});
  await change(location.hash==='#studio-skis'?'skis':'board');
- if(location.hash==='#face')view($('face'));
+ function openDetail(){
+   if(location.hash==='#jacket')view($('jacket'));
+   else if(location.hash==='#face'||(window.packedSnow&&!location.hash))view($('face'));
+ }
+ openDetail();
+ if(!window.packedSnow)window.addEventListener('hashchange',openDetail);
 }
 start().catch(e=>{console.error(e);$('status').textContent='無法啟動模型預覽，請確認瀏覽器支援 WebGL。'});
 </script></body></html>

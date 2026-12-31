@@ -1,14 +1,18 @@
-# 月海滑行 · Moon Tide
+# 月海滑行 · 小潔的夢境雪道
 
 **繁體中文** ｜ [English](README.en.md)
 
-[線上試玩](https://crazylittlej.github.io/moon-tide/) · [小潔試裝室](https://crazylittlej.github.io/moon-tide/studio.html) · [小潔角色設定](KIYONE.md) · [部署與更新](DEPLOY.md)
+[開始遊戲](https://crazylittlej.github.io/moon-tide/) · [試穿新雪衣](https://crazylittlej.github.io/moon-tide/studio.html#jacket) · [小潔角色設定](KIYONE.md) · [部署與更新](DEPLOY.md)
 
 帶著背袋裡的黑貓，和小潔一起滑過月海上方的雪脊。沿途收集星光，遇到紫晶就浮躍，在空中調整落點。
 
-《月海滑行》是 D.E.A.（Dream Exploration Agency）夢境世界的獨立 3D 滑雪原型。目前有一條單人雪道，可選單板或雙板。遊戲介面使用繁體中文。小潔與雪景都採用日系賽璐璐風格。後續關卡與新角色尚未定案。
+《月海滑行》是 D.E.A.（Dream Exploration Agency）夢境世界的獨立 3D 滑雪原型。目前有一條單人雪道，可選單板或雙板。遊戲介面使用繁體中文。小潔約五頭身，介於寫實與 Q 版之間。眼睛與臉頰偏圓，鼻樑、嘴唇及側臉保有立體輪廓。雪景、黑貓、背包與雪具採用日系賽璐璐風格。
 
-[![遊戲實機畫面，月環下的雪道、雲海與漂浮島](art/alpenglow.webp)](https://crazylittlej.github.io/moon-tide/)
+**看新雪衣**　從[試裝室的上身視角](https://crazylittlej.github.io/moon-tide/studio.html#jacket)看米白色交領如何從後頸繞到紅色腰封。拖曳旋轉可看肩線和背帶，切換單板與雙板能比較展臂、握杖時的袖子。按「正面」、「側面」或「背面」看全身，按「特寫」看臉部。
+
+![小潔的臉部特寫、雙板和單板](art/kiyone.webp)
+
+![新造型滑過原有雪道、雲海與漂浮島](art/alpenglow.webp)
 
 月環、遠山與雲海有橫向和直向兩幅背景，瀏覽器依畫面比例選用。三座漂浮島、覆雪松樹、路燈和紫晶都是即時繪製的 3D 物件。過彎時，漂浮島與遠景以不同的速度移動，板尾會揚起細雪和梅花瓣。
 
@@ -31,19 +35,17 @@
 
 ## 本機試玩
 
-下載專案並啟動 Python 3 靜態伺服器。用支援 WebGL 的瀏覽器開啟 [本機雪道](http://127.0.0.1:8000/) 或 [試裝室](http://127.0.0.1:8000/studio.html)。在終端機按 Ctrl+C 關閉伺服器。
+解壓縮後，在含有 `offline.py` 的目錄開啟終端機，啟動 Python 3 靜態伺服器。用支援 WebGL 的瀏覽器開啟 [本機雪道](http://127.0.0.1:8000/) 或 [試裝室](http://127.0.0.1:8000/studio.html)。在終端機按 Ctrl+C 關閉伺服器。
 
 ```sh
-git clone https://github.com/crazylittleJ/moon-tide.git
-cd moon-tide
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
 以下指令都從專案根目錄執行。在 macOS 上可產生並開啟內嵌兩個模型、兩幅背景和引擎的離線版。這個輸出檔不需要提交。
 
 ```sh
-python3 offline.py Moon-Tide.html
-open Moon-Tide.html
+python3 offline.py Moon-Tide-Jacket.html
+open Moon-Tide-Jacket.html
 ```
 
 ## 專案結構
@@ -52,11 +54,12 @@ open Moon-Tide.html
 | --- | --- |
 | [docs/index.html](docs/index.html) | 滑雪遊戲、跟拍鏡頭、輸入與計分 |
 | [docs/studio.html](docs/studio.html) | 小潔試裝室、視角與雪具切換 |
-| [docs/kiyone.js](docs/kiyone.js) | 雪道與試裝室共用的角色賽璐璐著色器 |
+| [docs/kiyone.js](docs/kiyone.js) | 雪道與試裝室共用的膚色、髮絲、緞帶及布料著色器 |
 | [docs/alpine.js](docs/alpine.js) | 雪面著色器、漂浮島建模和遠景視差 |
 | [docs/assets/](docs/assets/) | 兩款帶骨架和兩秒 Glide 動作的 GLB 模型，以及橫向和直向的 WebP 遠景 |
 | [docs/vendor/](docs/vendor/) | Babylon.js 9.40.0、glTF 載入器及其授權與聲明 |
 | [offline.py](offline.py) | 將遊戲、試裝室、引擎、背景與模型打包成單一 HTML 檔 |
+| [model/Kiyone-Skin.jpg](model/Kiyone-Skin.jpg) | 以生成式 AI 製作的原創虛構人物臉部貼圖，重建時需要保留 |
 | [build_kiyone.py](build_kiyone.py) | 以 Blender 重建小潔、黑貓、雪具和動作 |
 | [godot/](godot/) | Godot 4 角色與動作檢視專案 |
 | [tests/](tests/) | 瀏覽器試玩、骨架檢查、模型驗證報告及渲染工具 |
@@ -74,9 +77,15 @@ python3 -m venv .venv
 .venv/bin/python tests/pages_smoke.py
 ```
 
+如要比對兩版玩法，請把下方路徑換成舊版的 `docs` 目錄。測試會用單板和雙板各跑直滑、鍵盤轉向與觸控拖曳三種路線，逐格比對位置、碰撞、收集狀態和分數。
+
+```sh
+.venv/bin/python tests/compare_course.py ../moon-tide/docs
+```
+
 ### 模型與動作
 
-網頁直接載入已提交的 GLB。若要編輯模型，可用 Blender 4.3.2 重建兩份可編輯的 `.blend` 與對應 GLB。輸出放在 `rebuild/`，不會覆蓋網站資源。以下以 macOS 為例。
+Git 儲存庫保留生成程式與臉部貼圖，可在本機重建可編輯的 Blender 檔。網頁從 `docs/assets/` 載入 GLB。若使用 Blender 4.3.2 執行以下指令，會在 `rebuild/` 重新產生兩款角色與 GLB，請另外儲存手動修改的檔案。以下以 macOS 為例。
 
 ```sh
 BLENDER="/Applications/Blender.app/Contents/MacOS/Blender"
@@ -107,10 +116,10 @@ node tests/validate.cjs docs/assets/Kiyone-Skis.glb
 
 ## 提交與部署
 
-Git commit 訊息可用簡短的英文說明變更。例如先前加入雙語 README 時，使用了以下訊息。
+本次更新使用以下 Git 提交訊息。
 
 ```text
-docs: add an English README and a language switcher for Moon Tide
+feat: tailor Kiyone’s 3D snow jacket and add an upper-body view
 ```
 
 在 [提交紀錄](https://github.com/crazylittleJ/moon-tide/commits/main/) 查看各版本。GitHub Pages 會從 `main` 的 `/docs` 發布遊戲。更新網站檔案並合併到 `main` 後，到 [Actions](https://github.com/crazylittleJ/moon-tide/actions) 核對部署結果。設定與還原步驟見 [部署說明](DEPLOY.md)。

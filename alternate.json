@@ -4,7 +4,8 @@
   "cat": false,
   "poles": false,
   "colors": {
-    "Hair": "513342", "Ink": "261923", "Cherry": "1CA996",
-    "Wine": "12505E", "Coat": "1D4056", "Silk": "744B54"
+    "Hair": "513342", "HairShade": "322536", "HairSable": "5C3947",
+    "Cherry": "1CA996", "Vermilion": "188877", "PlumSilk": "12505E",
+    "Wool": "1D4056", "Hakama": "225368"
   }
 }

@@ -20,7 +20,9 @@ for gear in ['Board', 'Skis']:
         bow = BVHTree.FromObject(ribbon, graph)
         assert not bow.overlap(BVHTree.FromObject(companion, graph)), (gear, frame, 'cat')
         # The dark centre of the knot is deliberately fastened to the hair.
-        for index, _ in bow.overlap(BVHTree.FromObject(body, graph)):
+        for index, other in bow.overlap(BVHTree.FromObject(body, graph)):
             material = ribbon.data.materials[ribbon.data.polygons[index].material_index]
-            assert material.name == 'Wine', (gear, frame, material.name)
+            contact = body.data.materials[body.data.polygons[other].material_index]
+            assert material.name == 'RibbonWine' and contact.name.startswith('Hair'), (
+                gear, frame, material.name, contact.name)
     print('PASS', gear, 'bow and cat clearance for all 49 samples')

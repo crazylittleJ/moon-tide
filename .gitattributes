@@ -2,3 +2,5 @@
 *.glb binary
 *.blend binary
 docs/vendor/*.js -text linguist-vendored
+*.jpg binary
+*.webp binary

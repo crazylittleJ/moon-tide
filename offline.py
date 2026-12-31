@@ -37,7 +37,7 @@ page+='const models='+quote({n:model(n) for n in ['Board','Skis']})+';\n'
 page+='''function unpackModel(id){return Uint8Array.from(atob(models[id]),ch=>ch.charCodeAt(0))}
 window.addEventListener('hashchange',()=>location.reload());
 window.packedSnow=true;
-if(['#studio','#studio-skis','#face'].includes(location.hash)){
+if(['','#studio','#studio-skis','#face','#jacket'].includes(location.hash)){
   document.title='小潔 ｜ 雪境試裝室';
   mountStudio()
 }else{mountSlope()}

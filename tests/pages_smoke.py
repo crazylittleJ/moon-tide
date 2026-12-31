@@ -4,6 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
+from urllib.parse import urlsplit
 import os
 import shutil
 from playwright.sync_api import sync_playwright
@@ -24,7 +25,11 @@ def visit(browser, url, mobile):
     page.on("requestfailed", lambda req: errors.append(req.url))
 
     def response(r):
-        if not r.url.startswith(url) or r.status >= 400:
+        # Babylon decodes the GLB's embedded JPEG via an in-memory URL.
+        # A blob has an origin and UUID, never the site's project path.
+        portrait = (r.url.startswith('blob:' + urlsplit(url).scheme + '://' + urlsplit(url).netloc + '/')
+                    and r.headers.get('content-type') == 'image/jpeg')
+        if r.status >= 400 or not (r.url.startswith(url) or portrait):
             errors.append((r.status, r.url))
         if r.url.endswith('.glb'):
             assets.add(r.url.split('/')[-1])
@@ -62,8 +67,28 @@ def visit(browser, url, mobile):
         materials = page.evaluate("""() => preview.result.meshes
             .filter(m => m.skeleton && m.material)
             .map(m => [m.material.name, m.material.isReady(m)])""")
-        assert materials and all(name.endswith('• Cel') and ok for name, ok in materials)
+        assert materials and all(name.endswith('• Moonlight') and ok for name, ok in materials)
+        assert any(name.startswith('Complexion ') for name, _ in materials)
         assert any(name.startswith('Hair ') for name, _ in materials)
+
+    def check_jacket(board):
+        assert page.locator('#jacket').get_attribute('aria-pressed') == 'true'
+        page.wait_for_function("""() => {
+            const sky = document.querySelector('#canopy img')
+            const tall = matchMedia('(max-aspect-ratio:4/5)').matches
+            return sky.complete && sky.currentSrc.endsWith(tall ? 'alpenglow-tall.webp' : 'alpenglow.webp')
+        }""")
+        assert page.evaluate("""board => {
+            const camera = preview.camera
+            return Math.abs(camera.alpha - (board ? Math.PI / 3 : Math.PI / 2)) < .005 &&
+                camera.target.y > 1.2 && camera.target.y < 1.3 &&
+                [...document.querySelectorAll('.views button')].every(b => {
+                    const r = b.getBoundingClientRect()
+                    return r.width > 0 && r.left >= 0 && r.right <= innerWidth &&
+                        r.top >= 0 && r.bottom <= innerHeight &&
+                        document.elementFromPoint(r.x + r.width/2, r.y + r.height/2) === b
+                })
+        }""", board)
 
     page.goto(url)
     ready()
@@ -78,6 +103,21 @@ def visit(browser, url, mobile):
     check_model()
     press('#face')
     assert page.locator('#face').get_attribute('aria-pressed') == 'true'
+    if mobile:
+        press('#jacket')
+    else:
+        page.goto(url + 'studio.html#jacket')
+        page.wait_for_selector('#jacket[aria-pressed=true]')
+    check_jacket(True)
+    if mobile:
+        page.set_viewport_size({'width':844,'height':390})
+        check_jacket(True)
+        page.set_viewport_size({'width':390,'height':844})
+    press('#skis')
+    page.wait_for_function("preview.mode === 'skis'")
+    check_jacket(False)
+    press('#board')
+    page.wait_for_function("preview.mode === 'board'")
     press('#rear')
     press('#skis')
     page.wait_for_function("preview.mode === 'skis'")
