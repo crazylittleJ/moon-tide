@@ -21,7 +21,7 @@ func switch_model(single: bool) -> bool:
     var meshes := model.find_children("*", "MeshInstance3D", true, false)
     print("Kiyone ", "Board" if single else "Skis", " bones=",rig.get_bone_count(),
           " meshes=", meshes.size(), " animations=", player.get_animation_list())
-    if rig.get_bone_count() != (20 if single else 23) or meshes.size()!=4 or not player.has_animation("Glide"):
+    if rig.get_bone_count() != (23 if single else 26) or meshes.size()!=4 or not player.has_animation("Glide"):
         return false
     var clip := player.get_animation("Glide")
     clip.loop_mode = Animation.LOOP_LINEAR

@@ -13,13 +13,13 @@ sc=bpy.context.scene
 rig=next(o for o in sc.objects if o.type=='ARMATURE')
 parts=[o for o in sc.objects if o.type=='MESH' and o.find_armature()==rig]
 single='Board' in rig.data.bones
-assert len(parts)==4 and len(rig.data.bones)==(20 if single else 23)
+assert len(parts)==4 and len(rig.data.bones)==(20 if single else 23)+3*('Hair' in rig.data.bones)
 assert all(1<=len(v.groups)<=2 and abs(sum(g.weight for g in v.groups)-1)<1e-5
            and all(g.weight>0 for g in v.groups)
            for o in parts for v in o.data.vertices)
 assert any(len(v.groups)==2 for o in parts for v in o.data.vertices)
 if src.suffix=='.blend':
-    assert any(i.packed_file and 'Kiyone-Skin' in i.name for i in bpy.data.images)
+    assert any(i.packed_file and i.name.startswith(('Kiyone-Atlas','Kiyone-Skin')) for i in bpy.data.images)
 sc.frame_set(0)
 vertices=[o.matrix_world@v.co for o in parts for v in o.data.vertices]
 bounds=[tuple(round(f(v[i] for v in vertices),5) for f in [min,max]) for i in range(3)]

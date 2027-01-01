@@ -10,11 +10,11 @@
 
 ## 小潔的 3D 造型
 
-**A 款「清雅」與原版琥珀眼**　小潔保留清雅版的眉形、圓潤的鼻尖和淡珊瑚色的唇色，雙頰微微收窄。眼睛恢復原版的琥珀色虹膜、眼形、眼距、睫毛與眨眼動作。眼周以漸層銜接清雅版的膚色。開啟[臉部特寫](https://crazylittlej.github.io/moon-tide/studio.html#face)，等小潔眨眼，再拖曳轉到側面，看鼻尖與唇峰的立體輪廓。用雙指或滑鼠滾輪可調整距離。
+**和服 Q 版**　小潔依角色設定圖重新建模，約 2.8 頭身。黑色半束短髮、後腦的大紅蝴蝶結、黑色和服與白襟都回到原本的設定，下身換成方便屈膝的袴，手上戴著紅手套。開啟[臉部特寫](https://crazylittlej.github.io/moon-tide/studio.html#face)，等小潔眨眼，再拖曳轉到側面。用雙指或滑鼠滾輪可調整距離。
 
-![小潔的清雅臉型與原版琥珀色眼睛](art/kiyone.webp)
+![和服 Q 版的小潔，左為單板近景，右為雙板與單板全身](art/kiyone.webp)
 
-小潔維持約五頭身，保留輕薄瀏海、半束短髮與後腦的紅蝴蝶結。切到[上身視角](https://crazylittlej.github.io/moon-tide/studio.html#jacket)，沿著米白色交領看向紅色腰封，再轉到背面看背帶與黑貓。切換單板與雙板可比較展臂和握杖時的袖形。
+切到[上身視角](https://crazylittlej.github.io/moon-tide/studio.html#jacket)，可以看到白襟、黑腰帶與紅色帶締。再轉到背面，黑貓從紅背包探出頭看你。切換單板與雙板，可比較展臂和握杖時的袖形。
 
 ![日系賽璐璐雪道、雲海與漂浮島](art/alpenglow.webp)
 
@@ -58,16 +58,17 @@ open Moon-Tide.html
 | --- | --- |
 | [docs/index.html](docs/index.html) | 滑雪遊戲、跟拍鏡頭、輸入與計分 |
 | [docs/studio.html](docs/studio.html) | 小潔試裝室、視角與雪具切換 |
-| [docs/kiyone.js](docs/kiyone.js) | 雪道與試裝室共用的眼皮、膚色、髮絲、緞帶及布料著色器 |
+| [docs/kiyone.js](docs/kiyone.js) | 雪道與試裝室共用的兩階賽璐璐著色器與描邊 |
 | [docs/alpine.js](docs/alpine.js) | 雪面著色器、漂浮島建模和遠景視差 |
 | [docs/assets/](docs/assets/) | 兩款帶骨架和兩秒 Glide 動作的 GLB 模型，以及橫向和直向的 WebP 遠景 |
 | [docs/vendor/](docs/vendor/) | Babylon.js 9.40.0、glTF 載入器及其授權與聲明 |
 | [offline.py](offline.py) | 將遊戲、試裝室、引擎、背景與模型打包成單一 HTML 檔 |
-| [model/face.json](model/face.json) | 雙頰、下顎、眉形、鼻唇與腮紅參數 |
-| [model/paint_face.cjs](model/paint_face.cjs) | 以 Node.js 繪製眉毛、腮紅、鼻尖與唇色，再融入原版眼周 |
-| [model/Original-portrait.jpg](model/Original-portrait.jpg) | 取自 `4ba0a7c` 的原始臉部貼圖，重繪時只取眼周 |
-| [model/Kiyone-Skin.jpg](model/Kiyone-Skin.jpg) | 兩款模型共用的合成貼圖，已隨專案提供 |
-| [build_kiyone.py](build_kiyone.py) | 以 Blender 重建小潔、黑貓、雪具和動作 |
+| [model/chibi/](model/chibi/) | 和服 Q 版的 Python 產生程式：`game.py` 輸出遊戲模型，`build.py` 輸出展示模型，`gear.npz` 是沿用的雪具、雪靴與背包 |
+| [model/face.json](model/face.json) | 前一版（五頭身）的雙頰、下顎、眉形、鼻唇與腮紅參數 |
+| [model/paint_face.cjs](model/paint_face.cjs) | 前一版的臉部貼圖繪製程式 |
+| [model/Original-portrait.jpg](model/Original-portrait.jpg) | 前一版的原始臉部貼圖，取自 `4ba0a7c` |
+| [model/Kiyone-Skin.jpg](model/Kiyone-Skin.jpg) | 前一版兩款模型共用的合成貼圖 |
+| [build_kiyone.py](build_kiyone.py) | 前一版小潔、黑貓、雪具和動作的產生程式 |
 | [godot/](godot/) | Godot 4 角色與動作檢視專案 |
 | [tests/](tests/) | 瀏覽器試玩、骨架檢查、模型驗證報告及渲染工具 |
 
@@ -90,26 +91,35 @@ python3 -m venv .venv
 .venv/bin/python tests/compare_course.py ../moon-tide/docs
 ```
 
-### 臉部貼圖與模型重建
+### 模型重建
 
-專案已包含合成好的臉部 JPEG。若只調整臉頰寬度，可跳過貼圖步驟，直接重建模型。若更改[眉形、腮紅或鼻唇參數](model/face.json)，請保留 [Original-portrait.jpg](model/Original-portrait.jpg)，再執行下列指令。程式會從原圖擷取眼周並覆寫 `model/Kiyone-Skin.jpg`，無須重新生成人像。若有手繪修改，請先備份。
+需要 Python 3.11。以下指令會安裝 Blender 4.2 的 Python 模組，在 `rebuild/` 產生兩款可編輯的 Blender 檔及 GLB。請將手動修改的版本另存。
 
 ```sh
-npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100
-node model/paint_face.cjs
+python3.11 -m venv .venv-model
+.venv-model/bin/python -m pip install "bpy==4.2.*" "numpy<2" scipy scikit-image matplotlib
+.venv-model/bin/python model/chibi/game.py rebuild
 ```
 
-眼形和眼距沿用原版的固定 UV 尺度。若修改眼周對位，請一併核對立體睫毛與 [WebGL 著色器](docs/kiyone.js)中的眼皮位置。檢查方式見[角色設定](KIYONE.md)。
+[角色設定](KIYONE.md)列出各部位對應的程式，以及骨架與動作的檢查方式。驗證後，將兩個 GLB 複製到 `docs/assets/`，網頁才會載入新模型。若要更新離線版，請再執行一次 `python3 offline.py`。
 
-用 Blender 4.3.2 執行下列指令，會讀取參數和貼圖，在 `rebuild/` 重建兩款可編輯的 Blender 檔及 GLB。請將手動修改的版本另存。以下以 macOS 為例。
+```sh
+cp rebuild/Kiyone-Board.glb rebuild/Kiyone-Skis.glb docs/assets/
+```
+
+另有一份精細度較高的展示模型，包含站姿、待機與發現線索兩段動作，以及 16 個表情滑桿。
+
+```sh
+.venv-model/bin/python model/chibi/build.py rebuild/Kiyone.blend
+```
+
+前一版（五頭身）的產生程式仍保留在專案裡，以 Blender 4.3.2 執行。產生的 GLB 使用不同的材質設定，要搭配提交 `069f23d` 的 `docs/kiyone.js`。以下以 macOS 為例。
 
 ```sh
 BLENDER="/Applications/Blender.app/Contents/MacOS/Blender"
-"$BLENDER" -b --factory-startup --python-exit-code 1 -P build_kiyone.py -- --out rebuild
-"$BLENDER" -b --factory-startup --python-exit-code 1 -P build_kiyone.py -- --out rebuild --skis
+"$BLENDER" -b --factory-startup --python-exit-code 1 -P build_kiyone.py -- --out rebuild-069f23d
+"$BLENDER" -b --factory-startup --python-exit-code 1 -P build_kiyone.py -- --out rebuild-069f23d --skis
 ```
-
-[角色設定](KIYONE.md)列出骨架與動作的檢查方式。驗證後，將兩個 GLB 從 `rebuild/` 複製到 `docs/assets/`，網頁才會載入新模型。若要更新離線版，請再執行一次 `python3 offline.py`。
 
 用 Godot 4.8 預覽時，先把網站的兩個模型複製到 `godot/`，再匯入 `godot/project.godot` 並按 F5。左右鍵旋轉、B 看背面、Tab 切換雪具、空白鍵暫停。每次更新模型後都要重新複製。
 
@@ -137,7 +147,7 @@ node tests/validate.cjs docs/assets/Kiyone-Skis.glb
 本次更新使用以下 Git 提交訊息。
 
 ```text
-feat: restore Kiyone’s original amber eyes on the slimmer face
+feat: redraw Kiyone as a chibi in her black kimono for both rigs
 ```
 
 在 [提交紀錄](https://github.com/crazylittleJ/moon-tide/commits/main/) 查看各版本。GitHub Pages 會從 `main` 的 `/docs` 發布遊戲。更新網站檔案並合併到 `main` 後，到 [Actions](https://github.com/crazylittleJ/moon-tide/actions) 核對部署結果。設定與還原步驟見 [部署說明](DEPLOY.md)。

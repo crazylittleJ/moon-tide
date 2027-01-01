@@ -202,13 +202,13 @@ async function start(){
  let detail='',auto=false,paused=false,mode='',serial=0;
  function target(){
    const board=mode==='board';
-   if(detail==='face')return new V(board ? .129 : .014,1.388,board ? .13 : .161);
-   if(detail==='jacket')return new V(board ? .082 : 0,1.22,board ? .057 : .076);
+   if(detail==='face')return new V(board ? .035 : 0,1.19,.07);
+   if(detail==='jacket')return new V(board ? .052 : 0,.86,.057);
    return new V(0,.782,0);
  }
  function fit(){
    const ratio=canvas.clientWidth/canvas.clientHeight;
-   if(detail==='face')camera.radius=Math.max(1.035,.793/ratio);
+   if(detail==='face')camera.radius=Math.max(1.22,1.02/ratio);
    else if(detail==='jacket'){
      // Leave room for the two rows of controls on short portrait screens.
      const compact=ratio<=1 && canvas.clientHeight<=680;

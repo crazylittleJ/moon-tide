@@ -81,7 +81,7 @@ def visit(browser, url, mobile):
         assert page.evaluate("""board => {
             const camera = preview.camera
             return Math.abs(camera.alpha - (board ? Math.PI / 3 : Math.PI / 2)) < .005 &&
-                camera.target.y > 1.2 && camera.target.y < 1.3 &&
+                camera.target.y > .8 && camera.target.y < .9 &&
                 [...document.querySelectorAll('.views button')].every(b => {
                     const r = b.getBoundingClientRect()
                     return r.width > 0 && r.left >= 0 && r.right <= innerWidth &&

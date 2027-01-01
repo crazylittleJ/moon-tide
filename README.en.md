@@ -10,11 +10,11 @@ Moon Tide is a standalone 3D snow sports prototype set in the dream world of D.E
 
 ## Kiyone in 3D
 
-**Design A · Quiet Elegance (清雅) with the original amber eyes**　Kiyone keeps the slightly slimmer cheeks, brows, rounded nose tip, and soft coral smile of Design A. Her original amber irises, eye shape, spacing, lashes, and blink return. The edges of the eye area blend softly into the new skin tone. Open the [close-up view](https://crazylittlej.github.io/moon-tide/studio.html#face) and watch her blink. Drag to see the tip of her nose and the curve of her upper lip in profile. Pinch or use the mouse wheel to zoom.
+**Chibi in a black kimono**　Kiyone has been modeled again from her character sheet, about 2.8 heads tall. The short black hair tied half up, the big red bow, the black kimono, and its white collar all return. Hakama trousers let her bend her knees, and red mittens keep her hands warm. Open the [close-up view](https://crazylittlej.github.io/moon-tide/studio.html#face), watch her blink, and drag to see her in profile. Pinch or use the mouse wheel to zoom.
 
-![Kiyone’s slimmer face and original amber eyes](art/kiyone.webp)
+![Kiyone as a chibi in her black kimono, close up on the snowboard and full length on both sets of gear](art/kiyone.webp)
 
-Kiyone keeps her proportions of roughly five heads tall, her wispy bangs, and her short hair tied half up with a red bow. Open the [upper-body view](https://crazylittlej.github.io/moon-tide/studio.html#jacket) to trace the ivory lapels down to the red sash, then orbit to see the straps and her cat. Switch between snowboard and skis to see how the sleeves move as she spreads her arms or grips the poles.
+Open the [upper-body view](https://crazylittlej.github.io/moon-tide/studio.html#jacket) to see the white collar, the black obi, and its red cord, then orbit to find the cat looking back at you from the red backpack. Switch between snowboard and skis to compare the sleeves as she spreads her arms or grips the poles.
 
 ![The cel-shaded course above a sea of clouds with floating islands](art/alpenglow.webp)
 
@@ -58,16 +58,17 @@ Git ignores the default output, `Moon-Tide.html`. To save a separate copy, run `
 | --- | --- |
 | [docs/index.html](docs/index.html) | The downhill game, chase camera, controls, and scoring |
 | [docs/studio.html](docs/studio.html) | Character viewer, camera presets, and gear selection |
-| [docs/kiyone.js](docs/kiyone.js) | Shared eyelid, skin, hair, satin, and fabric shader for the course and the Gear Studio |
+| [docs/kiyone.js](docs/kiyone.js) | Shared two-tone cel shader and ink outlines for the course and the Gear Studio |
 | [docs/alpine.js](docs/alpine.js) | Snow shader, floating island geometry, and background parallax |
 | [docs/assets/](docs/assets/) | Two rigged GLBs with two-second Glide loops and wide and tall WebP backgrounds |
 | [docs/vendor/](docs/vendor/) | Babylon.js 9.40.0, the glTF loader, licenses, and notices |
 | [offline.py](offline.py) | Packs the game, studio, engine, backgrounds, and models into a single HTML file |
-| [model/face.json](model/face.json) | Parameters for the cheeks, jaw, brows, nose, lips, and blush |
-| [model/paint_face.cjs](model/paint_face.cjs) | Node.js script that paints the brows, blush, nose, and lips, then blends in the original eye area |
-| [model/Original-portrait.jpg](model/Original-portrait.jpg) | Original face texture from `4ba0a7c`, used only for the eye area |
-| [model/Kiyone-Skin.jpg](model/Kiyone-Skin.jpg) | Finished composite face texture shared by both models |
-| [build_kiyone.py](build_kiyone.py) | Rebuilds Kiyone, her cat, gear, and animations in Blender |
+| [model/chibi/](model/chibi/) | Python generators for the chibi Kiyone: `game.py` writes the game models, `build.py` the display model, and `gear.npz` holds the boards, boots, and backpack carried over |
+| [model/face.json](model/face.json) | Previous five-head version: cheeks, jaw, brows, nose, lips, and blush |
+| [model/paint_face.cjs](model/paint_face.cjs) | Previous version: paints the face texture |
+| [model/Original-portrait.jpg](model/Original-portrait.jpg) | Previous version: original face texture from `4ba0a7c` |
+| [model/Kiyone-Skin.jpg](model/Kiyone-Skin.jpg) | Previous version: composite face texture |
+| [build_kiyone.py](build_kiyone.py) | Previous version: builds Kiyone, her cat, gear, and animations in Blender |
 | [godot/](godot/) | Godot 4 project for previewing the models and animations |
 | [tests/](tests/) | Browser tests, rig checks, model validation reports, and rendering tools |
 
@@ -90,26 +91,35 @@ To compare two versions, point the replay test at the previous version’s `docs
 .venv/bin/python tests/compare_course.py ../moon-tide/docs
 ```
 
-### Face texture and model builds
+### Model builds
 
-The finished face texture is included. If you change only cheek width, skip this step and rebuild the models. If you edit the [brows, blush, nose, or lips](model/face.json), keep [Original-portrait.jpg](model/Original-portrait.jpg) in place and run these commands. The script takes the eye area from that image and overwrites `model/Kiyone-Skin.jpg`. There is no need to generate another portrait. Back up any hand-painted edits first.
+You need Python 3.11. These commands install Blender 4.2 as a Python module and write both editable Blender files and their GLBs to `rebuild/`. Keep manual edits in a separate file.
 
 ```sh
-npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100
-node model/paint_face.cjs
+python3.11 -m venv .venv-model
+.venv-model/bin/python -m pip install "bpy==4.2.*" "numpy<2" scipy scikit-image matplotlib
+.venv-model/bin/python model/chibi/game.py rebuild
 ```
 
-Eye shape and spacing use the original fixed UV scale. If you change how the eye area maps to the face, check the alignment of the 3D lashes and the eyelids in the [WebGL shader](docs/kiyone.js). See the [character notes](KIYONE.en.md) for the blink check.
+The [character notes](KIYONE.en.md) show which script controls each part and how to check the rig and animation. Once the GLBs pass validation, copy both to `docs/assets/` so the game can load them. Run `python3 offline.py` again to refresh the offline build.
 
-These Blender 4.3.2 commands read the parameters and texture to regenerate both editable Blender files and their GLBs in `rebuild/`. Keep manual edits in a separate file. The example uses the macOS Blender path.
+```sh
+cp rebuild/Kiyone-Board.glb rebuild/Kiyone-Skis.glb docs/assets/
+```
+
+There is also a more detailed display model. It has a standing pose, an idle and a found-a-clue animation, and 16 expression sliders.
+
+```sh
+.venv-model/bin/python model/chibi/build.py rebuild/Kiyone.blend
+```
+
+The generator for the previous five-head version is still in the project and runs in Blender 4.3.2. Its GLBs use different material settings and need the `docs/kiyone.js` from commit `069f23d`. The example uses the macOS Blender path.
 
 ```sh
 BLENDER="/Applications/Blender.app/Contents/MacOS/Blender"
-"$BLENDER" -b --factory-startup --python-exit-code 1 -P build_kiyone.py -- --out rebuild
-"$BLENDER" -b --factory-startup --python-exit-code 1 -P build_kiyone.py -- --out rebuild --skis
+"$BLENDER" -b --factory-startup --python-exit-code 1 -P build_kiyone.py -- --out rebuild-069f23d
+"$BLENDER" -b --factory-startup --python-exit-code 1 -P build_kiyone.py -- --out rebuild-069f23d --skis
 ```
-
-See the [character notes](KIYONE.en.md) for rig and animation checks. Once the GLBs pass validation, copy both from `rebuild/` to `docs/assets/` so the game can load them. Run `python3 offline.py` again to refresh the offline build.
 
 For an interactive preview in Godot 4.8, copy the models into `godot/`, import `godot/project.godot`, and press F5. Use the arrow keys to rotate, B for the rear view, Tab to change gear, and Space to pause. Copy the GLBs again whenever the models change.
 
@@ -134,10 +144,10 @@ node tests/validate.cjs docs/assets/Kiyone-Skis.glb
 
 ## Commits and deployment
 
-The face update uses the following commit message.
+This update uses the following commit message.
 
 ```text
-feat: restore Kiyone’s original amber eyes on the slimmer face
+feat: redraw Kiyone as a chibi in her black kimono for both rigs
 ```
 
 See the [commit history](https://github.com/crazylittleJ/moon-tide/commits/main/) for previous changes. GitHub Pages publishes the game from `/docs` on `main`. After merging website changes into `main`, check the deployment in [Actions](https://github.com/crazylittleJ/moon-tide/actions).

@@ -7,8 +7,12 @@ node_modules/
 /godot/*.glb
 *.blend[0-9]*
 /rebuild/
+/rebuild-069f23d/
+/.venv-model/
 /Moon-Tide.html
 /preview.png
 /Moon-Tide-Jacket.html
 /godot/*_Kiyone-Skin.jpg
 /godot/*_Kiyone-Skin.jpg.import
+/godot/*_Kiyone-Atlas.jpg
+/godot/*_Kiyone-Atlas.jpg.import

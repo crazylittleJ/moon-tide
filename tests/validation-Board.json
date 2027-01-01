@@ -1,11 +1,11 @@
 {
-  "sha256": "71d4d4cee08b0f777a9b98a77b07911f177dd8caba707a8c6150519b561ef026",
-  "bytes": 7073620,
+  "sha256": "2fa21e705d913952d87c120632bd771387adf1eb88f85f9c4071fd373ddce026",
+  "bytes": 4552188,
   "validator": "2.0.0-dev.3.10",
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
-    "numInfos": 20,
+    "numInfos": 34,
     "numHints": 0,
     "messages": [
       {
@@ -78,12 +78,6 @@
         "code": "UNUSED_OBJECT",
         "message": "This object may be unused.",
         "severity": 2,
-        "pointer": "/meshes/0/primitives/12/attributes/TEXCOORD_0"
-      },
-      {
-        "code": "UNUSED_OBJECT",
-        "message": "This object may be unused.",
-        "severity": 2,
         "pointer": "/meshes/0/primitives/13/attributes/TEXCOORD_0"
       },
       {
@@ -102,31 +96,121 @@
         "code": "UNUSED_OBJECT",
         "message": "This object may be unused.",
         "severity": 2,
-        "pointer": "/meshes/0/primitives/16/attributes/TEXCOORD_0"
+        "pointer": "/meshes/1/primitives/0/attributes/TEXCOORD_0"
       },
       {
         "code": "UNUSED_OBJECT",
         "message": "This object may be unused.",
         "severity": 2,
-        "pointer": "/meshes/0/primitives/17/attributes/TEXCOORD_0"
+        "pointer": "/meshes/1/primitives/1/attributes/TEXCOORD_0"
       },
       {
         "code": "UNUSED_OBJECT",
         "message": "This object may be unused.",
         "severity": 2,
-        "pointer": "/meshes/0/primitives/18/attributes/TEXCOORD_0"
+        "pointer": "/meshes/1/primitives/2/attributes/TEXCOORD_0"
       },
       {
         "code": "UNUSED_OBJECT",
         "message": "This object may be unused.",
         "severity": 2,
-        "pointer": "/meshes/0/primitives/19/attributes/TEXCOORD_0"
+        "pointer": "/meshes/1/primitives/3/attributes/TEXCOORD_0"
       },
       {
-        "code": "IMAGE_NPOT_DIMENSIONS",
-        "message": "Image has non-power-of-two dimensions: 2000x2000.",
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
         "severity": 2,
-        "pointer": "/images/0"
+        "pointer": "/meshes/1/primitives/4/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/1/primitives/5/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/1/primitives/6/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/1/primitives/7/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/1/primitives/8/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/1/primitives/9/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/1/primitives/11/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/2/primitives/0/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/2/primitives/1/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/2/primitives/2/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/2/primitives/3/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/2/primitives/4/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/2/primitives/5/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/2/primitives/6/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/3/primitives/0/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/3/primitives/2/attributes/TEXCOORD_0"
       }
     ],
     "truncated": false
@@ -134,64 +218,56 @@
   "meshes": [
     {
       "name": "Body",
-      "primitives": 20,
-      "triangles": 124998
+      "primitives": 16,
+      "triangles": 83322
     },
     {
       "name": "Companion",
-      "primitives": 15,
-      "triangles": 19554
+      "primitives": 12,
+      "triangles": 18612
     },
     {
       "name": "Equipment",
-      "primitives": 6,
-      "triangles": 3892
+      "primitives": 7,
+      "triangles": 7784
     },
     {
       "name": "Ribbon",
-      "primitives": 4,
-      "triangles": 6372
+      "primitives": 3,
+      "triangles": 8528
     }
   ],
-  "triangles": 154816,
+  "triangles": 118246,
   "materials": [
     "Complexion",
     "Skin",
-    "Ear",
-    "Brass",
-    "PearlLight",
-    "Lash",
-    "HairShade",
+    "EyeWhite",
     "Hair",
-    "HairSable",
-    "Wool",
-    "WoolShade",
-    "PlumSilk",
-    "Pollen",
+    "HairGloss",
+    "Kimono",
+    "KimonoLining",
     "Hakama",
-    "Pearl",
-    "Vermilion",
-    "Graphite",
-    "Twill",
-    "Ink",
-    "Wine",
+    "Obi",
+    "WhiteCollar",
+    "Cord",
+    "Mitten",
+    "Paint",
+    "Outline",
+    "OutlineSkin",
+    "OutlineRibbon",
+    "CatFur",
+    "CatEarIn",
     "PackRed",
     "PackInk",
     "Cherry",
-    "Onyx",
+    "Wine",
     "Coral",
-    "Ice",
-    "OnyxLight",
-    "EarFelt",
-    "OnyxDark",
-    "IrisAmber",
-    "IrisGold",
-    "Whisker",
-    "Steel",
+    "Brass",
+    "Pollen",
     "Snow",
-    "Ribbon",
-    "RibbonEdge",
-    "RibbonWine"
+    "Steel",
+    "Ink",
+    "Ribbon"
   ],
   "bones": [
     "Root",
@@ -199,14 +275,17 @@
     "Spine",
     "Head",
     "Lids",
+    "Hair",
     "Bow",
+    "Cat",
     "Arm.L",
     "Forearm.L",
     "Hand.L",
+    "Sleeve.L",
     "Arm.R",
     "Forearm.R",
     "Hand.R",
-    "Cat",
+    "Sleeve.R",
     "Thigh.L",
     "Shin.L",
     "Foot.L",
